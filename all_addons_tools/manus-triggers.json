@@ -1,0 +1,1709 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "triggers.create_trigger",
+        "description": "Create an enabled fixed-event trigger. Prefer this tool first: discover events, settings, filter fields and operators with list_events/list_event_options. Each entry requires source and event_type, with acquisition settings in binding/params/schedule_spec and optional predicates in filter.groups. Entries and groups are OR; conditions within a group are AND. Use one entry per listening scope and put alternative conditions in its OR groups. If no discovered event/filter can express the request, propose a scheduled script and obtain explicit user approval before using create_script_trigger. Interval/cron schedules on event triggers need at least a 10-minute gap; once schedules have no recurring-gap minimum. A non-blank title is required. Creation is live immediately. To debug a saved connected-account polling entry without writing test data into the watched resource, use dry_run_entry.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "create_request_uid",
+            "title",
+            "instruction",
+            "entries"
+          ],
+          "properties": {
+            "create_request_uid": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 64
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "description": {
+              "type": "string",
+              "maxBytes": 8192,
+              "description": "User-facing summary of what this Trigger does, separate from the executable instruction."
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxBytes": 8192,
+              "description": "Executable instruction for the receiving Agent. Use {{payload}} where event data should appear."
+            },
+            "target": {
+              "type": "object",
+              "description": "On create, omit to reuse this Manus task. Processing inputs independently or posting separate outputs does not require a new task. Use new_session for a separate conversation per firing or to keep earlier submissions out of its conversation history. If the user also wants the same task, ask which requirement to prioritize. If execution settings require a new task the user has not chosen, ask before creating. On update, preserve the saved target unless asked to change it.",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "current_session",
+                    "new_session"
+                  ]
+                },
+                "session_uid": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "new_session": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "task_mode": {
+                      "type": "string",
+                      "enum": [
+                        "",
+                        "lite",
+                        "standard",
+                        "max"
+                      ]
+                    },
+                    "max_effort": {
+                      "type": "string",
+                      "enum": [
+                        "",
+                        "medium",
+                        "high",
+                        "extra",
+                        "ultra"
+                      ],
+                      "description": "Max reasoning effort; only with task_mode \"max\". Omit unless the user asks for it."
+                    },
+                    "cloud_pc_id": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "desktop_binding": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "device_id": {
+                          "type": "string",
+                          "maxLength": 64,
+                          "minLength": 1
+                        },
+                        "folder_path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        }
+                      },
+                      "required": [
+                        "device_id",
+                        "folder_path"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            "expires_at": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "date-time"
+            },
+            "connectors": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string"
+              }
+            },
+            "connector_accounts": {
+              "type": "array",
+              "maxItems": 200,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "connector_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "account_uid": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connector_uid"
+                ]
+              }
+            },
+            "project_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "entries": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "event_type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "params": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "description": "Discovered acquisition settings only; business predicates belong in filter."
+                  },
+                  "filter": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "groups": {
+                        "type": "array",
+                        "description": "OR across groups; omit groups or use an empty array for no filter.",
+                        "maxItems": 10,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "conditions": {
+                              "type": "array",
+                              "description": "AND within this group. Empty groups and recursive groups are not allowed.",
+                              "minItems": 1,
+                              "maxItems": 20,
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "field_key": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64
+                                  },
+                                  "operator": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 32
+                                  },
+                                  "value": {
+                                    "description": "Exact operand shape from event discovery. Omit for operand-free operators; preserve decimal strings and object keys."
+                                  },
+                                  "case_sensitive": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "field_key",
+                                  "operator"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "conditions"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "schedule_spec": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "interval": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "every_ms": {
+                            "type": "string",
+                            "format": "positive-int64"
+                          },
+                          "anchor_at": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "every_ms"
+                        ]
+                      },
+                      "cron": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "expression": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "timezone": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        },
+                        "required": [
+                          "expression",
+                          "timezone"
+                        ]
+                      },
+                      "once": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "fire_at": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "format": "date-time"
+                          },
+                          "timezone": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        },
+                        "required": [
+                          "fire_at",
+                          "timezone"
+                        ]
+                      }
+                    },
+                    "oneOf": [
+                      {
+                        "required": [
+                          "interval"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "cron"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "once"
+                        ]
+                      }
+                    ]
+                  },
+                  "binding": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "mailbox": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "mail_user",
+                              "mail_telecom"
+                            ]
+                          },
+                          "mailbox_uid": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "mailbox_uid"
+                        ]
+                      },
+                      "slack": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "workspace_uid": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "channel_uid": {
+                            "type": "string",
+                            "maxLength": 128
+                          }
+                        },
+                        "required": [
+                          "workspace_uid"
+                        ]
+                      },
+                      "connector": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "account_uid": {
+                            "type": "string",
+                            "maxLength": 128
+                          },
+                          "resource_uid": {
+                            "type": "string",
+                            "maxLength": 512
+                          }
+                        }
+                      }
+                    },
+                    "oneOf": [
+                      {
+                        "required": [
+                          "mailbox"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "slack"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "connector"
+                        ]
+                      }
+                    ]
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "source",
+                  "event_type"
+                ]
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "object"
+            },
+            "created": {
+              "type": "object"
+            },
+            "updated": {
+              "type": "object"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "next_steps": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "triggers.create_script_trigger",
+        "description": "Create an enabled scheduled script trigger only when the discovered events and filters cannot express the request and the user has explicitly approved the proposed script fallback, including its monitoring scope and schedule. If approval is missing, explain the event limitation, propose the script, and ask the user; do not call this tool yet. First check list_events; do not use a script to bypass unavailable resources or permissions. Scripts have no event_type or filter. Interval/cron script schedules need at least a 15-minute gap on free plans or 5 minutes on paid plans; once schedules have no recurring-gap minimum. A non-blank title is required. This creates the live trigger immediately. dry_run_script can optionally debug its stored script after creation and is not required before creating it.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "create_request_uid",
+            "title",
+            "instruction",
+            "code",
+            "schedule_spec"
+          ],
+          "properties": {
+            "create_request_uid": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 64
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "description": {
+              "type": "string",
+              "maxBytes": 8192,
+              "description": "User-facing summary of what this Trigger does, separate from the executable instruction."
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxBytes": 8192,
+              "description": "Executable instruction for the receiving Agent. Use {{payload}} where event data should appear."
+            },
+            "target": {
+              "type": "object",
+              "description": "On create, omit to reuse this Manus task. Processing inputs independently or posting separate outputs does not require a new task. Use new_session for a separate conversation per firing or to keep earlier submissions out of its conversation history. If the user also wants the same task, ask which requirement to prioritize. If execution settings require a new task the user has not chosen, ask before creating. On update, preserve the saved target unless asked to change it.",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "current_session",
+                    "new_session"
+                  ]
+                },
+                "session_uid": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "new_session": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "task_mode": {
+                      "type": "string",
+                      "enum": [
+                        "",
+                        "lite",
+                        "standard",
+                        "max"
+                      ]
+                    },
+                    "max_effort": {
+                      "type": "string",
+                      "enum": [
+                        "",
+                        "medium",
+                        "high",
+                        "extra",
+                        "ultra"
+                      ],
+                      "description": "Max reasoning effort; only with task_mode \"max\". Omit unless the user asks for it."
+                    },
+                    "cloud_pc_id": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "desktop_binding": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "device_id": {
+                          "type": "string",
+                          "maxLength": 64,
+                          "minLength": 1
+                        },
+                        "folder_path": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1024
+                        }
+                      },
+                      "required": [
+                        "device_id",
+                        "folder_path"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            "expires_at": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "format": "date-time"
+            },
+            "connectors": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string"
+              }
+            },
+            "connector_accounts": {
+              "type": "array",
+              "maxItems": 200,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "connector_uid": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "account_uid": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connector_uid"
+                ]
+              }
+            },
+            "project_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 65536
+            },
+            "schedule_spec": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "interval": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "every_ms": {
+                      "type": "string",
+                      "format": "positive-int64"
+                    },
+                    "anchor_at": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "every_ms"
+                  ]
+                },
+                "cron": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "expression": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "expression",
+                    "timezone"
+                  ]
+                },
+                "once": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fire_at": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "format": "date-time"
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "fire_at",
+                    "timezone"
+                  ]
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "interval"
+                  ]
+                },
+                {
+                  "required": [
+                    "cron"
+                  ]
+                },
+                {
+                  "required": [
+                    "once"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "object"
+            },
+            "created": {
+              "type": "object"
+            },
+            "updated": {
+              "type": "object"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "next_steps": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "triggers.update_trigger",
+        "description": "Completely replace a trigger configuration using its current expected_revision. Call get_trigger first and preserve every required or unrelated entry; omitted configuration fields are deleted. The complete replacement is revalidated, including the minimum schedule gap for its mode and plan. This does not fetch, merge, or retry revision conflicts.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger_uid",
+            "expected_revision",
+            "configuration"
+          ],
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$",
+              "format": "uint64"
+            },
+            "configuration": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "fixed",
+                    "script"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "description": {
+                  "type": "string",
+                  "maxBytes": 8192,
+                  "description": "User-facing summary of what this Trigger does, separate from the executable instruction."
+                },
+                "instruction": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxBytes": 8192,
+                  "description": "Executable instruction for the receiving Agent. Use {{payload}} where event data should appear."
+                },
+                "target": {
+                  "type": "object",
+                  "description": "On create, omit to reuse this Manus task. Processing inputs independently or posting separate outputs does not require a new task. Use new_session for a separate conversation per firing or to keep earlier submissions out of its conversation history. If the user also wants the same task, ask which requirement to prioritize. If execution settings require a new task the user has not chosen, ask before creating. On update, preserve the saved target unless asked to change it.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "current_session",
+                        "new_session"
+                      ]
+                    },
+                    "session_uid": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "new_session": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "task_mode": {
+                          "type": "string",
+                          "enum": [
+                            "",
+                            "lite",
+                            "standard",
+                            "max"
+                          ]
+                        },
+                        "max_effort": {
+                          "type": "string",
+                          "enum": [
+                            "",
+                            "medium",
+                            "high",
+                            "extra",
+                            "ultra"
+                          ],
+                          "description": "Max reasoning effort; only with task_mode \"max\". Omit unless the user asks for it."
+                        },
+                        "cloud_pc_id": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "desktop_binding": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "device_id": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "minLength": 1
+                            },
+                            "folder_path": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 1024
+                            }
+                          },
+                          "required": [
+                            "device_id",
+                            "folder_path"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "mode"
+                  ]
+                },
+                "expires_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "format": "date-time"
+                },
+                "connectors": {
+                  "type": "array",
+                  "maxItems": 50,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "connector_accounts": {
+                  "type": "array",
+                  "maxItems": 200,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "connector_uid": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "account_uid": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "connector_uid"
+                    ]
+                  }
+                },
+                "project_id": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "fixed": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "entry_uid": {
+                            "type": "string",
+                            "maxLength": 65
+                          },
+                          "webhook_suffix": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "source": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "event_type": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "params": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "description": "Discovered acquisition settings only; business predicates belong in filter."
+                          },
+                          "filter": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "groups": {
+                                "type": "array",
+                                "description": "OR across groups; omit groups or use an empty array for no filter.",
+                                "maxItems": 10,
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "conditions": {
+                                      "type": "array",
+                                      "description": "AND within this group. Empty groups and recursive groups are not allowed.",
+                                      "minItems": 1,
+                                      "maxItems": 20,
+                                      "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "field_key": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 64
+                                          },
+                                          "operator": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 32
+                                          },
+                                          "value": {
+                                            "description": "Exact operand shape from event discovery. Omit for operand-free operators; preserve decimal strings and object keys."
+                                          },
+                                          "case_sensitive": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "field_key",
+                                          "operator"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "conditions"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "schedule_spec": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "interval": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "every_ms": {
+                                    "type": "string",
+                                    "format": "positive-int64"
+                                  },
+                                  "anchor_at": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64,
+                                    "format": "date-time"
+                                  }
+                                },
+                                "required": [
+                                  "every_ms"
+                                ]
+                              },
+                              "cron": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "expression": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  },
+                                  "timezone": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64
+                                  }
+                                },
+                                "required": [
+                                  "expression",
+                                  "timezone"
+                                ]
+                              },
+                              "once": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "fire_at": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64,
+                                    "format": "date-time"
+                                  },
+                                  "timezone": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 64
+                                  }
+                                },
+                                "required": [
+                                  "fire_at",
+                                  "timezone"
+                                ]
+                              }
+                            },
+                            "oneOf": [
+                              {
+                                "required": [
+                                  "interval"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "cron"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "once"
+                                ]
+                              }
+                            ]
+                          },
+                          "binding": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "mailbox": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "mail_user",
+                                      "mail_telecom"
+                                    ]
+                                  },
+                                  "mailbox_uid": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "mailbox_uid"
+                                ]
+                              },
+                              "slack": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "workspace_uid": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 128
+                                  },
+                                  "channel_uid": {
+                                    "type": "string",
+                                    "maxLength": 128
+                                  }
+                                },
+                                "required": [
+                                  "workspace_uid"
+                                ]
+                              },
+                              "connector": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "account_uid": {
+                                    "type": "string",
+                                    "maxLength": 128
+                                  },
+                                  "resource_uid": {
+                                    "type": "string",
+                                    "maxLength": 512
+                                  }
+                                }
+                              }
+                            },
+                            "oneOf": [
+                              {
+                                "required": [
+                                  "mailbox"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "slack"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "connector"
+                                ]
+                              }
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "event_type"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "entries"
+                  ]
+                },
+                "script": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxBytes": 65536
+                    },
+                    "schedule_spec": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "interval": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "every_ms": {
+                              "type": "string",
+                              "format": "positive-int64"
+                            },
+                            "anchor_at": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "format": "date-time"
+                            }
+                          },
+                          "required": [
+                            "every_ms"
+                          ]
+                        },
+                        "cron": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "expression": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "timezone": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "expression",
+                            "timezone"
+                          ]
+                        },
+                        "once": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fire_at": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "format": "date-time"
+                            },
+                            "timezone": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64
+                            }
+                          },
+                          "required": [
+                            "fire_at",
+                            "timezone"
+                          ]
+                        }
+                      },
+                      "oneOf": [
+                        {
+                          "required": [
+                            "interval"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "cron"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "once"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "schedule_spec"
+                  ]
+                }
+              },
+              "required": [
+                "mode",
+                "title",
+                "instruction",
+                "target"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "fixed"
+                  ]
+                },
+                {
+                  "required": [
+                    "script"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "object"
+            },
+            "created": {
+              "type": "object"
+            },
+            "updated": {
+              "type": "object"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "next_steps": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "triggers.set_trigger_enabled",
+        "description": "Enable or disable a trigger using its current expected_revision. Enabling a disabled trigger works from any current sign-in of the owner and makes the trigger run as the sign-in of this conversation; it rechecks that sign-in, its delivery target, event resource authorization, and the enabled-trigger limit, but a desktop_binding target is authorized for this sign-in only when the trigger runs, so check its first execution before reporting it as working; enabling a disabled script trigger also rechecks its recurring schedule against the minimum gap of the current plan, while event-trigger schedule gaps are not rechecked. Surface authorization or source-confirmation errors instead of retrying them as revision conflicts. Returns the complete updated trigger.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger_uid",
+            "expected_revision",
+            "enabled"
+          ],
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$",
+              "format": "uint64"
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "object"
+            },
+            "created": {
+              "type": "object"
+            },
+            "updated": {
+              "type": "object"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "next_steps": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "triggers.delete_trigger",
+        "description": "Delete a trigger using its current expected_revision. This cannot be undone.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger_uid",
+            "expected_revision"
+          ],
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            },
+            "expected_revision": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$",
+              "format": "uint64"
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.get_trigger",
+        "description": "Get a complete trigger configuration, including all entries and script code. Use this before a complete update.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger_uid"
+          ],
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "object"
+            },
+            "created": {
+              "type": "object"
+            },
+            "updated": {
+              "type": "object"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "next_steps": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "triggers.list_triggers",
+        "description": "List trigger summaries filtered by optional mode. Summaries deliberately omit script.code; call get_trigger for a complete editable configuration.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "fixed",
+                "script"
+              ]
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "page_token": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.list_events",
+        "description": "Discover the event catalog, not execution history. Without event_type it returns a compact index of every matching event (source, event_type, title, availability, cadence, setting keys), ranked so source and event matches come before matches found only in settings or filter fields (those list matched_fields, or matched_field_count when capped). Pass source and event_type to get that one full definition: listening settings with value paths, filter fields, and operators, where each filter field names an operator_set to look up in operator_sets. If a definition is too large it comes back as an outline (values_count instead of values); repeat with field_keys naming the settings and filter fields you need to get them in full. Use optional query as one search string or 1–10 strings, ORed case-insensitively. omitted_events means the response was capped; narrow the query instead of concluding that an event is unsupported. For dependent fields (such as Forms answers), select resources then repeat with source, event_type and dependencies keyed by setting key, not value_path. The returned definitions are authoritative.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "event_type": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "dependencies": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "query": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 10,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                }
+              ]
+            },
+            "field_keys": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.list_event_options",
+        "description": "Discover authorized options for an event setting or filter field. Use its source, event_type, field_key and required dependencies keyed by setting key. Pass query to search on the server: labels match as case-insensitive substrings, except Google Drive folders, which match name word prefixes. With a query the tool skips pages without matches; an empty options list with a non-empty next_page_token is still not conclusive, so continue with it before concluding nothing matches. Clear page_token when owner, event, field, dependencies or query changes. Slack channel lookup (by channel name or ID) requires a non-empty query and no page_token; the tool searches every page itself and fails explicitly rather than returning a partial result if the search is too broad. Never select an option with unavailable_code; provider_reauthentication_required means the user must reconnect that account or workspace first.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "event_type",
+            "field_key"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "maxLength": 16,
+              "minLength": 1
+            },
+            "event_type": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "field_key": {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            "dependencies": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "page_token": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.list_executions",
+        "description": "List trigger execution summaries with optional trigger, entry, and status filters.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            },
+            "entry_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            },
+            "status": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "page_token": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.get_execution",
+        "description": "Get one execution with its bounded preview, failure details, and attachment links. It never returns the raw event body.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "execution_uid"
+          ],
+          "properties": {
+            "execution_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.dry_run_script",
+        "description": "Optionally run the stored script for an existing trigger to debug it. It accepts only trigger_uid: draft scripts and dry-run configuration are not supported.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger_uid"
+          ],
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.dry_run_entry",
+        "description": "Read one saved polled event entry of a fixed trigger once, from where its next scheduled check would start, and apply its current filter. Use it to check a new entry or to diagnose one that failed or shows needs_attention: a provider failure returns error as \"<error_code>: <detail>\"; matches return the payload a real run would deliver. It makes real provider reads that count toward rate limits, but never advances the entry, delivers, records an execution, or clears needs_attention. Supports only connected-account polling entries (Gmail, Google Calendar, Google Workspace, Outlook, Shopify, Meta Ads, Instagram, Google Ads, GitHub, Notion events with poll_interval_seconds > 0 in list_events); RSS, webhook entries including webhook.retrieve_poll, Slack, X and push events are rejected, so inspect their executions instead. Shares the 6-per-minute test-run limit with dry_run_script; a deadline_exceeded timeout after about 50 seconds means the read is too slow to dry-run, not that it failed, so do not retry it. Get entry_uid from get_trigger.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trigger_uid",
+            "entry_uid"
+          ],
+          "properties": {
+            "trigger_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            },
+            "entry_uid": {
+              "type": "string",
+              "maxLength": 65,
+              "minLength": 1
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.list_data_apis",
+        "description": "Discover Data APIs available to scheduled script triggers. Use a concise query; broaden or omit it before concluding that no API fits.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      },
+      {
+        "name": "triggers.preview_schedule",
+        "description": "Preview upcoming times for a schedule specification without creating or changing a trigger. A preview does not validate plan-specific cadence eligibility.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schedule_spec"
+          ],
+          "properties": {
+            "schedule_spec": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "interval": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "every_ms": {
+                      "type": "string",
+                      "format": "positive-int64"
+                    },
+                    "anchor_at": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "every_ms"
+                  ]
+                },
+                "cron": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "expression": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "expression",
+                    "timezone"
+                  ]
+                },
+                "once": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fire_at": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "format": "date-time"
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "fire_at",
+                    "timezone"
+                  ]
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "interval"
+                  ]
+                },
+                {
+                  "required": [
+                    "cron"
+                  ]
+                },
+                {
+                  "required": [
+                    "once"
+                  ]
+                }
+              ]
+            },
+            "from": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object"
+        }
+      }
+    ]
+  }
+}

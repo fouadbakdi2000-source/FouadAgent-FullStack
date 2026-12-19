@@ -1,0 +1,472 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "get_template",
+        "description": "Fetch an official Slides template by its exact template_id: returns the generate_modes the template supports (html, pptx, image — one template may support several), the style description for the requested mode, and the per-page catalog (page IDs + descriptions) used to tag outline entries with slide_template_key. Only for an exact template_id from the user or context, before slides/init_slides. Use the explicit authoring mode, then the Slides scene mode. Without either, use the template’s sole mode or prefer pptx, then html. A .pptx file request alone does not override the mode. Use only modes offered by init_slides and supported by the template, if any. If the user explicitly asks for individually editable text or charts and the chosen mode is image, explain that whole-page images flatten text and charts even in a PPTX export. Before init, ask the user to choose a compatible authoring mode or accept the image limitation, and wait for that choice. Resolve conflicts with the user before init; never silently switch modes. Pass the intended mode if known; omit it for discovery. Fetch again if the mode changes. Never guess IDs; use style_request for generic preferences.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "template_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Official template id, for example from the New Session scene launch context."
+            },
+            "generate_mode": {
+              "type": "string",
+              "enum": [
+                "html",
+                "pptx",
+                "image"
+              ],
+              "description": "Optional. The deck mode you plan to use with init_slides. Returns that mode's template content; fails with the supported modes when the template does not support it."
+            }
+          },
+          "required": [
+            "template_id"
+          ]
+        }
+      },
+      {
+        "name": "init_slides",
+        "description": "Initialize one HTML, image, or PPTX presentation project and open its live Slides widget. Always pass the complete outline before authoring content. Follow the user's page-count request; otherwise use the scene pageNum range, including ranges above 12. Without either request, use at most 12 slides. Each outline entry registers one edit_pending page to author afterwards. Verify facts before init; obtain planned visuals after layout is known and before writing the page. Call once per deck. A session may contain multiple independent decks. Use slides/organize_slides with the returned project_id for later structural changes to this deck. If a previous init attempt was interrupted with an indeterminate transport error, first check the current Slides project root for an existing deck directory and reconnect it with slides/attach_slides instead of re-initializing; if attach fails because the Slides service does not know the deck, the interrupted init never registered remotely — re-init then.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Main title of the presentation."
+            },
+            "template_id": {
+              "type": "string",
+              "description": "Official template id when the deck should follow a template (call slides/get_template first to plan the outline against its page catalog). Use deck-stage-basic when no template applies."
+            },
+            "deck_topic": {
+              "type": "string",
+              "enum": [
+                "analysis",
+                "client_proposal",
+                "education",
+                "general",
+                "insight_preview",
+                "marketing",
+                "pitch",
+                "report",
+                "research_academic"
+              ],
+              "description": "Topic category used to guide the deck tone and layout conventions; always pass it — use general when no other category fits."
+            },
+            "style_request": {
+              "type": "string",
+              "description": "The user's own words about style and imagery, quoted verbatim from the conversation — palette, fonts, exact sizes with units, affected pages and text roles, mood, references, and which pages should or should not carry images — plus facts the user gave (brand or organization names, official colors; when the user asks for a named brand's colors without giving values, or the deck is for a named brand, add that brand's official HEX codes). Do not add your own design choices: the design brief derives palette, type and layout itself. Omit it when the user said nothing about style or imagery and named no brand."
+            },
+            "generate_mode": {
+              "type": "string",
+              "enum": [
+                "html",
+                "image",
+                "pptx"
+              ],
+              "description": "Pass the authoring mode explicitly. Use the explicit authoring mode, then the Slides scene mode. Without either, use the template’s sole mode or prefer pptx, then html. A .pptx file request alone does not override the mode. Use only modes offered by init_slides and supported by the template, if any. If the user explicitly asks for individually editable text or charts and the chosen mode is image, explain that whole-page images flatten text and charts even in a PPTX export. Before init, ask the user to choose a compatible authoring mode or accept the image limitation, and wait for that choice. Resolve conflicts with the user before init; never silently switch modes. HTML uses HTML pages, pptx uses manus-pptx XML and image generates whole pages. File delivery is separate."
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "16:9",
+                "4:3",
+                "a4",
+                "1:1",
+                "3:4",
+                "9:16"
+              ],
+              "description": "Page aspect ratio at creation: 16:9 (1280x720 px), 4:3 (960x720 px), a4 (1040x720 px), 1:1 (720x720 px), 3:4 (720x960 px), 9:16 (720x1280 px). Omit for 16:9. \"a4\" is landscape. Only pass another ratio for a non-template pptx deck when requested by the user or scene aspectRatio. Templates, HTML and image decks are always 16:9."
+            },
+            "outline": {
+              "type": "array",
+              "description": "Complete ordered outline. Each entry registers a slide ID with state edit_pending.",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$",
+                    "description": "Unique slide id made of lowercase letters, digits, and underscores."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Title of this slide."
+                  },
+                  "summary": {
+                    "type": "string",
+                    "description": "A one- or two-sentence summary of the content that belongs on this slide, ending with its shape in brackets — the number of items or steps, whether each carries its own explanation, and any table, chart or verbatim text the page must hold (include long labels, units or mixed scripts that affect capacity) — e.g. \"[3 items, each with a one-line explanation]\". Describe what the page says, not how it looks: the design brief plans layout and visuals, and the user's own words about a page's look go in style_request."
+                  },
+                  "slide_template_key": {
+                    "type": "string",
+                    "description": "Template page ID this slide should follow (from the slides/get_template page catalog). Required per slide when initializing with an official HTML or PPTX template; that template page (HTML, or manus-pptx XML for PPTX templates) is injected as you author the slide."
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "summary"
+                ]
+              }
+            }
+          },
+          "required": [
+            "title",
+            "outline",
+            "generate_mode",
+            "deck_topic"
+          ]
+        }
+      },
+      {
+        "name": "generate_image_slide",
+        "description": "Generate one page of an image-mode deck with fixed gpt-image. Text and charts are flattened into the image, not individually editable even after PPTX export. If the user explicitly requires individually editable text or charts, explain the limitation and wait for the user to choose a compatible authoring mode or accept the image limitation before generating. For a new deck, generate the FIRST page alone and wait for it to succeed — it locks the visual style of the deck (enforced). Then generate the remaining pages by issuing multiple calls of this tool in ONE response (parallel tool calls, at most 10 per response); they run concurrently, out-of-order generation is accepted, and an already generated page may be regenerated. For every page after the first, pass the first generated slide image path in references for visual continuity (when omitted, the tool uses it automatically). References must be 0-2 absolute sandbox PNG/JPEG/WebP paths. The tool uploads references, generates the image, saves it under the deck generated/ directory, updates the 1280x720 slide wrapper and syncs the deck.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required exact image deck id returned by slides/init_slides."
+            },
+            "slide_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$",
+              "description": "Target slide id. Provide this OR slide_number."
+            },
+            "slide_number": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "1-based slide number. Provide this OR slide_id."
+            },
+            "content_prompt": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Detailed slide content: title, key points, factual data, visual elements, layout, hierarchy, and continuity note."
+            },
+            "references": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 2,
+              "description": "0-2 absolute local paths to PNG, JPEG, or WebP reference images. When empty, defaults to the first generated slide image.",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "content_prompt",
+            "references"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "slide_id"
+              ]
+            },
+            {
+              "required": [
+                "slide_number"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "generate_fast_cheap_image",
+        "description": "FAST & CHEAP image generation for slide visuals. Uses a low-cost, high-speed image model whose quality is good enough for deck imagery: full-bleed backgrounds for cover / section-divider / closing pages, supporting illustrations, themed side images, textures, and decorative art for pptx and HTML decks. Use it for every image the design brief's Slide Map plans (without a Slide Map, see visuals/generation.md); do not skip planned images. For deck visuals, prefer this tool over any general-purpose image generation tool — those use premium models that are much slower and more expensive, which slide imagery rarely needs. Batch images via `images` (up to 4 per call); they are generated concurrently inside the tool, so always fill each call instead of sending one image at a time; split larger sets into a few full calls. One exception: when the same product, character or mascot appears in several images and the user gave no image of it, generate its first image alone, then pass that file in `references` of every later image of it so it looks identical across pages. Give each image the `aspect_ratio` of the frame it will fill (default 16:9) so it fits without heavy cropping. The image is saved under the deck's assets/generated/ directory and each absolute path is returned in list order — reference those exact paths in the page files. One failed item does not discard the others; regenerate only the failed ones. Not for image-mode decks (their pages come from slides/generate_image_slide). For a product, character or mascot the user gave an image of, pass that image in `references` so the model draws it into the scene: with a reference it keeps the subject's shape, colors and main features across images, though fine engraving or printed text may simplify, so use the user's own image for close-ups and pass it in `references` for every other image of the subject, also when the user asks for an exact match. Not for real people, real products or places the user gave no image of, or charts and data — use the user's own photos or real searched images, and native charts. If a call fails with [INSUFFICIENT_CREDITS], stop generating images.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exact pptx or HTML deck id returned by slides/init_slides or slides/attach_slides."
+            },
+            "images": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "description": "The images to generate in this call (1-4), one per planned image frame.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What to draw: subject, composition, art style, and palette matching the deck design. Only for an overlay layout (text placed on the image, including a template page whose text sits over its image) say where to keep calm space for that text — on a template page, where the template's text sits, light behind dark text and dark behind light text; otherwise keep the subject centred and filling the frame. Ask for no text, letters, or logos in the image — this model is not reliable at rendering text; put all words in the slide itself."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Optional short English label used in the saved file name, e.g. \"cover-bg\" or \"team-illustration\"."
+                  },
+                  "aspect_ratio": {
+                    "type": "string",
+                    "enum": [
+                      "16:9",
+                      "9:16",
+                      "1:1",
+                      "2:3",
+                      "3:2",
+                      "3:4",
+                      "4:3",
+                      "4:5",
+                      "5:4",
+                      "21:9",
+                      "4:1",
+                      "1:4"
+                    ],
+                    "description": "Optional width:height of the frame this image will fill (default 16:9): copy it from the design brief's Image frames section; without one, pick the listed ratio closest to the planned frame, e.g. 2:3 for a full-height side column, 21:9 for a band. 4:1 / 1:4 are accepted only when Image frames lists them."
+                  },
+                  "references": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 2,
+                    "description": "Optional 0-2 absolute local PNG, JPEG, or WebP paths used as style or subject references.",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "nano-banana-2-flash-lite",
+                      "seedream-5.5-transparent"
+                    ],
+                    "description": "Optional; default nano-banana-2-flash-lite (opaque WebP). seedream-5.5-transparent returns a transparent-background PNG of the prompted subject; prompt the subject only. Use it for an isolated subject with no environment that sits on a solid page, color block, or card (or on a card top edge): characters or mascots, single objects or generated product illustrations, sticker-style art, infographic elements, path strips. Do not use it for scenes or landscapes, full-bleed or cover-fit images, textures, images that text is laid over (a blank bubble, note, ribbon or sign made to carry text is fine), photos of real user products, people, or places, data charts (draw natively), functional UI symbols such as checks, arrows or mail (use Lucide / Font Awesome; a small illustration of the thing itself is fine), or serious analysis, report, or research decks unless it is an object diagram. It costs more."
+                  }
+                },
+                "required": [
+                  "prompt"
+                ]
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "images"
+          ]
+        }
+      },
+      {
+        "name": "organize_slides",
+        "description": "Modify the structure of the Slides project identified by required project_id. Use this instead of calling slides/init_slides again when adding pages to an existing deck. Add all new slides in one call, edit added slides afterward, and provide the complete active slide set when reordering.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required exact deck id returned by slides/init_slides or slides/attach_slides."
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "add",
+                "delete",
+                "reorder"
+              ],
+              "description": "Structural operation to perform on the identified deck."
+            },
+            "slide_data": {
+              "type": "array",
+              "description": "Slide modifications. add: new slide definitions; delete: targets; reorder: every active slide in the desired order.",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slide_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$",
+                    "description": "Slide id to add, delete, or reorder."
+                  },
+                  "slide_number": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Optional 1-based target for delete/reorder. Prefer slide_id."
+                  },
+                  "page_title": {
+                    "type": "string",
+                    "description": "Title of a new slide."
+                  },
+                  "summary": {
+                    "type": "string",
+                    "description": "One- or two-sentence content summary."
+                  },
+                  "slide_template_key": {
+                    "type": "string",
+                    "description": "Template page ID this slide should follow (from the slides/get_template page catalog). On a templated deck, give every added slide a valid key so its template page (HTML, or manus-pptx XML for PPTX templates) is injected before you author it."
+                  },
+                  "position": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "1-based insertion position for add; defaults to the end."
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "slide_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "slide_number"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "operation",
+            "slide_data"
+          ]
+        }
+      },
+      {
+        "name": "write_notes",
+        "description": "Write or update speaker notes for slides in the deck identified by required project_id. Use this for every request about presentation notes, speaker scripts, or talking points — generating, rewriting, restyling, or clearing them. Partial update: slides not listed keep their current notes; pass note=\"\" to clear one. Notes save live into the studio speaker-notes panel and presenter view and are included in PPTX exports — no slides/present call is needed for notes to appear.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required exact deck id returned by slides/init_slides or slides/attach_slides."
+            },
+            "notes": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Speaker notes to write, one entry per targeted slide. Slides not listed are left unchanged.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slide_id": {
+                    "type": "string",
+                    "description": "Slide id to write the note for."
+                  },
+                  "slide_number": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Optional 1-based target. Prefer slide_id."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Complete speaker note for this slide in natural speaking voice, plain text only (no Markdown). An empty string clears the note."
+                  }
+                },
+                "required": [
+                  "note"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "slide_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "slide_number"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "notes"
+          ]
+        }
+      },
+      {
+        "name": "present",
+        "description": "Send one visible delivery card for project_id after checks, once per deck per turn. Never use for QA. Fix explicit rejections on the same project before retrying. If uncertain, verify this turn’s result or card instead of resending. A card is not a downloadable file; use slides/export for an outstanding explicit file request.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required exact deck id returned by slides/init_slides or slides/attach_slides."
+            },
+            "title": {
+              "type": "string",
+              "description": "Optional updated deck title."
+            },
+            "reviewed_layout": {
+              "type": "string",
+              "description": "Only after an explicit no-card layout review: return its exact code if the flagged layout is intentional or fits. Omit after fixes."
+            }
+          },
+          "required": [
+            "project_id"
+          ]
+        }
+      },
+      {
+        "name": "export",
+        "description": "Call ONLY when the user has explicitly asked in this task for a downloadable PDF/PPTX file that has not been delivered yet, including a request made before clarifying questions or an interruption. generate_mode \"pptx\", a Slides scene parameter such as {\"mode\":\"pptx\"}, or a file exported in an earlier turn is NOT such a request; by default deliver only the manus-resource:// link from slides/present. An explicit request for an editable .pptx file or to export and attach counts. Export does not make image-mode text or charts individually editable; resolve that content requirement with the user before authoring, not by exporting. Use the delivered project_id and version_id when given; otherwise exports the current version. Link the returned absolute path. If \"in_progress\", conversion continues server-side — retry the same call after ~30s (resumes from cache).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required exact deck id returned by slides/init_slides or slides/attach_slides."
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "pdf",
+                "pptx"
+              ],
+              "description": "Target export format."
+            },
+            "version_id": {
+              "type": "string",
+              "description": "Optional historical version id. Defaults to the current version."
+            },
+            "output_dir": {
+              "type": "string",
+              "description": "Optional absolute output directory under the Slides project root. Defaults to that root."
+            }
+          },
+          "required": [
+            "project_id",
+            "format"
+          ]
+        }
+      },
+      {
+        "name": "attach_slides",
+        "description": "Materialize an existing Slides resource in this runtime and return the project_id required by later deck operations. Attaching one deck does not replace or select any other deck in the session.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "resource_uri": {
+              "type": "string",
+              "description": "Stable manus-resource:// URI for a Slides deck."
+            }
+          },
+          "required": [
+            "resource_uri"
+          ]
+        }
+      }
+    ]
+  }
+}

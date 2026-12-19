@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-storage",
+  "materialized_at": "2026-12-19T00:36:42Z",
+  "registration_sha256": "88c1d0573868f443857c3974dac1de651c994706ce3d2a91a0d086c9360d9d9f",
+  "s3_uri": "",
+  "sha256": "df5d9a669079f0615eba845786930485737924fd007971d313098a99216f7cc2",
+  "version": "0.1.5"
+}

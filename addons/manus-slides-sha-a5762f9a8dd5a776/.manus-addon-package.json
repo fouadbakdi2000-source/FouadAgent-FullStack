@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-slides",
+  "materialized_at": "2026-12-19T04:48:59Z",
+  "registration_sha256": "5952a929b4dc953f6dcb98001a27601f2b6e01016cc8cfb9b06a28e4af3ed326",
+  "s3_uri": "",
+  "sha256": "a5762f9a8dd5a77637e2fa57793a1fb8c39be510523c759c206097284d9c0b4e",
+  "version": "0.0.1-prod.50327647398.554c7350"
+}

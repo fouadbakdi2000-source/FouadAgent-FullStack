@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-triggers",
+  "materialized_at": "2026-12-19T00:36:41Z",
+  "registration_sha256": "13ea2fd606423a643e52ed1fdf27c76f16acd09e20803a0fb1c45b61b08ef765",
+  "s3_uri": "",
+  "sha256": "a1cd59722817436c330989a999850298b7d4bc3277bbc27b06b530bc387cd597",
+  "version": "0.0.67"
+}

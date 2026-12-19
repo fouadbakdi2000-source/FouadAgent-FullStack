@@ -1,0 +1,103 @@
+{
+  "schema": "manus.slides.web_components/v1",
+  "addon_id": "manus-slides",
+  "widgets": {
+    "studio": {
+      "revision": "0b4abbe421e398b942563782b7433491992a928cc34edf5c82d2371f6145e388",
+      "dir": "widgets/studio-shell/0b4abbe421e398b9",
+      "files": {
+        "index.js": "8ee17094d7ab0d2292f6c1719609c9ef53a093b09c2e80f7c9634c3b606ef3e6",
+        "../../chunks/widgetTag-eqiR3RxC.js": "ec692f778641b47bc303097f24f5254297070d27f23dd2f58aba3cf00a4ad7bc",
+        "../../chunks/hostSurface-DyLQqBF-.js": "00f9aab7450324f3707c4e2006a1e60e62ec7f3b230fdb83820886e7944f9f7f",
+        "../../chunks/shellShared-dYAehq_d.js": "b6e448e0a0c906d4799a6911b0bcc57894599be257a67fb4b88041e5cd4dffce"
+      }
+    },
+    "chat-slide-card": {
+      "revision": "0433ecd7eac00a758058595c85db42b7d6f4d3eac46745d64310774de2e2f233",
+      "dir": "widgets/chat-slide-card/0433ecd7eac00a75",
+      "files": {
+        "index.js": "712b1e823516d18efa43e5d264a186936e971775427aeab6da601f163b2b8e7b",
+        "../../chunks/widgetTag-eqiR3RxC.js": "ec692f778641b47bc303097f24f5254297070d27f23dd2f58aba3cf00a4ad7bc",
+        "../../chunks/runtime.browser-BbxQFoV5.js": "3fe31a517d0ac7d1fd7a49e780cda0434905e4ceb179e96e85174a5a4d672142",
+        "../../chunks/bundle.l10n.zh-TW-CDYTEqwR.js": "4b3fe62aeb72f759b6139291f2625ab51a23b947fca91fe7814affab5ae4ccf6",
+        "../../chunks/bundle.l10n.zh-HK-C9PorXMR.js": "560215049b02c4424f3025fc97842e285357f342caf9c35987564e76e11630e7",
+        "../../chunks/bundle.l10n.vi-MkAcPotZ.js": "6675eef2f190e11279cf2b8fe5dabc79f428e7e00ce416a428741c2e1b6715e5",
+        "../../chunks/bundle.l10n.uk-D6x96P5I.js": "a4c1c157b40d513386e217b1b33ca22c44a058d5fb3e54422073cb1c6de31c37",
+        "../../chunks/bundle.l10n.tr-D7_8YB5E.js": "a1a5815a3013d005c043d8e6ea9be692b8f4154ec6740a1f68a9985cad0e97be",
+        "../../chunks/bundle.l10n.th-BkFM9ZT0.js": "9d2c604e52e3f90db64db75d0829bf8511681659542d768d16a1e8c37d186ff9",
+        "../../chunks/bundle.l10n.ru-DcFX4VGD.js": "cc669a967e5df37dda625ada7071c6de370e8767a1f821e73a5ba29c22e9d6bc",
+        "../../chunks/bundle.l10n.pt-PT-DBpgnFh9.js": "4c9273772ec63b66257e204a4f321252b9523aa1ccbf296dfc93c8d2db5ef8f9",
+        "../../chunks/bundle.l10n.pt-BR-Di2r9a5R.js": "58559ba502ae75d4a666202587b4a6f6640e3763876971ef11bafbf644e4805e",
+        "../../chunks/bundle.l10n.pl-B9d-44ej.js": "61ddd2e715bece8531daaecf8193349c6769b2950f4d3dc43c0f4cf1327315ee",
+        "../../chunks/bundle.l10n.nl-R1Z1RBFD.js": "14e8598e3092f14663b89d075826d50e8882ff6a8d008d9f8a576723361c9def",
+        "../../chunks/bundle.l10n.ko-EvaJSGUF.js": "cebf069705b2777275b002cc836e695c1e2d1073c3d3e7bae60227f0a1b820c6",
+        "../../chunks/bundle.l10n.ja-CrGWoBao.js": "4e4a4fa69c25ed21d3805543d0a912ccca91d1b856465d7ea68727b5912933a6",
+        "../../chunks/bundle.l10n.it-DFSU7O_R.js": "3e6ce6bb2dbc09800bdefe1f270078a13acdc1f35309707519a9653159980873",
+        "../../chunks/bundle.l10n.id-CBw7Cjwn.js": "1298abdc79a71b9ee22368d05ce26f84aebf63144915df1a23e05b17db9f3d04",
+        "../../chunks/bundle.l10n.hi-BwPdHPp0.js": "9c3ab2a9794991e7340b53ccb2642be9c5c3817e7b2f68a4d99e63432d492eb2",
+        "../../chunks/bundle.l10n.fr-CWRO6FUZ.js": "c36efccbb4034a35b08195d92b0fcd57048a741c61fada91cca27fa47112a8e3",
+        "../../chunks/bundle.l10n.fa-CBaLVgGe.js": "fcf66a4cf9fa9caa04130dffd78a4e28520407250693667772a7e59c9fec77fa",
+        "../../chunks/bundle.l10n.es-BfqRN4j1.js": "79ca293e85f60ce61ecdd8b9dff02dbcb171593aa96eec30e844da8cf302142b",
+        "../../chunks/bundle.l10n.es-419-Bs-k1_SV.js": "272456999f5e502b7d5ffd89f6e7eb449ecba4786e57ee12632e039ef6ebeadf",
+        "../../chunks/bundle.l10n.de-CnbEwf4l.js": "2857afc349f823ead206134ebd3e64cd942f97aae7dca9a82b4520a3a4206576",
+        "../../chunks/bundle.l10n.cs-DSouwhI5.js": "880f612ae46ad044073cf1de887e511980954570c16206972b5de1e89c0961f0",
+        "../../chunks/bundle.l10n.ar-DCXLUekk.js": "876e24269ce144f0a9c3b15dde0475ff72900c7d179605e1d2ae7d9296cc79fb",
+        "../../chunks/hostSurface-DyLQqBF-.js": "00f9aab7450324f3707c4e2006a1e60e62ec7f3b230fdb83820886e7944f9f7f",
+        "../../chunks/slideAspectRatios-DEwaVB3Y.js": "48bb3e4416dbc358dd4ebded54c1de188adc9fcf1b7c2d5ef1fdd145bb3d245b"
+      }
+    },
+    "slide-card": {
+      "revision": "00e9172c711851d93b46d86948bcfcbb86f6ab5aaa9d181a4f85c07d951e2bc8",
+      "dir": "widgets/slide-card/00e9172c711851d9",
+      "files": {
+        "index.js": "2ac195833b9291d664aa2ccdbd3d81c0cf4a24b90046275fdb06d409a864a340",
+        "../../chunks/widgetTag-eqiR3RxC.js": "ec692f778641b47bc303097f24f5254297070d27f23dd2f58aba3cf00a4ad7bc"
+      }
+    },
+    "notes-card": {
+      "revision": "7b76b8fde4893bf9b05b12afdc4901e4a438410697222cf19938c5d79dbd8bc8",
+      "dir": "widgets/notes-card/7b76b8fde4893bf9",
+      "files": {
+        "index.js": "8295ff34e1d82e15b75eef3d2798d9f0a6b9314fbd3a3e17f57379045c3b7705",
+        "../../chunks/widgetTag-eqiR3RxC.js": "ec692f778641b47bc303097f24f5254297070d27f23dd2f58aba3cf00a4ad7bc"
+      }
+    }
+  },
+  "slots": {
+    "revision": "cc5e92c6577345791431db8c8779ac8ede55e789dcc3fe100a0230aa155c2228",
+    "dir": "widgets/slots/cc5e92c657734579",
+    "files": {
+      "template-upload-dialog/index.js": "2286c02a68dd435c45d746901aac32cbaa40ca7b353f0fdfac857fb3d6a8fe9e",
+      "../../chunks/runtime.browser-BbxQFoV5.js": "3fe31a517d0ac7d1fd7a49e780cda0434905e4ceb179e96e85174a5a4d672142",
+      "../../chunks/bundle.l10n.zh-TW-CDYTEqwR.js": "4b3fe62aeb72f759b6139291f2625ab51a23b947fca91fe7814affab5ae4ccf6",
+      "../../chunks/bundle.l10n.zh-HK-C9PorXMR.js": "560215049b02c4424f3025fc97842e285357f342caf9c35987564e76e11630e7",
+      "../../chunks/bundle.l10n.vi-MkAcPotZ.js": "6675eef2f190e11279cf2b8fe5dabc79f428e7e00ce416a428741c2e1b6715e5",
+      "../../chunks/bundle.l10n.uk-D6x96P5I.js": "a4c1c157b40d513386e217b1b33ca22c44a058d5fb3e54422073cb1c6de31c37",
+      "../../chunks/bundle.l10n.tr-D7_8YB5E.js": "a1a5815a3013d005c043d8e6ea9be692b8f4154ec6740a1f68a9985cad0e97be",
+      "../../chunks/bundle.l10n.th-BkFM9ZT0.js": "9d2c604e52e3f90db64db75d0829bf8511681659542d768d16a1e8c37d186ff9",
+      "../../chunks/bundle.l10n.ru-DcFX4VGD.js": "cc669a967e5df37dda625ada7071c6de370e8767a1f821e73a5ba29c22e9d6bc",
+      "../../chunks/bundle.l10n.pt-PT-DBpgnFh9.js": "4c9273772ec63b66257e204a4f321252b9523aa1ccbf296dfc93c8d2db5ef8f9",
+      "../../chunks/bundle.l10n.pt-BR-Di2r9a5R.js": "58559ba502ae75d4a666202587b4a6f6640e3763876971ef11bafbf644e4805e",
+      "../../chunks/bundle.l10n.pl-B9d-44ej.js": "61ddd2e715bece8531daaecf8193349c6769b2950f4d3dc43c0f4cf1327315ee",
+      "../../chunks/bundle.l10n.nl-R1Z1RBFD.js": "14e8598e3092f14663b89d075826d50e8882ff6a8d008d9f8a576723361c9def",
+      "../../chunks/bundle.l10n.ko-EvaJSGUF.js": "cebf069705b2777275b002cc836e695c1e2d1073c3d3e7bae60227f0a1b820c6",
+      "../../chunks/bundle.l10n.ja-CrGWoBao.js": "4e4a4fa69c25ed21d3805543d0a912ccca91d1b856465d7ea68727b5912933a6",
+      "../../chunks/bundle.l10n.it-DFSU7O_R.js": "3e6ce6bb2dbc09800bdefe1f270078a13acdc1f35309707519a9653159980873",
+      "../../chunks/bundle.l10n.id-CBw7Cjwn.js": "1298abdc79a71b9ee22368d05ce26f84aebf63144915df1a23e05b17db9f3d04",
+      "../../chunks/bundle.l10n.hi-BwPdHPp0.js": "9c3ab2a9794991e7340b53ccb2642be9c5c3817e7b2f68a4d99e63432d492eb2",
+      "../../chunks/bundle.l10n.fr-CWRO6FUZ.js": "c36efccbb4034a35b08195d92b0fcd57048a741c61fada91cca27fa47112a8e3",
+      "../../chunks/bundle.l10n.fa-CBaLVgGe.js": "fcf66a4cf9fa9caa04130dffd78a4e28520407250693667772a7e59c9fec77fa",
+      "../../chunks/bundle.l10n.es-BfqRN4j1.js": "79ca293e85f60ce61ecdd8b9dff02dbcb171593aa96eec30e844da8cf302142b",
+      "../../chunks/bundle.l10n.es-419-Bs-k1_SV.js": "272456999f5e502b7d5ffd89f6e7eb449ecba4786e57ee12632e039ef6ebeadf",
+      "../../chunks/bundle.l10n.de-CnbEwf4l.js": "2857afc349f823ead206134ebd3e64cd942f97aae7dca9a82b4520a3a4206576",
+      "../../chunks/bundle.l10n.cs-DSouwhI5.js": "880f612ae46ad044073cf1de887e511980954570c16206972b5de1e89c0961f0",
+      "../../chunks/bundle.l10n.ar-DCXLUekk.js": "876e24269ce144f0a9c3b15dde0475ff72900c7d179605e1d2ae7d9296cc79fb",
+      "../../chunks/hostSurface-DyLQqBF-.js": "00f9aab7450324f3707c4e2006a1e60e62ec7f3b230fdb83820886e7944f9f7f",
+      "desktop-welcome/index.js": "43aef15239112424b276cfef8604de3bbe4ea4d63d599b054d2577de28cc6061",
+      "welcome/index.js": "436d91136cfd477b05d84d1e15e526784e9df1e356ae3cf6399db6e80a02326c",
+      "../../chunks/shellShared-dYAehq_d.js": "b6e448e0a0c906d4799a6911b0bcc57894599be257a67fb4b88041e5cd4dffce",
+      "style-switch/index.js": "868c1f560ae55cfc95644df31b405e71050457d0db2701f74daba0e8ec57c834",
+      "../../chunks/slideAspectRatios-DEwaVB3Y.js": "48bb3e4416dbc358dd4ebded54c1de188adc9fcf1b7c2d5ef1fdd145bb3d245b"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-webdev",
+  "materialized_at": "2026-12-19T00:36:43Z",
+  "registration_sha256": "c2d5e701a9cdcedd75500d73341b6f4e6548e9b7713ba6f946f9977bf32900f5",
+  "s3_uri": "",
+  "sha256": "08b370d30781f3e79067bc87ed211e6e03efd6a4c7f113ad180b7cf0cf914b67",
+  "version": "0.0.88"
+}

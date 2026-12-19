@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-tasks",
+  "materialized_at": "2026-12-19T00:36:41Z",
+  "registration_sha256": "b2006576dc8e3b654d580722396c19f09456eb7376aedb71734c3bcfa9f9a16d",
+  "s3_uri": "",
+  "sha256": "67cb6535121bd46802251add6cf93308cb25715f8c694933dae42b71143a09c4",
+  "version": "0.0.46"
+}

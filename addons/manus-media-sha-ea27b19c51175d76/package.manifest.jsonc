@@ -1,0 +1,413 @@
+{
+  "schema_version": "0.1",
+  "kind": "manus_addon_package",
+  "distribution": "managed",
+  "update_mode": "hot",
+  "host_permissions": [
+    "file.storage.transfer",
+    "notification.send",
+    "session.access.check",
+    "execution_context.read",
+    "execution_context.identity.read",
+    "billing.credits.charge",
+    "billing.credits.charge_async",
+    "user.consent.read",
+    "user.consent.write",
+    "user.preference.read",
+    "user.preference.write",
+    "session.assets.read",
+    "library.assets.read"
+  ],
+  "addon": {
+    "id": "manus-media",
+    "version": "0.1.0",
+    "owner": "manus",
+    "display_name": "Manus Media",
+    "description": "AI video generation, editing, and upscaling Addon with Creative Studio widget, Runtime/Device MCP, and Skill.",
+    "backend_mode": "addon_server"
+  },
+  "addon_server": {
+    "healthcheck_path": "/health",
+    "auth_mode": "manus_session_context",
+    "browser_credential": "subject_token",
+    "subject_deletion": true,
+    "managed_by": "addon_ci"
+  },
+  "credential": {
+    "auth_method": "private_key_jwt"
+  },
+  "replaces": {
+    "tools": {
+      "manus-tools": [
+        "generate_video",
+        "generate_video_variation",
+        "upscale_video"
+      ]
+    }
+  },
+  "mcp_servers": {
+    "media": {
+      "execution_mode": "runtime_mcp",
+      "execution_modes": [
+        "runtime_mcp",
+        "device_mcp"
+      ],
+      "description": "Generate, edit, and upscale videos through the Manus Media Addon Server.",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "runtime/mcp/server.mjs"
+      ],
+      "env": {
+        "ADDON_SERVER_ENDPOINT": {
+          "source": "addon_server.public_endpoint"
+        }
+      },
+      "model_visible_tools": [
+        "generate_video",
+        "generate_video_variation",
+        "upscale_video",
+        "list_media_tasks",
+        "get_media_tasks"
+      ],
+      "host_callable_tools": [
+        "_resume_video_task",
+        "_cancel_video_task",
+        "_sync_media_workspace"
+      ],
+      "tool_auth": {
+        "generate_video": {
+          "type": "subject_token"
+        },
+        "generate_video_variation": {
+          "type": "subject_token"
+        },
+        "upscale_video": {
+          "type": "subject_token"
+        },
+        "list_media_tasks": {
+          "type": "subject_token"
+        },
+        "get_media_tasks": {
+          "type": "subject_token"
+        },
+        "_resume_video_task": {
+          "type": "subject_token"
+        },
+        "_cancel_video_task": {
+          "type": "subject_token"
+        },
+        "_sync_media_workspace": {
+          "type": "subject_token"
+        }
+      },
+      "result_effects": [
+        "host_prompt_upgrade"
+      ]
+    }
+  },
+  "agent_hooks": {
+    "creative-studio-workspace-sync": {
+      "trigger": "host_user_chat",
+      "activation": "session",
+      "session_kinds": [
+        "main"
+      ],
+      "handler": {
+        "mcp_server": "media",
+        "tool": "_sync_media_workspace"
+      },
+      "failure": "best_effort",
+      "result_kinds": [
+        "agent_reminder"
+      ]
+    }
+  },
+  "resources": {
+    "media": {
+      "schema": "manus.addon.resource/v1",
+      "uri_scheme": "manus-resource",
+      "uri_template": "manus-resource://manus-media/media",
+      "content_kind": "media",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/resources/media/resolve",
+      "viewer": {
+        "type": "addon_widget",
+        "widget_id": "media",
+        "widget_uri_template": "manus-widget://manus-media/media"
+      },
+      "capabilities": [
+        "preview",
+        "refresh"
+      ]
+    },
+    "task": {
+      "schema": "manus.addon.resource/v1",
+      "uri_scheme": "manus-resource",
+      "uri_template": "manus-resource://manus-media/task/{task_id}",
+      "content_kind": "media",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/resources/task/resolve",
+      "viewer": {
+        "type": "addon_widget",
+        "widget_id": "media",
+        "widget_uri_template": "manus-widget://manus-media/media"
+      },
+      "capabilities": [
+        "preview",
+        "refresh"
+      ]
+    },
+    "video-approval": {
+      "schema": "manus.addon.resource/v1",
+      "uri_scheme": "manus-resource",
+      "uri_template": "manus-resource://manus-media/video-approval/{task_id}",
+      "content_kind": "media",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/resources/video-approval/resolve",
+      "capabilities": [
+        "refresh"
+      ]
+    },
+    "media-use-consent": {
+      "schema": "manus.addon.resource/v1",
+      "uri_scheme": "manus-resource",
+      "uri_template": "manus-resource://manus-media/media-use-consent/{consent_id}",
+      "content_kind": "media",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/resources/media-use-consent/resolve",
+      "capabilities": [
+        "refresh"
+      ]
+    },
+    "video-quota-wall": {
+      "schema": "manus.addon.resource/v1",
+      "uri_scheme": "manus-resource",
+      "uri_template": "manus-resource://manus-media/video-quota-wall/{wall_id}",
+      "content_kind": "media",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/resources/video-quota-wall/resolve",
+      "capabilities": [
+        "refresh"
+      ]
+    }
+  },
+  "widgets": {
+    "video-generation-card": {
+      "type": "card",
+      "version": "0.1.0",
+      "uri_scheme": "manus-widget",
+      "uri_template": "manus-widget://manus-media/video-generation-card",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/widgets/video-generation-card/resolve",
+      "skeleton": {
+        "type": "card",
+        "width": 568,
+        "height": 54,
+        "mobile": {
+          "width": 343,
+          "height": 54
+        }
+      },
+      "frontend": {
+        "type": "web_component",
+        "tag": "manus-media--video-generation-card",
+        "path": "static/ui/widgets/video-generation-card/index.js",
+        "events": [
+          "open"
+        ]
+      }
+    },
+    "media": {
+      "type": "page",
+      "version": "0.1.0",
+      "uri_scheme": "manus-widget",
+      "uri_template": "manus-widget://manus-media/media",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/widgets/media/resolve",
+      "frontend": {
+        "type": "web_component",
+        "tag": "manus-media--media",
+        "path": "static/ui/widgets/media/index.js"
+      }
+    },
+    "video-approval-card": {
+      "type": "card",
+      "version": "0.1.0",
+      "uri_scheme": "manus-widget",
+      "uri_template": "manus-widget://manus-media/video-approval-card",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/widgets/video-approval-card/resolve",
+      "skeleton": {
+        "type": "card",
+        "width": 520,
+        "height": 116,
+        "mobile": {
+          "width": 343,
+          "height": 148
+        }
+      },
+      "frontend": {
+        "type": "web_component",
+        "tag": "manus-media--video-approval-card",
+        "path": "static/ui/widgets/video-approval-card/index.js"
+      }
+    },
+    "media-consent-card": {
+      "type": "card",
+      "version": "0.1.0",
+      "uri_scheme": "manus-widget",
+      "uri_template": "manus-widget://manus-media/media-consent-card",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/widgets/media-consent-card/resolve",
+      "skeleton": {
+        "type": "card",
+        "width": 520,
+        "height": 348,
+        "mobile": {
+          "width": 343,
+          "height": 412
+        }
+      },
+      "frontend": {
+        "type": "web_component",
+        "tag": "manus-media--media-consent-card",
+        "path": "static/ui/widgets/media-consent-card/index.js"
+      }
+    },
+    "video-upsell-banner": {
+      "type": "card",
+      "version": "0.1.0",
+      "uri_scheme": "manus-widget",
+      "uri_template": "manus-widget://manus-media/video-upsell-banner",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/widgets/video-upsell-banner/resolve",
+      "skeleton": {
+        "type": "card",
+        "width": 460,
+        "height": 74,
+        "mobile": {
+          "width": 343,
+          "height": 84
+        }
+      },
+      "frontend": {
+        "type": "web_component",
+        "tag": "manus-media--video-upsell-banner",
+        "path": "static/ui/widgets/video-upsell-banner/index.js"
+      }
+    },
+    "video-quota-wall-card": {
+      "type": "card",
+      "version": "0.1.0",
+      "uri_scheme": "manus-widget",
+      "uri_template": "manus-widget://manus-media/video-quota-wall-card",
+      "resolve_endpoint": "${ADDON_PUBLIC_ENDPOINT}/api/v1/widgets/video-quota-wall-card/resolve",
+      "skeleton": {
+        "type": "card",
+        "width": 480,
+        "height": 76,
+        "mobile": {
+          "width": 343,
+          "height": 88
+        }
+      },
+      "frontend": {
+        "type": "web_component",
+        "tag": "manus-media--video-quota-wall-card",
+        "path": "static/ui/widgets/video-quota-wall-card/index.js"
+      }
+    }
+  },
+  "slots": {
+    "sidebar_new_tab_entry/v1": {
+      "resource_uri": "manus-resource://manus-media/media",
+      "widget_uri": "manus-widget://manus-media/media"
+    }
+  },
+  "skills": {
+    "media": {
+      "name": "media",
+      "mcp_server": "media",
+      "path": "runtime/skill"
+    }
+  },
+  "extensions": {
+    "manual_media_updated": {
+      "schema": "manus.addon.notification/v1",
+      "tag": "manual_media_updated",
+      "text": "User created or updated media in Creative Studio.",
+      "behavior": "remind",
+      "presentation": "reminder",
+      "payload": "json"
+    },
+    "media_use_consent": {
+      "schema": "manus.addon.notification/v1",
+      "tag": "media_use_consent",
+      "text": "User confirmed the media generation terms and consent.",
+      "behavior": "wake",
+      "presentation": "reminder",
+      "payload": "json"
+    },
+    "video_approval_resolved": {
+      "schema": "manus.addon.notification/v1",
+      "tag": "video_approval_resolved",
+      "text": "User resolved the high-cost video generation approval card.",
+      "behavior": "wake",
+      "presentation": "reminder",
+      "payload": "json"
+    },
+    "video_queue_fallback_switch": {
+      "schema": "manus.addon.notification/v1",
+      "tag": "video_queue_fallback_switch",
+      "text": "User chose to switch from the queued video model to the fallback video model. Immediately generate the requested video using the fallback model specified in payload (this fallback generation uses credits, not free Video Boost), preserving the original prompt, settings, and references.",
+      "behavior": "interrupt",
+      "presentation": "reminder",
+      "payload": "json"
+    },
+    "video_queue_skip_with_credits": {
+      "schema": "manus.addon.notification/v1",
+      "tag": "video_queue_skip_with_credits",
+      "text": "User chose to cancel the free queued video task and generate immediately using credits with the original model. Immediately call generate_video with skip_free_promotion: true, keeping the original model, prompt, settings, and references specified in payload.",
+      "behavior": "interrupt",
+      "presentation": "reminder",
+      "payload": "json"
+    }
+  },
+  "device_artifacts": [
+    {
+      "target": {
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      "path": "device/darwin-arm64.tar.gz"
+    },
+    {
+      "target": {
+        "os": "darwin",
+        "arch": "amd64"
+      },
+      "path": "device/darwin-amd64.tar.gz"
+    },
+    {
+      "target": {
+        "os": "linux",
+        "arch": "amd64",
+        "libc": "gnu"
+      },
+      "path": "device/linux-amd64-gnu.tar.gz"
+    },
+    {
+      "target": {
+        "os": "linux",
+        "arch": "arm64",
+        "libc": "gnu"
+      },
+      "path": "device/linux-arm64-gnu.tar.gz"
+    },
+    {
+      "target": {
+        "os": "windows",
+        "arch": "amd64"
+      },
+      "path": "device/windows-amd64.tar.gz"
+    },
+    {
+      "target": {
+        "os": "windows",
+        "arch": "arm64"
+      },
+      "path": "device/windows-arm64.tar.gz"
+    }
+  ]
+}

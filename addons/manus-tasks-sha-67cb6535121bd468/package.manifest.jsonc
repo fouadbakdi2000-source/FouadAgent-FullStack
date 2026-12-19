@@ -1,0 +1,94 @@
+{
+  "schema_version": "0.1",
+  "kind": "manus_addon_package",
+  "distribution": "managed",
+  "update_mode": "hot",
+  "host_permissions": ["manus_api.access", "manus_api.tasks", "manus_api.projects"],
+  "addon": {
+    "id": "manus-tasks",
+    "version": "0.0.46",
+    "owner": "manus",
+    "display_name": "Manus Tasks",
+    "description": "Manage Manus tasks, Sections, Projects, task members, and temporary API access.",
+    "backend_mode": "none"
+  },
+  "mcp_servers": {
+    "manus-tasks": {
+      "execution_mode": "runtime_mcp",
+      "execution_modes": ["runtime_mcp", "device_mcp"],
+      "transport": "stdio",
+      "description": "Manage Manus tasks: create, find, rename, hide, share, archive, pin or favorite them; move them into, between or out of Projects or Sections; read their history and send them messages with file attachments, inspect their outline, search their conversation and files, or read full conversation segments; manage people on the current task. Also manage Sections and Projects. Call these tools directly for the current task or fewer than 10 tasks; for 10 or more, call get_access and script the Manus API. Also use get_access for operations with no direct tool, such as stopping a task, reusable agents or reading a full Project configuration. Parent agent only.",
+      "command": "node",
+      "args": ["runtime/server.mjs"],
+      "model_visible_tools": [
+        "get_access",
+        "create_task",
+        "update_task",
+        "list_tasks",
+        "list_sections",
+        "create_section",
+        "update_section",
+        "send_task_message",
+        "list_task_messages",
+        "upload_file",
+        "outline_task",
+        "search_task",
+        "list_task_files",
+        "read_task_conversation",
+        "create_project",
+        "update_project",
+        "list_projects",
+        "list_task_members",
+        "invite_task_collaborator",
+        "revoke_task_collaborator_invite",
+        "handover_task",
+        "cancel_task_handover"
+      ],
+      "tool_host_permissions": {
+        "get_access": ["manus_api.access"],
+        "list_task_members": ["manus_api.tasks"],
+        "invite_task_collaborator": ["manus_api.tasks"],
+        "revoke_task_collaborator_invite": ["manus_api.tasks"],
+        "handover_task": ["manus_api.tasks"],
+        "cancel_task_handover": ["manus_api.tasks"],
+        "outline_task": ["manus_api.tasks"],
+        "search_task": ["manus_api.tasks"],
+        "list_task_files": ["manus_api.tasks"],
+        "read_task_conversation": ["manus_api.tasks"]
+      }
+    }
+  },
+  "device_artifacts": [
+    {
+      "target": { "os": "darwin", "arch": "arm64" },
+      "path": "device/darwin-arm64.tar.gz"
+    },
+    {
+      "target": { "os": "darwin", "arch": "amd64" },
+      "path": "device/darwin-amd64.tar.gz"
+    },
+    {
+      "target": { "os": "windows", "arch": "arm64" },
+      "path": "device/windows-arm64.tar.gz"
+    },
+    {
+      "target": { "os": "windows", "arch": "amd64" },
+      "path": "device/windows-amd64.tar.gz"
+    },
+    {
+      "target": { "os": "linux", "arch": "arm64", "libc": "gnu" },
+      "path": "device/linux-arm64-gnu.tar.gz"
+    },
+    {
+      "target": { "os": "linux", "arch": "amd64", "libc": "gnu" },
+      "path": "device/linux-amd64-gnu.tar.gz"
+    }
+  ],
+  "skills": {
+    "manus-tasks": {
+      "name": "manus-tasks",
+      "mcp_server": "manus-tasks",
+      "path": "skills/manus-tasks"
+    }
+  }
+}

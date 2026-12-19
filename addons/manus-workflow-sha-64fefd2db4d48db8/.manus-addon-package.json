@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-workflow",
+  "materialized_at": "2026-12-19T00:36:41Z",
+  "registration_sha256": "287d25051e91ecc34175b38931171183167be705dacdcd83e38cb55acd1d2e4f",
+  "s3_uri": "",
+  "sha256": "64fefd2db4d48db819d1b4756719110fa7b565c8433348b8fa7a48901ae28060",
+  "version": "0.0.25"
+}

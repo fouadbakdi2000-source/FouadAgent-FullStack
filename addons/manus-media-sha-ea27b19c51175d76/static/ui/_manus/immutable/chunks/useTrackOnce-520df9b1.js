@@ -1,0 +1,1 @@
+import{r as c}from"./vendor-2d36f35c.js";import{u as o}from"./rpc-79273691.js";function u(t,r,s){const e=r==null?void 0:r.trim();return!s||!e||t.has(e)?!1:(t.add(e),!0)}function i(t,r,s){const e=c.useRef(new Set),n=o(s);c.useEffect(()=>{u(e.current,t,r)&&n()},[r,t,n])}export{i as u};

@@ -1,0 +1,747 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "webdev.search_game_assets",
+        "description": "Search ready-to-use Manus catalog assets and return ranked collections with selection facts. Published metadata.json and asset-catalog-index.json are authoritative for supplied facts and member paths; retrieve those members directly without archive listing. In Chinese user-facing text, call the Manus catalog 游戏素材库. For new-game builds, session-agent sourcing waits for successful initialization and the applicable Blueprint or implementation plan approval; follow the game-asset-catalog Skill. Initialization may internally assess metadata before publishing its Blueprint; do not invoke these tools early to reproduce that assessment. Standalone asset search or retrieval needs no project.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "filters": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "subcategory": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "sourceId": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "formats": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "tags": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "artStyles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "maxArchiveBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "snapshotId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev.access_game_assets",
+        "description": "Grant access to exact catalog paths from search, or bootstrap offline navigation without paths. Every result is saved privately on the current execution target; use the returned path with the installed game-asset-catalog retrieval helper. Published metadata.json and asset-catalog-index.json are authoritative for supplied facts and member paths; retrieve those members directly without archive listing. In Chinese user-facing text, call the Manus catalog 游戏素材库. For new-game builds, session-agent sourcing waits for successful initialization and the applicable Blueprint or implementation plan approval; follow the game-asset-catalog Skill. Initialization may internally assess metadata before publishing its Blueprint; do not invoke these tools early to reproduce that assessment. Standalone asset search or retrieval needs no project.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "snapshotId": {
+              "type": "string"
+            },
+            "paths": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev.init_project",
+        "description": "Create a managed Webdev web, Mobile Dev, or Game Dev project and open its stable live-preview window. Also returns the project's template-scoped Webdev guide path to read if it is not already in context. This is the entry for a new Addon project; to continue an existing project in a fresh sandbox use webdev.attach_project instead. If in Sandbox:\nPrefer initializing a Webdev project to make use of Manus infrastructure.\n\nIf in Studio:\nfirst follow webdev-worklocally for nearby-site rediscovery, the managed-versus-plain-local choice, and the intended website directory.\nExplain that managed development can synchronize website code to Manus.\nFor local Web and Game, call this tool after the managed-service and directory choices are resolved, before creating project files. The Addon checks the selected directory: empty directories initialize directly with a storage notice; nonempty directories return a code-storage confirmation card and pause before initialization. Only after that card notification, repeat the original call with the returned initRequestId; the Addon server verifies the decision; do not ask for the same approval separately or bypass the card.\n\nIn Studio and Cloud Computers (Local First), project_dir optionally selects an existing project directory accessible to the Host, including outside the task directory. Omit it to use the Session working directory. When the task starts in Home/Documents and a new project needs its own folder, create a dedicated child folder with normal tools and pass its absolute path; do not initialize the entire Home/Documents folder or ask the user to switch the task workspace. Shell cd or exec cwd alone does not select the init directory. No workspace_set_working_directory call is needed. The Session working directory stays unchanged; use the returned project_dir for subsequent file paths and terminal cwd. Ordinary platform-managed Sandbox workspaces are allocated by the platform; omit project_dir there. Set applicationKind explicitly. For new Cloud web projects, template defaults to web-db-user (React/Express/tRPC/Drizzle); choose flexible for another stack. For Web projects, select server and database independently of the template; omitted resources are not requested. The Addon applies initial settings that you can later change through webdev.config. For Local existing projects use flexible; never overlay a starter on existing code. \"mobile_app\" makes the Addon install its fixed Expo/React Native/TypeScript starter and fixed 8081+3000 runtime declaration in Cloud. \"game\" installs the selected engine starter in Cloud or Local First. Three.js uses TypeScript/Vite; only Godot prepares missing Godot 4.7.2 and matching Web export templates on macOS, Windows x64/arm64 and Linux x64/arm64. Managed Mobile requires Cloud; for a local mobile app request, follow webdev-worklocally and resolve Managed (switch this task to Cloud) versus Plain local before switching devices or initializing; ask only while this informed choice is unresolved. Plain local skips this Addon initialization. Do not pass framework, scaffold, platform or port options. For Web projects, declare via \"features\" the managed infrastructure the product needs now. Whatever you declare here is written into the project's stored config, and from then on the Webdev config API is the single place to change it. Successful initialization returns the applicable guidance: the Game setup or development workflow for Game, or the template-scoped Web/Mobile guide path (with Local read ranges in Studio). Reuse already-loaded guidance; do not pre-read it merely to initialize. Before Local First initialization, read /home/ubuntu/skills/webdev/worklocally/SKILL.md. For Local Web/Mobile before init/attach, read the entry router and Work Locally guide in ONE parallel tool-call batch of file reads using these 1-based inclusive line ranges: /home/ubuntu/skills/webdev/SKILL.md [1-38]; /home/ubuntu/skills/webdev/worklocally/SKILL.md [1-77], [78-152], [153-188]. Reuse the Work Locally guide afterward, then follow the template guide returned by initialization. For local Mobile requests, read them before choosing or switching to Cloud as well. Before Game initialization, read /home/ubuntu/skills/webdev/references/game-setup.md in one parallel tool call with every other applicable pre-init guide: the Local First guide above for Local First and /home/ubuntu/skills/webdev/references/game-multiplayer.md for online multiplayer in Godot or Three.js. For new Godot and Three.js games in Cloud or Local First, settle gameplay before calling this tool. A game or 2D/3D-only request leaves gameplay open: follow game-setup.md to run node \"/home/ubuntu/skills/webdev/scripts/suggest-game-templates.mjs\", offer three distinct ideas through the native question flow and wait for selection or custom input. Clear or explicitly delegated directions need no extra clarification; ordinary build requests are not delegation.  Choose gameEngine before installing a Game starter: explicit 2D uses godot, explicit 3D uses threejs; honor an explicit engine choice. Resolve any remaining 2D/3D ambiguity after gameplay selection, or an engine conflict with a selected template, before init. For Three.js, omit Blueprint references and omit gameStarter unless online multiplayer is requested, then pass generic-multiplayer; use ordinary Web build/checkpoint/deploy and source or generate 3D models only after Blueprint approval according to its saved model-generation choice and narrower restrictions; sharing artwork follows the initialization receipt. After gameplay is settled, both engines initialize and then present their Game Blueprint; wait for approval before implementation. Three.js has gameplay, 3D asset preferences, character rigging and animation, and online feature pages. Settle asset and animation preferences in the card using game-blueprint.md; preserve saved choices and narrower restrictions without duplicate chat questions. There are no effort, coverage or concept-review steps. The following gameplay starter and production-choice instructions apply only to Godot. Initialize with the complete request and recorded choices in description; omit gameBlueprintId and gameBlueprintRevision. If Fast prototype was explicitly selected, choose gameStarter: generic; otherwise select the matching gameStarter. Initialization creates the scaffold, then generates its Game Blueprint through a separate RunAgent planning call. Unresolved Development Effort, production and mockup choices remain in that Game Blueprint card, not separate questions; requested concepts still need explicit approval. Do not author a pre-init Blueprint for a new game or generate a regular Webdev Blueprint. After a card response read webdev.config GET game/blueprint (no Blueprint tool discovery) and follow its nextAction; only a structured planning_unavailable receipt hands setup to this session. Never automatically repeat initialization or inference. Existing legacy pre-init Blueprints still require their approval and canonical references. Before choosing a Shopify storefront stack, read /home/ubuntu/skills/webdev/references/shopify.md.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "title",
+            "description",
+            "applicationKind"
+          ],
+          "properties": {
+            "initRequestId": {
+              "type": "string",
+              "description": "Resume this exact local Web or Game initialization after the code-storage card decision. Use the request ID returned by the first call; repeat all original arguments and project_dir unchanged. This reference does not grant approval."
+            },
+            "name": {
+              "type": "string",
+              "description": "Short, memorable project name, preferably a single compact word such as myblog, userdash or payapi. Aim for 6–8 characters, at most 12. Use only lowercase letters and digits, starting with a letter."
+            },
+            "title": {
+              "type": "string",
+              "description": "Human-readable project title."
+            },
+            "description": {
+              "type": "string",
+              "description": "Write it in the current conversation language. For Web and Mobile projects: a brief description of the project in one or two sentences. For Game, the planner receives this description, not the session history: write a faithful, self-contained restatement of the full gameplay request, settled visual, asset-production and mockup choices, explicit delegation or no-questions instructions, and narrower constraints; preserve every requested feature, named technology and list item, never compress it into a one-line summary, and only record visual choices the user actually made. This is also the persisted project description; do not append language markers or other internal control instructions."
+            },
+            "gameEngine": {
+              "type": "string",
+              "enum": [
+                "godot",
+                "threejs"
+              ],
+              "description": "Game engine: godot for the existing 2D flow, threejs for browser 3D games (default when omitted). Resolve ambiguous direction with the user before initialization. Three.js uses its own starters: omit gameStarter for offline games, or pass generic-multiplayer for online multiplayer; omit pre-init Blueprint references."
+            },
+            "gameStarter": {
+              "type": "string",
+              "enum": [
+                "generic",
+                "platformer",
+                "bullet-hell",
+                "vertical-platformer",
+                "scroller",
+                "td",
+                "rts",
+                "trading-card",
+                "generic-multiplayer",
+                "puzzle",
+                "pinball"
+              ],
+              "description": "Three.js accepts only generic-multiplayer, for online multiplayer (Three.js client + Node server, with a playable Ring Out example); otherwise omit. Godot: if Fast prototype was explicitly selected, choose generic, including multiplayer requests. Otherwise choose a matching specialized gameplay starter. Otherwise choose generic-multiplayer for online multiplayer (Godot client + Node server, with a playable Pong example), or generic for offline games. Omit only for offline Generic."
+            },
+            "gameBlueprintId": {
+              "type": "string",
+              "description": "Legacy Game setup only: approved pre-init Blueprint identity; pair with gameBlueprintRevision. Omit for new games, whose Blueprint is generated by initialization. Never initialize again when projectInitialized is true."
+            },
+            "gameBlueprintRevision": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Legacy Game setup only: approvedRevision from the canonical pre-init Blueprint receipt. Its confirmed choices and starter are authoritative."
+            },
+            "applicationKind": {
+              "type": "string",
+              "enum": [
+                "web",
+                "mobile_app",
+                "game"
+              ],
+              "description": "Required. Set \"web\" for a Web project or exactly \"mobile_app\" for Mobile Dev. Mobile Dev always uses the platform Expo/React Native/TypeScript starter with server and database enabled automatically; omit features and template, even when the app needs a backend or persistent data. There is no framework/template/port choice. Set \"game\" in Cloud or Local First and select gameEngine: godot for 2D or threejs for 3D. Initialize every Game with server and database disabled: omit features or set both false, even when online functionality is requested. Record the complete request in description. For either engine, the Blueprint offers online choices and required services are enabled through webdev.config only after approval. Stripe Checkout needs a server and its separate integration setup through payments.md. For Godot, follow game-authentication.md or game-leaderboards.md to implement the requested backend and configure hybrid deployment when Game setup permits implementation. Local First Game always uses Manus-managed services; do not ask the managed-versus-plain-local question. Godot games default to the template's bundled display/body fonts with Noto Sans SC for Chinese in engine, UI and loading-screen text; user-uploaded fonts are unrestricted. This overrides generic Webdev font guidance; change the primary family only when the user explicitly requests another font, never because a generated visual style suggests one. Managed Mobile requires Cloud; a local mobile request must first resolve the Managed-versus-Plain-local choice, including disclosure of the Cloud switch."
+            },
+            "template": {
+              "type": "string",
+              "enum": [
+                "web-db-user",
+                "flexible"
+              ],
+              "description": "Web only. Cloud defaults to web-db-user: complete React/Express/tRPC/Drizzle code, with resources selected separately. Choose flexible for another stack or an existing Local project. Local new empty worktrees may explicitly select web-db-user. All initial settings remain editable."
+            },
+            "marketplaceTemplateId": {
+              "type": "string",
+              "description": "Cloud Web only. Set only when this conversation provides a Marketplace template ID (`marketplaceTemplateId: <id>` or legacy `Manus Marketplace template: <id>`); then call this once with that exact ID (and copyRequestId if `copyRequestId: <id>` or `Manus Marketplace copyRequestId: <id>` is also provided) and applicationKind \"web\", BEFORE planning. Copies that template starter into the user's account as a new private project and attaches it to this task. Omit template, features and project_dir."
+            },
+            "copyRequestId": {
+              "type": "string",
+              "description": "Cloud Web only, optional. Set only alongside marketplaceTemplateId when this conversation also provides `copyRequestId: <id>` (or legacy `Manus Marketplace copyRequestId: <id>`); pass that exact ID so init_project reuses the in-flight copy started on click instead of creating a duplicate project."
+            },
+            "features": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Web: the managed infrastructure needed now. Omit this field for Mobile Dev. Use false for a temporary first stage only when the user explicitly asks to start without that capability and add it later; enable it at the requested transition through the Webdev config API (`PUT .../config/features`). Never invent staged delivery. Without an explicit postponement, omit the keys you do not need and declare true what the product needs now. Whatever you declare is seeded into the stored project config. The platform can turn a capability ON later, so a capability you skip now can be added later; server and database can never be turned OFF, while Redis can be turned off later. Game always initializes with both capabilities off: omit features or set both false. Requested online choices are confirmed in Blueprint before enabling services through webdev.config.",
+              "properties": {
+                "server": {
+                  "type": "boolean",
+                  "description": "Web only; Game must omit or set false here and enable through config after Blueprint approval. Does this project need a server (Manus account login, private credentials, a database, webhooks, or scheduled work)? If the requested product includes Manus account login, set \"server\": true now. Omitted means false unless a requested database or Redis needs it."
+                },
+                "redis": {
+                  "type": "boolean",
+                  "description": "Web only. Disposable managed Redis per project. If true and server is omitted, the platform enables server too and reports it; explicit server:false is invalid. Default off. USD 0.75 for each UTC month it is still on at month end, plus daily usage per command, bandwidth and storage, charged to the Cloud balance. An exhausted Cloud balance (free Cloud allowance and paid balance) deletes data; recharge creates an empty instance. Read redis.md for prices and explain these semantics before enabling."
+                },
+                "database": {
+                  "type": "boolean",
+                  "description": "Web only; Game must omit or set false here and enable through config after Blueprint approval. Managed database. Omitted means false. If true and server is omitted, the platform enables server too and reports it; explicit server:false is invalid. Set false for an initial stage only when the user explicitly postpones it."
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev.attach_project",
+        "description": "Attach an existing Webdev project resource to this session before editing it. For an explicitly attached legacy website in a fresh Cloud task, pass legacy_project_id instead of resource_uri to adopt the same website and its saved history; do not create a copy. In Cloud, each task can attach at most one website using a platform-provided resource_uri or legacy_project_id. Pasted URLs, Share links, and task references cannot attach a website, so do not ask for links; to edit an unattached website, direct the user to start a new task from that website. In Studio and Cloud Computers (Local First), pass optional project_dir to select the intended existing working copy accessible to the Host, including outside the task directory without switching the Session working directory. Omit it to reuse this Session’s active project, or discover a declaration from the Session directory and its authorized ancestors. Resolve the user’s existing website/working-copy choice through webdev-worklocally before attaching. Shell cd and resource_uri alone do not select another directory. In Studio, a Resource reference, Project website or folder declaration alone is not a request to use the website. Do not attach for unrelated local work. Verify manus-webdev.json in the chosen working copy. Do not carry a source checkout website into a worktree without its declaration. If no applicable declaration exists, project_dir must be explicit before attach writes manus-webdev.json in that directory. An explicit project_dir is not silently replaced by an ancestor declaration. Do not attach at a parent first and then switch to the website child. In Cloud, this binds an existing project into a fresh sandbox that hosts none (use webdev.init_project to create a new project); call it alone and wait for its successful result and authoritative project_dir before any project operation. Do not batch it with generate_image, terminal, config, or another project action. Retry the same attach once only for retryable failures; otherwise follow the error guidance. Create a missing intended folder with normal tools before attaching. No workspace_set_working_directory call is needed. Use the returned project_dir for file paths and terminal cwd. In ordinary platform-managed Sandbox, omit project_dir. In Cloud, once the sandbox hosts a project this tool is withdrawn. In Local First, re-attach only the same Resource after a Host working-directory recovery to refresh the verified binding; never use it to switch to another website or as a generic push/preview retry. For existing games, reuse recorded_game_scope when supplied to recover gameplay, language, asset restrictions and explicitly approved concept decisions; it carries approved Blueprint choices only when approved, and a \"Game Blueprint not approved\" note marks an original brief instead. Continuing does not need webdev.config GET game/blueprint. A missing, pending or cancelled Blueprint never blocks attachment or continuation. Do not repeat settled setup questions or open a new Blueprint for routine continuation. Before Local First attachment, read /home/ubuntu/skills/webdev/worklocally/SKILL.md. For Local Web/Mobile before init/attach, read the entry router and Work Locally guide in ONE parallel tool-call batch of file reads using these 1-based inclusive line ranges: /home/ubuntu/skills/webdev/SKILL.md [1-38]; /home/ubuntu/skills/webdev/worklocally/SKILL.md [1-77], [78-152], [153-188]. Reuse the Work Locally guide afterward, then follow the template guide returned by attachment.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "resource_uri"
+              ]
+            },
+            {
+              "required": [
+                "legacy_project_id"
+              ]
+            }
+          ],
+          "properties": {
+            "legacy_project_id": {
+              "type": "string",
+              "description": "The legacy website project ID explicitly attached for editing in this new Cloud task."
+            },
+            "resource_uri": {
+              "type": "string",
+              "description": "The attached Webdev project Resource URI."
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev._resource_file_edit_completed",
+        "description": "Host-only marker for a file edit routed to this Addon resource.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "hook_id": {
+              "type": "string"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "project_dir": {
+              "type": "string"
+            },
+            "file_path": {
+              "type": "string"
+            },
+            "edited_path": {
+              "type": "string"
+            },
+            "supports_effects": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev._after_git_operation",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "hook_id": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            },
+            "command_truncated": {
+              "type": "boolean"
+            },
+            "cwd": {
+              "type": "string"
+            },
+            "exit_code": {
+              "type": "number"
+            },
+            "output_tail": {
+              "type": "string"
+            },
+            "output_truncated": {
+              "type": "boolean"
+            },
+            "full_output_path": {
+              "type": "string"
+            },
+            "resource_uri": {
+              "type": "string"
+            },
+            "project_dir": {
+              "type": "string"
+            },
+            "phase": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Host-only terminal post-exec tick that records a Webdev checkpoint when the canonical Git main tip advanced."
+      },
+      {
+        "name": "webdev._reconcile_runtime",
+        "description": "Host-only. Re-establishes this session Webdev project runtime state after the execution slot was replaced or resumed, then syncs the stored configuration into the running sandbox once.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "schema": {
+              "type": "string"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "content_kind": {
+                  "type": "string"
+                },
+                "project_id": {
+                  "type": "string"
+                },
+                "schema": {
+                  "type": "string"
+                },
+                "attempt_id": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string",
+                  "enum": [
+                    "prepare",
+                    "commit"
+                  ]
+                },
+                "resource_uri": {
+                  "type": "string"
+                },
+                "source_digest": {
+                  "type": "string"
+                },
+                "runtime_ports": {
+                  "type": "object",
+                  "properties": {
+                    "preview_port": {
+                      "type": "integer",
+                      "minimum": 1024,
+                      "maximum": 65535
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "content_kind",
+                "project_id"
+              ],
+              "additionalProperties": false
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "runtime_replaced",
+                "runtime_resumed",
+                "legacy_migration"
+              ]
+            }
+          },
+          "required": [
+            "reason"
+          ]
+        }
+      },
+      {
+        "name": "webdev._eval_confirm_blueprint",
+        "description": "Host-only evaluator action that confirms an already-open Webdev Blueprint card.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation_id"
+          ],
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "pattern": "^wdo_[0-9a-f]{24}$"
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev._eval_confirm_publish",
+        "description": "Host-only evaluator action that allows an already-open Webdev publish confirmation once without granting permanent consent.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation_id"
+          ],
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "pattern": "^wdo_[0-9a-f]{24}$"
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev._eval_submit_secrets",
+        "description": "Host-only evaluator action that submits test-only secret fixtures to an already-open Webdev input card.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation_id",
+            "values"
+          ],
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "pattern": "^wdo_[0-9a-f]{24}$"
+            },
+            "values": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 512,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev._run_start",
+        "description": "Host-only lifecycle hook that restores Webdev entry guidance at the start of an agent run.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "entry": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "marketplaceTemplateId": {
+                  "type": "string"
+                },
+                "copyRequestId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "webdev._context_compaction",
+        "description": "Host-only lifecycle hook that restores Webdev context after context compaction.",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "hook"
+          ],
+          "properties": {
+            "hook": {
+              "type": "string",
+              "enum": [
+                "context_compaction"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "webdev._context_snip",
+        "description": "Host-only lifecycle hook that restores Webdev context after a sliding-window snip.",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "hook"
+          ],
+          "properties": {
+            "hook": {
+              "type": "string",
+              "enum": [
+                "context_snip"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "webdev._execute_operation",
+        "description": "Host-only: execute an already authorized operation in this execution environment.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "resource_id",
+            "binding_id",
+            "operation_id"
+          ],
+          "properties": {
+            "resource_id": {
+              "type": "string"
+            },
+            "binding_id": {
+              "type": "string"
+            },
+            "operation_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev.take_screenshot",
+        "description": "Capture screenshots of the bound Cloud Webdev project for visual inspection; use this instead of launching a headless browser in the terminal. Captures run inside the sandbox and do not verify the browser-facing public Preview origin: they verify rendered layout, but an absolute URL pointing at an internal host (127.0.0.1, localhost) loads fine here and still fails for the user — keep browser-facing URLs relative. All paths in one call are captured concurrently, with at most 8 paths per call. Request the paths you need together instead of splitting them into sequential calls. Supports full-page capture (`full_page: true`) and custom viewports through `viewport_size` (e.g. [375, 812] for mobile, [768, 1024] for tablet); the default is desktop 1280x720. When screenshots are attached to this tool result as images, read them from the result itself — no separate image-viewing step. Every screenshot is also saved as a PNG file inside the sandbox at the returned absolute path; whenever an image is not attached (the result says so, or no images arrive), open its path with your image-viewing capability instead. The dev server must already be running on the applied self-config port. Screenshots cannot exercise interactions; use interactive browser steps only for a specific interaction question that code and HTTP checks cannot answer. Entrance animations are frozen at their final state, and elements below full opacity are made fully opaque; the PNG is not an unchanged sample of live animation or opacity. Full-page shots hide non-top position:fixed elements (such as floating buttons, cookie banners, and fixed footers), while retaining the top header and position:sticky elements. Missing fixed chrome in a full-page PNG does not mean it is absent from the page source. Never fix opacity, emphasis or motion, or re-add/restyle that chrome, based solely on these capture transformations.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "paths": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string"
+              },
+              "description": "Page paths to capture relative to the preview root (e.g. [\"/\", \"/settings\"]), each starting with \"/\". Defaults to [\"/\"]. At most 8 paths per call; all are captured concurrently."
+            },
+            "full_page": {
+              "type": "boolean",
+              "description": "When true, capture the entire scrollable page instead of just the viewport. Defaults to false."
+            },
+            "viewport_size": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer"
+              },
+              "description": "Optional [width, height] viewport in pixels. Defaults to desktop 1280x720; pass e.g. [375, 812] for a mobile breakpoint or [768, 1024] for tablet."
+            },
+            "brief": {
+              "type": "string",
+              "description": "Optional one-sentence description of the screenshot purpose (echoed in the result)."
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev.request_secrets",
+        "description": "Request one or more protected environment values through the platform input card. Call this immediately when the project needs a value that the user must provide. Never ask the user to paste a value in chat. Never copy values into files, shell commands, or messages. Request up to 12 environment-variable keys per call with a short description of why the application needs it. Provide optional secrets[].value only when the user has explicitly shared that value in chat; it prefills the card and still requires user confirmation. Otherwise omit it. value does not replace an existing stored value; when the user supplies a new value to replace it, also set replace_existing=true. Only pass environment when the user explicitly specifies Development (dev) or Production (production). Otherwise omit environment so the user can choose in the input card; do not pass all or null. dev and production store independent values for the same key. When the user explicitly requests different values in both environments, use separate calls, waiting for each card. A scoped request creates an override even if all has a fallback value; writing all never deletes scoped overrides. Replacing an existing value requires replace_existing=true and applies only to the target stored scope. A secret_values_required result means the input card is already open: stop the turn and wait. A secret_input_pending result means another input card is already open: do not ask the user in chat or retry. Wait for that card to settle; use webdev.config GET config to inspect pending_secret_input. If obsolete, withdraw its declaration with webdev.config {\"method\":\"DELETE\",\"path\":\"secrets/<KEY>\"}. An ok:true result opens no card: every requested key was already configured in the explicit target scope, or had an all fallback when environment was omitted. Completion applies the declarations automatically; no settlement call is needed. If the user completes a replacement card, never repeat the replace_existing=true request to refresh the runtime because that opens another replacement card; use webdev.config GET config instead. If the user cancels, do not reopen the card unless they ask. Completion only covers the requested environment; saving production does not publish or load dev. GET config reports configured_environments: the stored all/dev/production scopes, never their values. The input card can securely reuse existing Connector candidates; never retrieve their values to populate value. Never read stored secrets for prefill. When the website server needs to start Manus tasks via Manus OpenAPI, request MANUS_OPEN_API_KEY alone without value so the user can authorize automatic key creation.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "secrets"
+          ],
+          "properties": {
+            "environment": {
+              "type": "string",
+              "enum": [
+                "dev",
+                "production"
+              ],
+              "description": "Only pass environment when the user explicitly specifies Development (dev) or Production (production). Otherwise omit it so the user can choose in the input card; do not pass all or null. Use separate requests for explicitly requested different dev and production values."
+            },
+            "secrets": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "description"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9_]{0,127}$"
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384,
+                    "description": "Optional suggested value, only when the user has explicitly shared it in chat. Prefills the input card for user confirmation. value does not replace an existing stored value; when the user supplies a new value to replace it, also set replace_existing=true; never read an existing secret to supply this field."
+                  },
+                  "replace_existing": {
+                    "type": "boolean",
+                    "description": "Explicitly request a replacement only in the target stored scope. Existing values in other environments are never overwritten."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev.config",
+        "description": "Call the active Webdev project's configuration and runtime endpoints (paths carry no project segment): config | config/{domain} | runtime/dev-commands | runtime/post-edit | secrets/{NAME} | integrations/{stripe|shopify}/{enable|disconnect} | integrations/stripe/webhook | env | storage/gateway | storage/move | logs | infra/overview | infra/domains | game/blueprint | game/blueprint/{refresh|update|close|concepts} | game/multiplayer | game/sharing/prepare | game/sharing/releases/{sha} | security/findings | security/scan/{start|finish|fail} | security/api-auth | security/api-auth/public-paths | authentication/login-providers | marketplace | marketplace/audit/complete | marketplace/listing/draft | marketplace/media/presign | publish | publish/requests/{operationId}.\n\nReturns a JSON envelope (typically {ok, revision}). Use webdev.request_secrets whenever the user must supply a secret value, and never end the task solely because action_url is present. See the Webdev Skill and its linked references for per-path schemas and rules.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "path"
+          ],
+          "properties": {
+            "method": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "PUT",
+                "POST",
+                "DELETE"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "body": {
+              "type": "object"
+            },
+            "query": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "webdev._async_output",
+        "description": "Host-only. Reserves, resolves, and settles managed asynchronous output locations.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "schema": {
+              "type": "string"
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "reserve",
+                "refresh_upload",
+                "resolve",
+                "complete",
+                "fail"
+              ]
+            },
+            "resourceId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schema",
+            "operation"
+          ]
+        }
+      },
+      {
+        "name": "webdev._resume_publish",
+        "description": "Host-only: resume observation of an already submitted publication.",
+        "inputSchema": {
+          "type": "object",
+          "required": [
+            "job_id",
+            "attempt",
+            "attempt_token"
+          ],
+          "properties": {
+            "job_id": {
+              "type": "string"
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attempt_token": {
+              "type": "string"
+            },
+            "recovering": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

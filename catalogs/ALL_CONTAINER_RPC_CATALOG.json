@@ -1,0 +1,1354 @@
+{
+  "mcp_core_tools": [
+    [
+      "shell",
+      "command: str, cwd: str = \"/home/ubuntu\", timeout_seconds: int = 60"
+    ],
+    [
+      "list_directory",
+      "path: str = \"/home/ubuntu\", max_entries: int = 500"
+    ],
+    [
+      "read_file",
+      "path: str, offset: int = 0, max_bytes: int = MAX_READ_CHUNK"
+    ],
+    [
+      "write_file",
+      "path: str, content: str, encoding: str = \"utf-8\", append: bool = False, create_parents: bool = True"
+    ],
+    [
+      "invoke_addon_tool",
+      "addon_name: str, tool_name: str, arguments_json: str = \"{}\", subject_token: str = \"\""
+    ],
+    [
+      "unified_auth_token",
+      "session_id: str = \"\", ttl_seconds: int = 3600"
+    ]
+  ],
+  "addon_rpc_services": {
+    "manus-media": [
+      {
+        "method": "generate_video",
+        "description": "Generate a video using AI based on prompts and visual references.\n\n<instructions>\n- This tool generates short clips with",
+        "params": [
+          "brief",
+          "path",
+          "model",
+          "prompt",
+          "aspect_ratio",
+          "resolution",
+          "references",
+          "video_references",
+          "audio_references",
+          "video_reference",
+          "audio_reference",
+          "duration_seconds",
+          "generate_audio",
+          "keyframes",
+          "task_type",
+          "skip_free_promotion"
+        ]
+      },
+      {
+        "method": "generate_video_variation",
+        "description": "Edit or modify an existing video using AI based on a source video and prompt.\n\n<instructions>\n- Save path MUST be an abs",
+        "params": [
+          "brief",
+          "path",
+          "model",
+          "video",
+          "video_references",
+          "prompt",
+          "resolution",
+          "generate_audio"
+        ]
+      },
+      {
+        "method": "upscale_video",
+        "description": "Upscale an existing MP4 or MOV video while preserving its aspect ratio, audio, and duration.\n\n<instructions>\n- Provide `",
+        "params": [
+          "brief",
+          "video",
+          "path"
+        ]
+      },
+      {
+        "method": "list_media_tasks",
+        "description": "List media generation and editing tasks in the current session, including tasks created, regenerated, or modified manual",
+        "params": [
+          "kind",
+          "limit"
+        ]
+      },
+      {
+        "method": "get_media_tasks",
+        "description": "Inspect media tasks, download ready files, or start background delivery after a high-cost video approval.\n\n<instructions",
+        "params": [
+          "task_ids",
+          "batch_id",
+          "downloads",
+          "background"
+        ]
+      }
+    ],
+    "manus-slides": [
+      {
+        "method": "get_template",
+        "description": "Fetch an official Slides template by its exact template_id: returns the generate_modes the template supports (html, pptx",
+        "params": [
+          "template_id",
+          "generate_mode"
+        ]
+      },
+      {
+        "method": "init_slides",
+        "description": "Initialize one HTML, image, or PPTX presentation project and open its live Slides widget. Always pass the complete outli",
+        "params": [
+          "title",
+          "template_id",
+          "deck_topic",
+          "style_request",
+          "generate_mode",
+          "aspect_ratio",
+          "outline"
+        ]
+      },
+      {
+        "method": "generate_image_slide",
+        "description": "Generate one page of an image-mode deck with fixed gpt-image. Text and charts are flattened into the image, not individu",
+        "params": [
+          "project_id",
+          "slide_id",
+          "slide_number",
+          "content_prompt",
+          "references"
+        ]
+      },
+      {
+        "method": "generate_fast_cheap_image",
+        "description": "FAST & CHEAP image generation for slide visuals. Uses a low-cost, high-speed image model whose quality is good enough fo",
+        "params": [
+          "project_id",
+          "images"
+        ]
+      },
+      {
+        "method": "organize_slides",
+        "description": "Modify the structure of the Slides project identified by required project_id. Use this instead of calling slides/init_sl",
+        "params": [
+          "project_id",
+          "operation",
+          "slide_data"
+        ]
+      },
+      {
+        "method": "write_notes",
+        "description": "Write or update speaker notes for slides in the deck identified by required project_id. Use this for every request about",
+        "params": [
+          "project_id",
+          "notes"
+        ]
+      },
+      {
+        "method": "present",
+        "description": "Send one visible delivery card for project_id after checks, once per deck per turn. Never use for QA. Fix explicit rejec",
+        "params": [
+          "project_id",
+          "title",
+          "reviewed_layout"
+        ]
+      },
+      {
+        "method": "export",
+        "description": "Call ONLY when the user has explicitly asked in this task for a downloadable PDF/PPTX file that has not been delivered y",
+        "params": [
+          "project_id",
+          "format",
+          "version_id",
+          "output_dir"
+        ]
+      },
+      {
+        "method": "attach_slides",
+        "description": "Materialize an existing Slides resource in this runtime and return the project_id required by later deck operations. Att",
+        "params": [
+          "resource_uri"
+        ]
+      }
+    ],
+    "manus-tasks": [
+      {
+        "method": "get_access",
+        "description": "Get a temporary Manus API key for scripts when a request covers 10 or more tasks, for example searching task history and",
+        "params": []
+      },
+      {
+        "method": "create_task",
+        "description": "Start a separate user-visible Manus task only when the user explicitly asks for a new task or accepts a new-task suggest",
+        "params": [
+          "message",
+          "title",
+          "project_id",
+          "execution_environment",
+          "locale",
+          "interactive_mode",
+          "hide_in_task_list",
+          "share_visibility",
+          "agent_profile",
+          "speed_mode",
+          "main_model_id",
+          "sub_model_id",
+          "structured_output_schema"
+        ]
+      },
+      {
+        "method": "update_task",
+        "description": "Rename, hide, share, archive, pin or favorite a Manus task, or move it into, between or out of a Project or Section. Omi",
+        "params": [
+          "task_id",
+          "title",
+          "enable_visible_in_task_list",
+          "share_visibility",
+          "section_id",
+          "pinned",
+          "favorite",
+          "project_id",
+          "is_archived"
+        ]
+      },
+      {
+        "method": "list_tasks",
+        "description": "List tasks you can see on the Manus web, including IDs, status, owner, project_id, last_activity_at, current section_id ",
+        "params": [
+          "limit",
+          "cursor",
+          "order",
+          "scope",
+          "agent_id",
+          "project_id",
+          "oauth_client_id",
+          "api_key_id",
+          "is_archived",
+          "sort",
+          "owner_ids",
+          "owned_only",
+          "participant_id",
+          "keyword",
+          "status",
+          "is_favorite",
+          "is_shared",
+          "section_id"
+        ]
+      },
+      {
+        "method": "list_sections",
+        "description": "List your custom Manus sidebar Sections with IDs and names. These are personal task-list Sections, not Projects or defau",
+        "params": []
+      },
+      {
+        "method": "create_section",
+        "description": "Create a personal custom Manus sidebar section only when requested by the user. Names are trimmed and limited to 1–80 Un",
+        "params": [
+          "name"
+        ]
+      },
+      {
+        "method": "update_section",
+        "description": "Rename one of your custom Manus sidebar sections when requested by the user. Default sidebar partitions cannot be rename",
+        "params": [
+          "section_id",
+          "name"
+        ]
+      },
+      {
+        "method": "send_task_message",
+        "description": "Send instructions to a task you can chat in on the Manus web: your own tasks, and other people's tasks where you have wr",
+        "params": [
+          "task_id",
+          "message",
+          "agent_profile",
+          "speed_mode",
+          "main_model_id",
+          "sub_model_id",
+          "structured_output_schema",
+          "clear_connectors"
+        ]
+      },
+      {
+        "method": "list_task_messages",
+        "description": "Read the public message history of an accessible task. Follow next_cursor for another page.",
+        "params": [
+          "task_id",
+          "limit",
+          "cursor",
+          "order"
+        ]
+      },
+      {
+        "method": "upload_file",
+        "description": "Upload local files once to reuse them in several create_task or send_task_message calls; to attach files to one message,",
+        "params": [
+          "paths"
+        ]
+      },
+      {
+        "method": "outline_task",
+        "description": "Get the outline of an accessible task (your own, shared/collaborator, or referenced via `<referenced_task id=\"...\" />`):",
+        "params": [
+          "task_id"
+        ]
+      },
+      {
+        "method": "search_task",
+        "description": "Search an accessible task (your own, shared/collaborator, or referenced). Conversation search covers all segments stored",
+        "params": [
+          "task_id",
+          "query",
+          "scope"
+        ]
+      },
+      {
+        "method": "list_task_files",
+        "description": "List the files/artifacts of an accessible task (no query needed), most recent first: one line per file with its physical",
+        "params": [
+          "task_id",
+          "offset",
+          "limit"
+        ]
+      },
+      {
+        "method": "read_task_conversation",
+        "description": "Read ONE segment of an accessible task's conversation per call. Returns JSONL: the first line is metadata (task / scope ",
+        "params": [
+          "task_id",
+          "start_segment_endpoint",
+          "end_segment_endpoint",
+          "around_event_id",
+          "after"
+        ]
+      },
+      {
+        "method": "create_project",
+        "description": "Create a Manus project without an additional confirmation.",
+        "params": [
+          "name",
+          "instruction"
+        ]
+      },
+      {
+        "method": "update_project",
+        "description": "Update an accessible project without an additional confirmation. Omitted or null fields remain unchanged. connector_ids ",
+        "params": [
+          "project_id",
+          "name",
+          "description",
+          "instruction",
+          "connector_ids",
+          "skill_ids"
+        ]
+      },
+      {
+        "method": "list_projects",
+        "description": "List accessible Manus projects.",
+        "params": []
+      },
+      {
+        "method": "list_task_members",
+        "description": "List the current task's owner, joined people, pending invitations and handover state, including whether it can be handed",
+        "params": [
+          "query"
+        ]
+      },
+      {
+        "method": "invite_task_collaborator",
+        "description": "Invite one person by email to the current task, only when a person in this task asks. Never guess the email. Read refere",
+        "params": [
+          "email",
+          "permission"
+        ]
+      },
+      {
+        "method": "revoke_task_collaborator_invite",
+        "description": "Cancel a pending invitation on the current task, only when a person in this task asks. Read references/members-and-hando",
+        "params": [
+          "email"
+        ]
+      },
+      {
+        "method": "handover_task",
+        "description": "Hand the current task over to one handover candidate, only when a person in this task asks. They become the owner only a",
+        "params": [
+          "email"
+        ]
+      },
+      {
+        "method": "cancel_task_handover",
+        "description": "Withdraw the pending handover that the owner started on the current task, only when a person in this task asks. Read ref",
+        "params": []
+      }
+    ],
+    "manus-triggers": [
+      {
+        "method": "triggers.create_trigger",
+        "description": "Create an enabled fixed-event trigger. Prefer this tool first: discover events, settings, filter fields and operators wi",
+        "params": [
+          "create_request_uid",
+          "title",
+          "description",
+          "instruction",
+          "target",
+          "expires_at",
+          "connectors",
+          "connector_accounts",
+          "project_id",
+          "entries"
+        ]
+      },
+      {
+        "method": "triggers.create_script_trigger",
+        "description": "Create an enabled scheduled script trigger only when the discovered events and filters cannot express the request and th",
+        "params": [
+          "create_request_uid",
+          "title",
+          "description",
+          "instruction",
+          "target",
+          "expires_at",
+          "connectors",
+          "connector_accounts",
+          "project_id",
+          "code",
+          "schedule_spec"
+        ]
+      },
+      {
+        "method": "triggers.update_trigger",
+        "description": "Completely replace a trigger configuration using its current expected_revision. Call get_trigger first and preserve ever",
+        "params": [
+          "trigger_uid",
+          "expected_revision",
+          "configuration"
+        ]
+      },
+      {
+        "method": "triggers.set_trigger_enabled",
+        "description": "Enable or disable a trigger using its current expected_revision. Enabling a disabled trigger works from any current sign",
+        "params": [
+          "trigger_uid",
+          "expected_revision",
+          "enabled"
+        ]
+      },
+      {
+        "method": "triggers.delete_trigger",
+        "description": "Delete a trigger using its current expected_revision. This cannot be undone.",
+        "params": [
+          "trigger_uid",
+          "expected_revision"
+        ]
+      },
+      {
+        "method": "triggers.get_trigger",
+        "description": "Get a complete trigger configuration, including all entries and script code. Use this before a complete update.",
+        "params": [
+          "trigger_uid"
+        ]
+      },
+      {
+        "method": "triggers.list_triggers",
+        "description": "List trigger summaries filtered by optional mode. Summaries deliberately omit script.code; call get_trigger for a comple",
+        "params": [
+          "mode",
+          "page_size",
+          "page_token"
+        ]
+      },
+      {
+        "method": "triggers.list_events",
+        "description": "Discover the event catalog, not execution history. Without event_type it returns a compact index of every matching event",
+        "params": [
+          "source",
+          "event_type",
+          "dependencies",
+          "query",
+          "field_keys"
+        ]
+      },
+      {
+        "method": "triggers.list_event_options",
+        "description": "Discover authorized options for an event setting or filter field. Use its source, event_type, field_key and required dep",
+        "params": [
+          "source",
+          "event_type",
+          "field_key",
+          "dependencies",
+          "query",
+          "page_token"
+        ]
+      },
+      {
+        "method": "triggers.list_executions",
+        "description": "List trigger execution summaries with optional trigger, entry, and status filters.",
+        "params": [
+          "trigger_uid",
+          "entry_uid",
+          "status",
+          "page_size",
+          "page_token"
+        ]
+      },
+      {
+        "method": "triggers.get_execution",
+        "description": "Get one execution with its bounded preview, failure details, and attachment links. It never returns the raw event body.",
+        "params": [
+          "execution_uid"
+        ]
+      },
+      {
+        "method": "triggers.dry_run_script",
+        "description": "Optionally run the stored script for an existing trigger to debug it. It accepts only trigger_uid: draft scripts and dry",
+        "params": [
+          "trigger_uid"
+        ]
+      },
+      {
+        "method": "triggers.dry_run_entry",
+        "description": "Read one saved polled event entry of a fixed trigger once, from where its next scheduled check would start, and apply it",
+        "params": [
+          "trigger_uid",
+          "entry_uid"
+        ]
+      },
+      {
+        "method": "triggers.list_data_apis",
+        "description": "Discover Data APIs available to scheduled script triggers. Use a concise query; broaden or omit it before concluding tha",
+        "params": [
+          "query",
+          "limit"
+        ]
+      },
+      {
+        "method": "triggers.preview_schedule",
+        "description": "Preview upcoming times for a schedule specification without creating or changing a trigger. A preview does not validate ",
+        "params": [
+          "schedule_spec",
+          "from",
+          "limit"
+        ]
+      }
+    ],
+    "manus-webdev": [
+      {
+        "method": "webdev.search_game_assets",
+        "description": "Search ready-to-use Manus catalog assets and return ranked collections with selection facts. Published metadata.json and",
+        "params": [
+          "query",
+          "filters",
+          "limit",
+          "cursor",
+          "snapshotId"
+        ]
+      },
+      {
+        "method": "webdev.access_game_assets",
+        "description": "Grant access to exact catalog paths from search, or bootstrap offline navigation without paths. Every result is saved pr",
+        "params": [
+          "snapshotId",
+          "paths"
+        ]
+      },
+      {
+        "method": "webdev.init_project",
+        "description": "Create a managed Webdev web, Mobile Dev, or Game Dev project and open its stable live-preview window. Also returns the p",
+        "params": [
+          "initRequestId",
+          "name",
+          "title",
+          "description",
+          "gameEngine",
+          "gameStarter",
+          "gameBlueprintId",
+          "gameBlueprintRevision",
+          "applicationKind",
+          "template",
+          "marketplaceTemplateId",
+          "copyRequestId",
+          "features"
+        ]
+      },
+      {
+        "method": "webdev.attach_project",
+        "description": "Attach an existing Webdev project resource to this session before editing it. For an explicitly attached legacy website ",
+        "params": [
+          "legacy_project_id",
+          "resource_uri"
+        ]
+      },
+      {
+        "method": "webdev._resource_file_edit_completed",
+        "description": "Host-only marker for a file edit routed to this Addon resource.",
+        "params": [
+          "hook_id",
+          "resource_uri",
+          "project_dir",
+          "file_path",
+          "edited_path",
+          "supports_effects"
+        ]
+      },
+      {
+        "method": "webdev._after_git_operation",
+        "description": "Host-only terminal post-exec tick that records a Webdev checkpoint when the canonical Git main tip advanced.",
+        "params": [
+          "hook_id",
+          "command",
+          "command_truncated",
+          "cwd",
+          "exit_code",
+          "output_tail",
+          "output_truncated",
+          "full_output_path",
+          "resource_uri",
+          "project_dir",
+          "phase"
+        ]
+      },
+      {
+        "method": "webdev._reconcile_runtime",
+        "description": "Host-only. Re-establishes this session Webdev project runtime state after the execution slot was replaced or resumed, th",
+        "params": [
+          "schema",
+          "source",
+          "reason"
+        ]
+      },
+      {
+        "method": "webdev._eval_confirm_blueprint",
+        "description": "Host-only evaluator action that confirms an already-open Webdev Blueprint card.",
+        "params": [
+          "operation_id"
+        ]
+      },
+      {
+        "method": "webdev._eval_confirm_publish",
+        "description": "Host-only evaluator action that allows an already-open Webdev publish confirmation once without granting permanent conse",
+        "params": [
+          "operation_id"
+        ]
+      },
+      {
+        "method": "webdev._eval_submit_secrets",
+        "description": "Host-only evaluator action that submits test-only secret fixtures to an already-open Webdev input card.",
+        "params": [
+          "operation_id",
+          "values"
+        ]
+      },
+      {
+        "method": "webdev._run_start",
+        "description": "Host-only lifecycle hook that restores Webdev entry guidance at the start of an agent run.",
+        "params": [
+          "entry"
+        ]
+      },
+      {
+        "method": "webdev._context_compaction",
+        "description": "Host-only lifecycle hook that restores Webdev context after context compaction.",
+        "params": [
+          "hook"
+        ]
+      },
+      {
+        "method": "webdev._context_snip",
+        "description": "Host-only lifecycle hook that restores Webdev context after a sliding-window snip.",
+        "params": [
+          "hook"
+        ]
+      },
+      {
+        "method": "webdev._execute_operation",
+        "description": "Host-only: execute an already authorized operation in this execution environment.",
+        "params": [
+          "resource_id",
+          "binding_id",
+          "operation_id"
+        ]
+      },
+      {
+        "method": "webdev.take_screenshot",
+        "description": "Capture screenshots of the bound Cloud Webdev project for visual inspection; use this instead of launching a headless br",
+        "params": [
+          "paths",
+          "full_page",
+          "viewport_size",
+          "brief"
+        ]
+      },
+      {
+        "method": "webdev.request_secrets",
+        "description": "Request one or more protected environment values through the platform input card. Call this immediately when the project",
+        "params": [
+          "environment",
+          "secrets"
+        ]
+      },
+      {
+        "method": "webdev.config",
+        "description": "Call the active Webdev project's configuration and runtime endpoints (paths carry no project segment): config | config/{",
+        "params": [
+          "method",
+          "path",
+          "body",
+          "query"
+        ]
+      },
+      {
+        "method": "webdev._async_output",
+        "description": "Host-only. Reserves, resolves, and settles managed asynchronous output locations.",
+        "params": [
+          "schema",
+          "operation",
+          "resourceId"
+        ]
+      },
+      {
+        "method": "webdev._resume_publish",
+        "description": "Host-only: resume observation of an already submitted publication.",
+        "params": [
+          "job_id",
+          "attempt",
+          "attempt_token",
+          "recovering"
+        ]
+      }
+    ],
+    "builtin-tools": [
+      {
+        "method": "figma_list_team_folders",
+        "description": "List the folders directly visible in a Figma team. The team ID is an explicit Figma resource selector; this does not dis",
+        "params": [
+          "team_id"
+        ]
+      },
+      {
+        "method": "figma_list_folder_files",
+        "description": "List the files directly visible in a Figma folder. This reads one folder only and does not traverse descendants or downl",
+        "params": [
+          "folder_id"
+        ]
+      },
+      {
+        "method": "figma_get_file",
+        "description": "Read bounded Figma file metadata without fetching the document, rendering images, or downloading content.",
+        "params": [
+          "file_key"
+        ]
+      },
+      {
+        "method": "figma_get_nodes",
+        "description": "Read a bounded structural projection of up to 20 explicitly selected Figma nodes. Geometry, plugin data, images, and dow",
+        "params": [
+          "depth",
+          "file_key",
+          "node_ids"
+        ]
+      },
+      {
+        "method": "github_list_issues",
+        "description": "List one page of repository issues INCLUDING pull requests (pull_request field). Supports updated-since detection. data ",
+        "params": [
+          "direction",
+          "labels",
+          "owner",
+          "page",
+          "per_page",
+          "repo",
+          "since",
+          "sort",
+          "state"
+        ]
+      },
+      {
+        "method": "github_get_issue",
+        "description": "Read an issue or PR's issue representation, including Markdown body and timestamps, without fetching comments.",
+        "params": [
+          "issue_number",
+          "owner",
+          "repo"
+        ]
+      },
+      {
+        "method": "github_list_pull_requests",
+        "description": "List one page of repository pull requests. No since parameter: compare updated_at to your KV watermark; paginate using n",
+        "params": [
+          "base",
+          "direction",
+          "head",
+          "owner",
+          "page",
+          "per_page",
+          "repo",
+          "sort",
+          "state"
+        ]
+      },
+      {
+        "method": "github_get_pull_request",
+        "description": "Read a pull request's body, state, head/base and merge metadata without changing it.",
+        "params": [
+          "owner",
+          "pull_number",
+          "repo"
+        ]
+      },
+      {
+        "method": "gmail_list_messages",
+        "description": "List one page of Gmail message IDs and thread IDs; use gmail_get_message for content. Pass nextPageToken as pageToken. A",
+        "params": [
+          "includeSpamTrash",
+          "labelIds",
+          "maxResults",
+          "pageToken",
+          "q"
+        ]
+      },
+      {
+        "method": "gmail_get_message",
+        "description": "Read a Gmail message; full preserves MIME parts and base64url bodies, raw preserves RFC message data. Does not download ",
+        "params": [
+          "format",
+          "id",
+          "metadataHeaders"
+        ]
+      },
+      {
+        "method": "google_ads_list_customers",
+        "description": "List Google Ads customer resource names directly accessible to the authorized OAuth identity. To list accounts under a m",
+        "params": []
+      },
+      {
+        "method": "google_ads_list_campaigns",
+        "description": "List one fixed Google Ads Search page of campaigns. Use cursor only from a prior response for the same customer and quer",
+        "params": [
+          "cursor",
+          "customer_id",
+          "login_customer_id"
+        ]
+      },
+      {
+        "method": "google_ads_get_campaign",
+        "description": "Read one Google Ads campaign using a fixed ID query without changing Google Ads data.",
+        "params": [
+          "campaign_id",
+          "customer_id",
+          "login_customer_id"
+        ]
+      },
+      {
+        "method": "google_ads_run_gaql_search",
+        "description": "Run one read-only Google Ads Query Language (GAQL) SELECT query for a customer and return one page of up to 10,000 rows.",
+        "params": [
+          "cursor",
+          "customer_id",
+          "login_customer_id",
+          "query"
+        ]
+      },
+      {
+        "method": "google_ads_get_field_metadata",
+        "description": "Look up Google Ads field metadata (category, data type, selectability, compatible fields, enum values) to build valid GA",
+        "params": [
+          "cursor",
+          "field_names",
+          "query"
+        ]
+      },
+      {
+        "method": "google_calendar_list_calendars",
+        "description": "List one page of calendars accessible to the selected Google Calendar account. Returns calendar ID, summary, time zone, ",
+        "params": [
+          "cursor",
+          "limit"
+        ]
+      },
+      {
+        "method": "google_calendar_list_events",
+        "description": "List one bounded time-window page of events in a selected calendar. Recurring events are expanded into occurrences; pass",
+        "params": [
+          "calendar_id",
+          "cursor",
+          "limit",
+          "time_max",
+          "time_min"
+        ]
+      },
+      {
+        "method": "google_calendar_get_event",
+        "description": "Read one Google Calendar event without changing it. Returns bounded event details and does not download attachments or f",
+        "params": [
+          "calendar_id",
+          "event_id"
+        ]
+      },
+      {
+        "method": "google_drive_list_files",
+        "description": "List one page of file metadata available to the selected Google Drive account. An optional query uses Google Drive searc",
+        "params": [
+          "cursor",
+          "drive_id",
+          "limit",
+          "query"
+        ]
+      },
+      {
+        "method": "google_drive_get_file",
+        "description": "Read metadata for one Google Drive file. Does not download or export file content.",
+        "params": [
+          "file_id"
+        ]
+      },
+      {
+        "method": "google_drive_get_start_cursor",
+        "description": "Get an opaque starting cursor for future Google Drive changes. The cursor is scoped to the selected account and optional",
+        "params": [
+          "drive_id"
+        ]
+      },
+      {
+        "method": "google_drive_list_changes",
+        "description": "List one page of Google Drive changes from an opaque cursor. Use new_start_cursor only after the terminal page; removed ",
+        "params": [
+          "cursor",
+          "drive_id",
+          "limit"
+        ]
+      },
+      {
+        "method": "instagram_get_account",
+        "description": "Read the selected Instagram professional account. Account selection belongs in account_uid, not arguments.",
+        "params": []
+      },
+      {
+        "method": "instagram_list_media",
+        "description": "List one page of media for the selected Instagram professional account. Pass next_cursor as cursor; navigation URLs are ",
+        "params": [
+          "cursor",
+          "limit"
+        ]
+      },
+      {
+        "method": "instagram_get_media",
+        "description": "Read one media item belonging to the selected Instagram professional account. Does not download media.",
+        "params": [
+          "media_id"
+        ]
+      },
+      {
+        "method": "instagram_get_media_insights",
+        "description": "Read lifetime insights for one media item belonging to the selected Instagram professional account: reach, likes, commen",
+        "params": [
+          "media_id"
+        ]
+      },
+      {
+        "method": "meta_creators_list_pages",
+        "description": "List one page of Facebook Pages on which the connected account can perform tasks. Returns only Page identity, category, ",
+        "params": [
+          "cursor"
+        ]
+      },
+      {
+        "method": "meta_creators_search",
+        "description": "Search Instagram Creator Marketplace creators for a selected, authorized Facebook Page. The Page selection is validated ",
+        "params": [
+          "cursor",
+          "page_id",
+          "query"
+        ]
+      },
+      {
+        "method": "meta_ads_list_accounts",
+        "description": "List one page of Meta ad accounts available to the authorized user. Returns only account identity, name, status, and upd",
+        "params": [
+          "cursor",
+          "limit"
+        ]
+      },
+      {
+        "method": "meta_ads_list_campaigns",
+        "description": "List one page of campaigns for one Meta ad account. status, when supplied, is limited to ACTIVE, PAUSED, or ARCHIVED.",
+        "params": [
+          "ad_account_id",
+          "cursor",
+          "limit",
+          "status"
+        ]
+      },
+      {
+        "method": "meta_ads_get_campaign",
+        "description": "Read one Meta campaign's identity, account relationship, name, status, and update time without changing it.",
+        "params": [
+          "campaign_id"
+        ]
+      },
+      {
+        "method": "meta_ads_get_insights",
+        "description": "Read one page of Meta Ads performance metrics (impressions, reach, clicks, CTR, spend, CPC, CPM, actions, action values,",
+        "params": [
+          "action_breakdown",
+          "breakdown",
+          "cursor",
+          "date_preset",
+          "level",
+          "limit",
+          "object_id",
+          "object_type",
+          "time_increment",
+          "time_since",
+          "time_until"
+        ]
+      },
+      {
+        "method": "outlook_calendar_list_calendars",
+        "description": "List one page of calendars available to the authorized Outlook account. Returns calendar identity and permission summary",
+        "params": [
+          "cursor",
+          "limit"
+        ]
+      },
+      {
+        "method": "outlook_calendar_list_events",
+        "description": "List one page of Outlook calendar events within the required RFC3339 time window. An optional calendar_id restricts the ",
+        "params": [
+          "calendar_id",
+          "cursor",
+          "limit",
+          "time_max",
+          "time_min"
+        ]
+      },
+      {
+        "method": "outlook_calendar_get_event",
+        "description": "Read one Outlook event from the authorized account. The fixed response includes event title, timing, response status, te",
+        "params": [
+          "event_id"
+        ]
+      },
+      {
+        "method": "outlook_mail_list_messages",
+        "description": "List one page of Outlook messages from the signed-in mailbox or one selected folder. Optionally restrict to unread messa",
+        "params": [
+          "cursor",
+          "folder_id",
+          "limit",
+          "received_after",
+          "unread_only"
+        ]
+      },
+      {
+        "method": "outlook_mail_search_messages",
+        "description": "Search one page of Outlook messages in the signed-in mailbox using Microsoft Graph message search text. Returns metadata",
+        "params": [
+          "cursor",
+          "limit",
+          "query"
+        ]
+      },
+      {
+        "method": "outlook_mail_get_message",
+        "description": "Read one Outlook message from the signed-in mailbox, including its text body and internet message identifier. Does not d",
+        "params": [
+          "message_id"
+        ]
+      },
+      {
+        "method": "onedrive_business_list_drives",
+        "description": "List one page of drives accessible to the signed-in work or school user. Use the returned next_cursor to continue; does ",
+        "params": [
+          "cursor",
+          "limit"
+        ]
+      },
+      {
+        "method": "onedrive_business_list_children",
+        "description": "List one page of metadata for a drive root or folder. Pass a folder item ID as parent_item_id, or omit it for the drive ",
+        "params": [
+          "cursor",
+          "drive_id",
+          "limit",
+          "parent_item_id"
+        ]
+      },
+      {
+        "method": "onedrive_business_search",
+        "description": "Search one drive and return one page of matching item metadata. The query is provider search text, not an OData expressi",
+        "params": [
+          "cursor",
+          "drive_id",
+          "limit",
+          "query"
+        ]
+      },
+      {
+        "method": "onedrive_business_get_item",
+        "description": "Read fixed metadata for one item in a drive without downloading its contents or listing permissions.",
+        "params": [
+          "drive_id",
+          "item_id"
+        ]
+      },
+      {
+        "method": "onedrive_personal_list_children",
+        "description": "List one page of children in the signed-in user's OneDrive Personal root or a specified folder. Returns metadata only; n",
+        "params": [
+          "cursor",
+          "limit",
+          "parent_item_id"
+        ]
+      },
+      {
+        "method": "onedrive_personal_search",
+        "description": "Search the signed-in user's OneDrive Personal root and return one page of file metadata. Search text is not an OData que",
+        "params": [
+          "cursor",
+          "limit",
+          "query"
+        ]
+      },
+      {
+        "method": "onedrive_personal_get_item",
+        "description": "Read metadata for one item in the signed-in user's OneDrive Personal. Does not download file content or expose download ",
+        "params": [
+          "item_id"
+        ]
+      },
+      {
+        "method": "shopify_list_products",
+        "description": "List one page of products from the selected Shopify shop. Supports Shopify product queries; paginate with next_cursor. D",
+        "params": [
+          "cursor",
+          "limit",
+          "query"
+        ]
+      },
+      {
+        "method": "shopify_get_product",
+        "description": "Read one Shopify product by its Product GID from the selected Shopify shop. Does not read variants, inventory, orders, o",
+        "params": [
+          "product_id"
+        ]
+      }
+    ],
+    "astro": [
+      {
+        "method": "astro",
+        "description": "This is typescript-language-server with the installed @astrojs/ts-plugin@1.10.10 plugin, not a separate astro executable",
+        "params": []
+      }
+    ],
+    "css": [
+      {
+        "method": "css",
+        "description": "Native workspace sections css/scss/less each contain language settings. css.validate is boolean; css.lint.unknownPropert",
+        "params": []
+      }
+    ],
+    "dockerfile": [
+      {
+        "method": "dockerfile",
+        "description": "docker-langserver native workspace settings shape is docker.languageserver.diagnostics. deprecatedMaintainer, directiveC",
+        "params": []
+      }
+    ],
+    "gopls": [
+      {
+        "method": "gopls",
+        "description": "gopls can receive native options as initializationOptions, or via workspace/configuration section gopls. analyses is a m",
+        "params": []
+      }
+    ],
+    "graphql": [
+      {
+        "method": "graphql",
+        "description": "graphql-lsp uses GraphQL Config files (.graphqlrc.yml/.graphqlrc.json/graphql.config.js) to locate schema and documents.",
+        "params": []
+      }
+    ],
+    "html": [
+      {
+        "method": "html",
+        "description": "Native workspace settings are nested under html. html.validate.scripts and html.validate.styles are booleans controlling",
+        "params": []
+      }
+    ],
+    "json": [
+      {
+        "method": "json",
+        "description": "Native workspace json.validate.enable is boolean. json.schemas is an array of {fileMatch: string[], schema: inline JSON ",
+        "params": []
+      }
+    ],
+    "markdown": [
+      {
+        "method": "markdown",
+        "description": "Marksman uses native .marksman.toml at the workspace root. [core] markdown.file_extensions is an array without dots; tex",
+        "params": []
+      }
+    ],
+    "php": [
+      {
+        "method": "php",
+        "description": "Intelephense 1.18.5 uses nested workspace settings under intelephense. diagnostics.enable is boolean; diagnostics.undefi",
+        "params": []
+      }
+    ],
+    "prisma": [
+      {
+        "method": "prisma",
+        "description": "Installed Prisma language-server 31.11.0 requests workspace/configuration section \"prisma\" and reads settings.enableDiag",
+        "params": []
+      }
+    ],
+    "pyright": [
+      {
+        "method": "pyright",
+        "description": "Pyright reads native workspace python.analysis.typeCheckingMode: off/basic/standard/strict. python.analysis.diagnosticSe",
+        "params": []
+      }
+    ],
+    "rust": [
+      {
+        "method": "rust",
+        "description": "rust-analyzer native workspace/configuration section is rust-analyzer. checkOnSave is boolean. check.command is check or",
+        "params": []
+      }
+    ],
+    "sql": [
+      {
+        "method": "sql",
+        "description": "postgrestools 0.25.7 reads postgres-language-server.jsonc at the workspace root. Syntax parsing is available offline; da",
+        "params": []
+      }
+    ],
+    "svelte": [
+      {
+        "method": "svelte",
+        "description": "Svelte accepts initializationOptions.configuration, or native workspace configuration sent directly. In either payload i",
+        "params": []
+      }
+    ],
+    "terraform": [
+      {
+        "method": "terraform",
+        "description": "terraform-ls static settings go in LSP initializationOptions. experimentalFeatures.validateOnSave invokes terraform vali",
+        "params": []
+      }
+    ],
+    "toml": [
+      {
+        "method": "toml",
+        "description": "Taplo reads .taplo.toml or taplo.toml from the workspace root. [schema] has path (local file or schema URL) and enabled ",
+        "params": []
+      }
+    ],
+    "typescript": [
+      {
+        "method": "typescript",
+        "description": "typescript-language-server native workspace option implicitProjectConfiguration.checkJs is boolean, default false, and e",
+        "params": []
+      }
+    ],
+    "vue": [
+      {
+        "method": "vue",
+        "description": "This is typescript-language-server with the installed @vue/typescript-plugin@3.3.8 plugin, not a separate vue executable",
+        "params": []
+      }
+    ],
+    "yaml": [
+      {
+        "method": "yaml",
+        "description": "Native workspace section yaml: validate boolean; customTags string array, each entry a tag and kind scalar/sequence/mapp",
+        "params": []
+      }
+    ],
+    "template": [
+      {
+        "method": "Space Dogfighter",
+        "description": "A complete horizontal bullet-hell shooter with a corgi pilot, scrolling star graveyard, three combat segments, four dist",
+        "params": []
+      },
+      {
+        "method": "Multiplayer Paddle Game",
+        "description": "Generic online multiplayer foundation: Godot client and standalone Node WebSocket server with rooms, spectators and seat",
+        "params": []
+      },
+      {
+        "method": "Generic Game Template",
+        "description": "A minimalist Godot browser-game foundation with a complete two-stage maze-chase reference, original precision-styled art",
+        "params": []
+      },
+      {
+        "method": "Space Pinball",
+        "description": "A configurable Godot pinball game with contact-driven missions, multiball and jackpots, timed stages, bilingual onboardi",
+        "params": []
+      },
+      {
+        "method": "Yarn Platformer",
+        "description": "A Godot 4.7.2 browser platformer reference with two authored stages, event-driven onboarding, local standings, EN/CN men",
+        "params": []
+      },
+      {
+        "method": "Plushie Merge",
+        "description": "A bilingual Godot plushie merge puzzle with continuous goals, Puff Bombs, offline standings and same-device two-player s",
+        "params": []
+      },
+      {
+        "method": "Campus Hero Defense",
+        "description": "An isometric Godot campus-defense RTS with five student superhero classes, eight invasion waves, three difficulty levels",
+        "params": []
+      },
+      {
+        "method": "Side Scroller",
+        "description": "Operation: Dust Fang, a three-stage arcade run-and-gun with a grappling claw, enemy shields, thrown props, STYLE ranks, ",
+        "params": []
+      },
+      {
+        "method": "Seed Defense",
+        "description": "Elemental tower defense with three chapters, animated guardians, upgrades, merges, Worldheart, Hard Mode, English/Chines",
+        "params": []
+      },
+      {
+        "method": "Trading Card Game",
+        "description": "A Godot 4.7 card-game foundation with a solo culinary campaign and exactly two-player, invite-only browser PvP. A dedica",
+        "params": []
+      },
+      {
+        "method": "Vertical Platformer Game (Godot Web)",
+        "description": "A remixable Godot vertical platformer with an endless automatic-jumping climb, a doodled sky world, character skins, obs",
+        "params": []
+      },
+      {
+        "method": "3D Multiplayer Game Template (three.js)",
+        "description": "A three.js browser 3D online multiplayer foundation for 2-4 players: each client simulates and draws its own ball and re",
+        "params": []
+      },
+      {
+        "method": "3D Game Template (three.js)",
+        "description": "A three.js + Rapier browser 3D game foundation: fixed-step loop, unified keyboard/gamepad/touch input, physics helpers, ",
+        "params": []
+      },
+      {
+        "method": "Web App (db,user)",
+        "description": "Full-stack web template with database + user flows",
+        "params": []
+      }
+    ]
+  },
+  "local_api_routes": [
+    "/",
+    "/api/v1/",
+    "/mcp",
+    "/websockify"
+  ]
+}

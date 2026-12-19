@@ -1,0 +1,3373 @@
+{
+  "total_indexed_files": 421,
+  "catalog": [
+    {
+      "parent_skill": "android_memory_devices_exploration",
+      "sub_skill": "SKILL",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/android_memory_devices_exploration/SKILL.md",
+      "description": "استكشاف أجهزة الذاكرة المشتركة على أندرويد"
+    },
+    {
+      "parent_skill": "automation-and-scheduling",
+      "sub_skill": "automation-and-scheduling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/automation-and-scheduling/SKILL.md",
+      "description": "Route requests to configure, manage, or redesign future or unattended work to Manus ScheduleTask, Manus Triggers, application-native automation, or an appropria"
+    },
+    {
+      "parent_skill": "automation-and-scheduling",
+      "sub_skill": "implementation-patterns",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/automation-and-scheduling/references/implementation-patterns.md",
+      "description": "On-Demand Architecture Assessment"
+    },
+    {
+      "parent_skill": "builtin-llm-models",
+      "sub_skill": "builtin-llm-models",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/builtin-llm-models/SKILL.md",
+      "description": "Reference for Manus's built-in LLM catalog and how to call it correctly. Read this BEFORE writing any script that calls LLMs in bulk (summarization, translation"
+    },
+    {
+      "parent_skill": "custom-skill",
+      "sub_skill": "custom-skill",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/custom-skill/SKILL.md",
+      "description": "تساعد في تسريع الردود و تجنب الهلوسة وسرعة التنفيذ"
+    },
+    {
+      "parent_skill": "data-analysis",
+      "sub_skill": "data-analysis",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/data-analysis/SKILL.md",
+      "description": "Analyze structured data or create visualizations from data. Use when the task requires processing data, performing analysis, or creating insightful visualizatio"
+    },
+    {
+      "parent_skill": "data-api",
+      "sub_skill": "data-api",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/data-api/SKILL.md",
+      "description": "Look up external data and generate 3D assets through Manus Data APIs — X/Twitter posts and profiles, LinkedIn people and companies, YouTube videos and captions,"
+    },
+    {
+      "parent_skill": "data-backup-restoration",
+      "sub_skill": "data-backup-restoration",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/data-backup-restoration/SKILL.md",
+      "description": "Official guidance for the August 2026 Manus data backup and restoration service change, including websites and mobile apps. Use when users ask whether they are "
+    },
+    {
+      "parent_skill": "data-backup-restoration",
+      "sub_skill": "mobile-apps",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/data-backup-restoration/references/mobile-apps.md",
+      "description": "Mobile Apps During the August 2026 Data Separation"
+    },
+    {
+      "parent_skill": "data-backup-restoration",
+      "sub_skill": "websites",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/data-backup-restoration/references/websites.md",
+      "description": "Websites During the August 2026 Data Separation"
+    },
+    {
+      "parent_skill": "deep-research",
+      "sub_skill": "deep-research",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/deep-research/SKILL.md",
+      "description": "Research open-ended or high-stakes questions across multiple sources and synthesize a sourced answer or report, including whether and how to use subagents. Read"
+    },
+    {
+      "parent_skill": "deep-research",
+      "sub_skill": "subagents",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/deep-research/references/subagents.md",
+      "description": "Delegating Research Subtasks"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "finance-pro-playbooks",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/SKILL.md",
+      "description": "Use for finance and investment analysis: stock/company research, earnings and filings review, financial/market data retrieval, industry research, fund/ETF compa"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "completion-evidence",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/completion-evidence.md",
+      "description": "Evidence and Verification Responsibilities"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "document_standards",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/formats/document_standards.md",
+      "description": "Document Engineering Standards (Word/PPT)"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "excel_standards",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/formats/excel_standards.md",
+      "description": "Excel Modeling & Formatting Standards"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "metric_disambiguation",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/formats/metric_disambiguation.md",
+      "description": "Metric Disambiguation: Data-Source Trap Appendix"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/company-analysis/_overview.md",
+      "description": "Company Analysis & Screening"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "adverse-media-screen",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/company-analysis/adverse-media-screen.md",
+      "description": "Adverse Media Screen"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "ai-disruption-assessment",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/company-analysis/ai-disruption-assessment.md",
+      "description": "AI Disruption Assessment"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "earnings-update",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/company-analysis/earnings-update.md",
+      "description": "Earnings Update"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "private-company-screening",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/company-analysis/private-company-screening.md",
+      "description": "Private Company Screening"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "public-information-book",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/company-analysis/public-information-book.md",
+      "description": "Public Information Book (PIB)"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/_overview.md",
+      "description": "Deal Materials & Decision Support"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "business-quality-scorecard",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/business-quality-scorecard.md",
+      "description": "Business Quality Scorecard"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "buyer-list-development",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/buyer-list-development.md",
+      "description": "Buyer List Development"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "cim-executive-summary",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/cim-executive-summary.md",
+      "description": "CIM Executive Summary"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "cross-holder-analysis",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/cross-holder-analysis.md",
+      "description": "Cross-Holder Analysis"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "deal-screening-scorecard",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/deal-screening-scorecard.md",
+      "description": "Deal Screening Scorecard"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "deal-teaser",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/deal-teaser.md",
+      "description": "Deal Teaser"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "ecm-company-profile",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/ecm-company-profile.md",
+      "description": "ECM Company Profile"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "initiating-coverage-report",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/initiating-coverage-report.md",
+      "description": "Initiating Coverage Report"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "project-overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/project-overview.md",
+      "description": "Project Overview"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "research-materials-pack",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/deal-materials/research-materials-pack.md",
+      "description": "Research Materials Pack"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/_overview.md",
+      "description": "Due Diligence"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "buy-side-qoe-review",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/buy-side-qoe-review.md",
+      "description": "Buy-Side QoE Review"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "credit-agreement-summary",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/credit-agreement-summary.md",
+      "description": "Credit Agreement Summary"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "customer-level-revenue-analytics",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/customer-level-revenue-analytics.md",
+      "description": "Customer-Level Revenue Analytics"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "dd-request-list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/dd-request-list.md",
+      "description": "DD Request List (DRL)"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "dd-tracker",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/dd-tracker.md",
+      "description": "DD Tracker"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "expert-call-guide",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/expert-call-guide.md",
+      "description": "Expert Call Guide"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "management-meeting-questions",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/management-meeting-questions.md",
+      "description": "Management Meeting Questions"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "meeting-minutes",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/meeting-minutes.md",
+      "description": "Meeting & Roadshow Minutes"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "pre-ic-consistency-review",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/pre-ic-consistency-review.md",
+      "description": "Pre-IC Consistency Review"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "retention-cohort-analysis",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/retention-cohort-analysis.md",
+      "description": "Retention & Cohort Analysis"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "revenue-data-cleanup-audit",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/revenue-data-cleanup-audit.md",
+      "description": "Revenue Data Cleanup & Audit"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "vdr-gap-analysis",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/due-diligence/vdr-gap-analysis.md",
+      "description": "VDR Gap Analysis"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/_overview.md",
+      "description": "Financial Models"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "ipo-model",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/ipo-model.md",
+      "description": "IPO Model"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "live-model-editing",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/live-model-editing.md",
+      "description": "Live Model Editing"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "merger-model",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/merger-model.md",
+      "description": "Merger Model (Accretion/Dilution)"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "model-audit",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/model-audit.md",
+      "description": "Model Audit"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "synergy-analysis",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/synergy-analysis.md",
+      "description": "Synergy Analysis"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "three-statement-model",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/financial-models/three-statement-model.md",
+      "description": "3-Statement Model"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/_overview.md",
+      "description": "LBO & Deal Structuring"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "bolt-on-acquisition-modeling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/bolt-on-acquisition-modeling.md",
+      "description": "Bolt-On Acquisition Modeling"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "dividend-recap-modeling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/dividend-recap-modeling.md",
+      "description": "Dividend Recap Modeling"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "earnout-modeling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/earnout-modeling.md",
+      "description": "Earnout Modeling"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "lbo-debt-schedule",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/lbo-debt-schedule.md",
+      "description": "Debt Schedule (LBO)"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "lbo-model",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/lbo-model.md",
+      "description": "LBO Model"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "sale-leaseback-modeling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/sale-leaseback-modeling.md",
+      "description": "Sale-Leaseback Modeling"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "sources-and-uses",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/sources-and-uses.md",
+      "description": "Sources & Uses (S&U)"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "structured-equity-modeling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/lbo-structuring/structured-equity-modeling.md",
+      "description": "Structured Equity Modeling"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/market-research/_overview.md",
+      "description": "Market & Industry Research"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "industry-primer",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/market-research/industry-primer.md",
+      "description": "Industry Primer"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "market-map",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/market-research/market-map.md",
+      "description": "Market Map"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "tam-bottom-up",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/market-research/tam-bottom-up.md",
+      "description": "Bottom-Up TAM Sizing"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "tam-top-down",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/market-research/tam-top-down.md",
+      "description": "Top-Down TAM Sizing"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/returns-analysis/_overview.md",
+      "description": "Returns & Exit Analysis"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "irr-attribution",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/returns-analysis/irr-attribution.md",
+      "description": "IRR Attribution"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "liquidation-waterfall",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/returns-analysis/liquidation-waterfall.md",
+      "description": "Liquidation Waterfall"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "mip-modeling",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/returns-analysis/mip-modeling.md",
+      "description": "MIP Modeling"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "value-creation-bridge",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/returns-analysis/value-creation-bridge.md",
+      "description": "Value Creation Bridge"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "_overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/valuation/_overview.md",
+      "description": "Valuation"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "dcf-model",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/valuation/dcf-model.md",
+      "description": "DCF Model"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "fully-diluted-share-count",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/valuation/fully-diluted-share-count.md",
+      "description": "Fully Diluted Share Count"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "precedent-transactions",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/valuation/precedent-transactions.md",
+      "description": "Precedent Transactions"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "public-comps",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/valuation/public-comps.md",
+      "description": "Public Comps"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "sotp-valuation",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/playbooks/valuation/sotp-valuation.md",
+      "description": "SOTP Valuation"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "task-checks",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance/task-checks.md",
+      "description": "Corporate-Finance Task Checks"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "corporate-finance",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/corporate-finance.md",
+      "description": "Corporate Finance Specialty Plugin"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "crypto-analysis",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/crypto-analysis.md",
+      "description": "Crypto Asset Analysis Module"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "data-source-policy",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/data-source-policy.md",
+      "description": "Data Sources and Calculation Conventions Policy"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "direct-answer",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/direct-answer.md",
+      "description": "Direct Finance Answers"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "equity-research",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/equity-research.md",
+      "description": "Equity Research Module"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "execution-safety",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/execution-safety.md",
+      "description": "External Actions and Financial Transaction Safety Policy"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "fund-etf",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/fund-etf.md",
+      "description": "Fund and ETF Module"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "metric-dictionary",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/metric-dictionary.md",
+      "description": "Unified Financial Metric Dictionary"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "notices",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/notices.md",
+      "description": "Relevant Notices"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "options-strategy",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/options-strategy.md",
+      "description": "Options Strategy Module"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "output-contracts",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/output-contracts.md",
+      "description": "User-Directed Delivery and Checks"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "portfolio-management",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/portfolio-management.md",
+      "description": "Portfolio Management Module"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "privacy-security",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/privacy-security.md",
+      "description": "Privacy and Sensitive Financial Data Policy"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "quant-backtesting",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/quant-backtesting.md",
+      "description": "Quantitative Strategy and Backtesting Module"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "routing-catalog",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/routing-catalog.md",
+      "description": "Finance Request Routing Guide"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "scoring-standard",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/scoring-standard.md",
+      "description": "Unified Scoring and Confidence Standard"
+    },
+    {
+      "parent_skill": "finance-pro-playbooks",
+      "sub_skill": "trade-planning",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/finance-pro-playbooks/references/trade-planning.md",
+      "description": "Trade Planning Module"
+    },
+    {
+      "parent_skill": "fullstack-engineering",
+      "sub_skill": "SKILL",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/fullstack-engineering/SKILL.md",
+      "description": "fullstack-engineering"
+    },
+    {
+      "parent_skill": "game-asset-catalog",
+      "sub_skill": "game-asset-catalog",
+      "is_custom": false,
+      "tags": "أصول ألعاب شخصيات أصوات game sprites sfx assets",
+      "path": "skills/game-asset-catalog/SKILL.md",
+      "description": "Search, retrieve and adapt Manus game catalog (游戏素材库) sprites, models, UI, fonts and SFX through webdev-mcp. Read before catalog operations or asset-source sele"
+    },
+    {
+      "parent_skill": "game-asset-catalog",
+      "sub_skill": "adaptation",
+      "is_custom": false,
+      "tags": "أصول ألعاب شخصيات أصوات game sprites sfx assets",
+      "path": "skills/game-asset-catalog/references/adaptation.md",
+      "description": "Catalog adaptation and integration"
+    },
+    {
+      "parent_skill": "game-asset-catalog",
+      "sub_skill": "retrieval",
+      "is_custom": false,
+      "tags": "أصول ألعاب شخصيات أصوات game sprites sfx assets",
+      "path": "skills/game-asset-catalog/references/retrieval.md",
+      "description": "Catalog retrieval and recovery"
+    },
+    {
+      "parent_skill": "game-graphiq-skill",
+      "sub_skill": "Procedural Pixel-Art & Texture Atlas Engine",
+      "is_custom": true,
+      "tags": "لعبة ماريو رسوميات بيكسل حركة canvas sprite mario game",
+      "path": "skills/game-graphiq-skill/SKILL.md",
+      "description": "قواعد إلزامية لبناء رسوميات الألعاب ثنائية وثلاثية الأبعاد بجودة تجارية باستخدام التوليد النقطي (Offscreen Bitmaps) ومنع الأشكال الهندسية المسطحة."
+    },
+    {
+      "parent_skill": "git-attribution",
+      "sub_skill": "git-attribution",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/git-attribution/SKILL.md",
+      "description": "Apply Manus commit attribution when creating an authorized Git commit in a non-Cue Device-only coding task."
+    },
+    {
+      "parent_skill": "github-integration",
+      "sub_skill": "github-integration",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/github-integration/SKILL.md",
+      "description": "Use the session's enabled GitHub connector or web-project-scoped GitHub credentials through the correct CLI entry point, preserving repository scope and the use"
+    },
+    {
+      "parent_skill": "goal-lock-skill",
+      "sub_skill": "SKILL",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/goal-lock-skill/SKILL.md",
+      "description": "GOAL_LOCK — مرساة المقصد والثقة"
+    },
+    {
+      "parent_skill": "google-ai-studio-system-prompt",
+      "sub_skill": "SKILL",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/google-ai-studio-system-prompt/SKILL.md",
+      "description": "string;"
+    },
+    {
+      "parent_skill": "google-workspace-integration",
+      "sub_skill": "google-workspace-integration",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/google-workspace-integration/SKILL.md",
+      "description": "Use the session's enabled Google Workspace connector through gws, with rclone reserved for bulk sync or binary transfer. Applies when Workspace CLI is available"
+    },
+    {
+      "parent_skill": "gws-best-practices",
+      "sub_skill": "gws-best-practices",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/gws-best-practices/SKILL.md",
+      "description": "Best practices for using the gws CLI with supported Google Workspace services (Drive, Docs, Sheets, Slides). Use when performing any operation with the gws CLI."
+    },
+    {
+      "parent_skill": "handoff",
+      "sub_skill": "handoff",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/handoff/SKILL.md",
+      "description": "Privately transfer a temporary workspace file between Manus execution devices with handoff.create and handoff.receive. Use when a file must move between Desktop"
+    },
+    {
+      "parent_skill": "image-processing",
+      "sub_skill": "image-processing",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/image-processing/SKILL.md",
+      "description": "Understand, inspect, or programmatically transform existing images. Use when the task requires describing or answering questions about an image, performing dete"
+    },
+    {
+      "parent_skill": "imagegen",
+      "sub_skill": "imagegen",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/imagegen/SKILL.md",
+      "description": "Use for visual deliverable routing and image generation/editing tasks, including new images, image edits, image upscaling/restoration/enhancement, UI mockups, d"
+    },
+    {
+      "parent_skill": "imagegen",
+      "sub_skill": "prompt-recipes",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/imagegen/references/prompt-recipes.md",
+      "description": "Prompt Recipes"
+    },
+    {
+      "parent_skill": "imagegen",
+      "sub_skill": "quality-checklist",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/imagegen/references/quality-checklist.md",
+      "description": "Quality Checklist"
+    },
+    {
+      "parent_skill": "imagegen",
+      "sub_skill": "scene-decision-matrix",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/imagegen/references/scene-decision-matrix.md",
+      "description": "Scene Decision Matrix"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "in-app-browser",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/SKILL.md",
+      "description": "Operate websites in the connected Manus In-App Browser using its JavaScript SDK."
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-ax",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-ax.md",
+      "description": "tab.ax"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-events",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-events.md",
+      "description": "Downloads and file choosers"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-frames",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-frames.md",
+      "description": "Playwright frame locators"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "Profile details',",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-hover.md",
+      "description": "Hover and pointer movement"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-inspection",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-inspection.md",
+      "description": "Context and target selection"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-locator-recovery",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-locator-recovery.md",
+      "description": "Locator target recovery"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-locators",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-locators.md",
+      "description": "Playwright locators"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-pagination",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-pagination.md",
+      "description": "AX coverage, retained overflow and bounded inspection"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-playwright",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-playwright.md",
+      "description": "tab.playwright"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-recovery",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-recovery.md",
+      "description": "Continuation and same-tab recovery"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-universal",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-universal.md",
+      "description": "Tabs and protected inputs"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-webmcp",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-webmcp.md",
+      "description": "Page-provided WebMCP tools"
+    },
+    {
+      "parent_skill": "in-app-browser",
+      "sub_skill": "stable-wheel",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/in-app-browser/references/stable-wheel.md",
+      "description": "Mouse-driven wheel selection"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "manus-api",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/SKILL.md",
+      "description": "Manage tasks, projects, and other data through the Manus API; build OAuth2 Open Apps and third-party integrations; create Manus tasks programmatically; or insta"
+    },
+    {
+      "parent_skill": "manus-config",
+      "sub_skill": "manus-config",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-config/SKILL.md",
+      "description": "Manage Agent Profiles, connectors (App, Custom API, Custom MCP), project instructions and shared files, and scheduled task execution with manus-config, and look"
+    },
+    {
+      "parent_skill": "manus-tasks",
+      "sub_skill": "manus-tasks",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-tasks/SKILL.md",
+      "description": "Use Manus Tasks to create, find, rename, hide, share, archive, pin or favorite tasks, check which tasks have unread results, move tasks into, between or out of "
+    },
+    {
+      "parent_skill": "manus-tasks",
+      "sub_skill": "members-and-handover",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-tasks/references/members-and-handover.md",
+      "description": "Members and handover"
+    },
+    {
+      "parent_skill": "media",
+      "sub_skill": "media",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/media/SKILL.md",
+      "description": "Use when the user asks to generate, edit, restyle, extend, upscale, or inspect/sync videos created in Creative Studio through the `media` MCP server (`media/gen"
+    },
+    {
+      "parent_skill": "memory-kernalexploit",
+      "sub_skill": "SKILL",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/memory-kernalexploit/SKILL.md",
+      "description": "Skill: Continuous Dynamic RAM Squeezing & Kernel Heap Pressure Governor"
+    },
+    {
+      "parent_skill": "music-prompter",
+      "sub_skill": "music-prompter",
+      "is_custom": false,
+      "tags": "موسيقى مؤثرات صوتية لحن music audio sfx",
+      "path": "skills/music-prompter/SKILL.md",
+      "description": "MUST read this skill BEFORE calling `generate_music` or entering generate mode for any music task, including songs, instrumentals, background music, jingles and"
+    },
+    {
+      "parent_skill": "office",
+      "sub_skill": "office",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office/SKILL.md",
+      "description": "Work with DOCX, XLSX, CSV, TSV and PDF files in Manus Office, including selection quotes, annotations and edit instructions. For PPTX, use only to modify an exi"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "office-documents",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/SKILL.md",
+      "description": "Create, inspect, edit, and convert Word (.docx) and Excel (.xlsx/.csv) documents, including HTML or PDF output. For PowerPoint, use only to modify an existing a"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "docx",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/docx.md",
+      "description": "Word with OfficeCLI"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "pptx",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/pptx.md",
+      "description": "Edit existing PPTX files with OfficeCLI"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "environment-setup",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/references/environment-setup.md",
+      "description": "Environment setup and reuse"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "officecli",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/references/officecli.md",
+      "description": "OfficeCLI reference"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "pdf-conversion",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/references/pdf-conversion.md",
+      "description": "PDF conversion"
+    },
+    {
+      "parent_skill": "office-documents",
+      "sub_skill": "xlsx",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/office-documents/xlsx.md",
+      "description": "Excel with OfficeCLI"
+    },
+    {
+      "parent_skill": "payment",
+      "sub_skill": "payment",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/payment/SKILL.md",
+      "description": "Handle checkout payments, Stripe Link wallet availability, user payment takeover, and coordinator-assisted addition or updating of payment methods while preserv"
+    },
+    {
+      "parent_skill": "payment",
+      "sub_skill": "link-runtime",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/payment/references/link-runtime.md",
+      "description": "Link on Device-only and Long Sandbox"
+    },
+    {
+      "parent_skill": "payment",
+      "sub_skill": "temporary-card-forms",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/payment/references/temporary-card-forms.md",
+      "description": "Temporary Card and Billing Forms"
+    },
+    {
+      "parent_skill": "persistent-computing",
+      "sub_skill": "persistent-computing",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/persistent-computing/SKILL.md",
+      "description": "MUST read when user needs to run persistent services that WebDev or the default sandbox may not support (automation scripts, game servers, self-hosted open-sour"
+    },
+    {
+      "parent_skill": "persistent-computing",
+      "sub_skill": "cloud-computer-reference",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/persistent-computing/references/cloud-computer-reference.md",
+      "description": "Cloud Computer Reference"
+    },
+    {
+      "parent_skill": "persistent-computing",
+      "sub_skill": "migrate-webdev-to-cloud-computer",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/persistent-computing/references/migrate-webdev-to-cloud-computer.md",
+      "description": "Migrating a WebDev Project to Cloud Computer"
+    },
+    {
+      "parent_skill": "persistent-computing",
+      "sub_skill": "reserved-hosting-reference",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/persistent-computing/references/reserved-hosting-reference.md",
+      "description": "Reserved Hosting Reference"
+    },
+    {
+      "parent_skill": "persistent-computing",
+      "sub_skill": "work-with-connectors",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/persistent-computing/references/work-with-connectors.md",
+      "description": "Working with Connectors in Persistent Environments"
+    },
+    {
+      "parent_skill": "proactive-engineering-adviser",
+      "sub_skill": "SKILL",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/proactive-engineering-adviser/SKILL.md",
+      "description": "Proactive Engineering Adviser Skill"
+    },
+    {
+      "parent_skill": "read-special-images",
+      "sub_skill": "read-special-images",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/read-special-images/SKILL.md",
+      "description": "Use to split images into tiles on request. Otherwise, do not load before viewing. Load only if required details are too small to read, e.g. messages in a scroll"
+    },
+    {
+      "parent_skill": "session-self-config",
+      "sub_skill": "session-self-config",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/session-self-config/SKILL.md",
+      "description": "Inspect and enable session connectors for tasks that depend on an external service, and select My Browser when an appropriate connector cannot fulfill the task."
+    },
+    {
+      "parent_skill": "skill-creator",
+      "sub_skill": "skill-creator",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/skill-creator/SKILL.md",
+      "description": "Read this first to create or update a Manus skill, including follow-up changes to scripts, references, or assets. Preserve the intended scope and deliver a comp"
+    },
+    {
+      "parent_skill": "skill-creator",
+      "sub_skill": "output-patterns",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/skill-creator/references/output-patterns.md",
+      "description": "Output Patterns"
+    },
+    {
+      "parent_skill": "skill-creator",
+      "sub_skill": "progressive-disclosure-patterns",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/skill-creator/references/progressive-disclosure-patterns.md",
+      "description": "Progressive Disclosure Patterns"
+    },
+    {
+      "parent_skill": "skill-creator",
+      "sub_skill": "workflows",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/skill-creator/references/workflows.md",
+      "description": "Workflow Patterns"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "slides",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/SKILL.md",
+      "description": "Use for ANY request to create or edit a presentation, slide deck, slides, or PPT, in any language — INCLUDING requests phrased as \"HTML presentation\" or \"HTML s"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "authoring",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/html/authoring.md",
+      "description": "Self-contained HTML slide rules"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "charts-tables",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/html/charts-tables.md",
+      "description": "Tables and charts in HTML slides"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "images",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/html/images.md",
+      "description": "Image placement in HTML slides"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "authoring",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/image/authoring.md",
+      "description": "Whole-page image authoring"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "authoring",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/pptx/authoring.md",
+      "description": "PowerPoint authoring"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "bidi",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/pptx/bidi.md",
+      "description": "Reading direction & language (RTL / mixed decks)"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "charts-tables",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/pptx/charts-tables.md",
+      "description": "Native PowerPoint tables and charts"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "elements",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/pptx/elements.md",
+      "description": "PowerPoint shapes, images and icons"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "text",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/pptx/text.md",
+      "description": "PowerPoint text and typography"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "xml-syntax",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/pptx/xml-syntax.md",
+      "description": "PowerPoint XML syntax"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "speaker-notes",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/speaker-notes.md",
+      "description": "Speaker notes"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "generation",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/visuals/generation.md",
+      "description": "Visuals (pptx and HTML decks)"
+    },
+    {
+      "parent_skill": "slides",
+      "sub_skill": "layouts",
+      "is_custom": false,
+      "tags": "عرض تقديمي شرائح باوربوينت presentation slides",
+      "path": "skills/slides/visuals/layouts.md",
+      "description": "Image layouts"
+    },
+    {
+      "parent_skill": "stone-polishing",
+      "sub_skill": "stone-polishing",
+      "is_custom": true,
+      "tags": "تلميع تحسين تطوير صقل polish upgrade refine",
+      "path": "skills/stone-polishing/SKILL.md",
+      "description": "Iterative Refinement & Continuous Polish Skill for FouadAgent (مهارة صقل الحجر): transform rough initial code into a polished, production-grade masterpiece thro"
+    },
+    {
+      "parent_skill": "structured-planning",
+      "sub_skill": "structured-planning",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/structured-planning/SKILL.md",
+      "description": "Structured Engineering Planning Skill for FouadAgent: discover context first, decompose multi-step work into 3-8 live tracked milestones via plan_task, dynamica"
+    },
+    {
+      "parent_skill": "support-policy",
+      "sub_skill": "support-policy",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/support-policy/SKILL.md",
+      "description": "Route Manus or Cue account billing, subscription, credit balance, refund, technical support, and product improvement requests to the product support channel whe"
+    },
+    {
+      "parent_skill": "surgical-app-architect",
+      "sub_skill": "surgical-app-architect",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/surgical-app-architect/SKILL.md",
+      "description": "MANDATORY AUTO-TRIGGER: Load and execute whenever building, modifying, or debugging any HTML/JS game, web app, or multi-file project."
+    },
+    {
+      "parent_skill": "tailscale-network",
+      "sub_skill": "tailscale-network",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/tailscale-network/SKILL.md",
+      "description": "Connect a Windows or Linux computer in Manus or Cue, including a Cloud Computer or sandbox, to the user's Tailscale network with authorization links for the use"
+    },
+    {
+      "parent_skill": "tailscale-network",
+      "sub_skill": "ssh",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/tailscale-network/references/ssh.md",
+      "description": "Optional SSH"
+    },
+    {
+      "parent_skill": "tailscale-network",
+      "sub_skill": "windows",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/tailscale-network/references/windows.md",
+      "description": "Windows setup"
+    },
+    {
+      "parent_skill": "tailscale-sandbox-ssh",
+      "sub_skill": "tailscale-sandbox-ssh",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/tailscale-sandbox-ssh/SKILL.md",
+      "description": "Recover Tailscale connectivity on a replaced Linux Sandbox and, when explicitly requested, enable Tailscale SSH. Use to reauthorize a new sandbox instance, veri"
+    },
+    {
+      "parent_skill": "touchpoint-contacts",
+      "sub_skill": "touchpoint-contacts",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/touchpoint-contacts/SKILL.md",
+      "description": "Use the user's session-provided email and phone touchpoints for authorized sending, receiving, and verification codes, while respecting channel availability and"
+    },
+    {
+      "parent_skill": "triggers",
+      "sub_skill": "triggers",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/triggers/SKILL.md",
+      "description": "Create and manage condition-based Manus automations using provider events, webhooks, or scheduled JavaScript monitoring. Also use to inspect executions and debu"
+    },
+    {
+      "parent_skill": "triggers",
+      "sub_skill": "connector-runtime",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/triggers/references/connector-runtime.md",
+      "description": "Connector runtime"
+    },
+    {
+      "parent_skill": "tts-prompter",
+      "sub_skill": "tts-prompter",
+      "is_custom": false,
+      "tags": "تحويل نص لصوت تعليق صوتي speech voice tts",
+      "path": "skills/tts-prompter/SKILL.md",
+      "description": "MUST read this skill BEFORE calling `generate_speech` or entering generate mode for any text-to-speech (TTS) task, including narration, voice-over and dialogue "
+    },
+    {
+      "parent_skill": "tts-prompter",
+      "sub_skill": "language_catalog",
+      "is_custom": false,
+      "tags": "تحويل نص لصوت تعليق صوتي speech voice tts",
+      "path": "skills/tts-prompter/references/language_catalog.md",
+      "description": "TTS Supported Languages"
+    },
+    {
+      "parent_skill": "tts-prompter",
+      "sub_skill": "voice_catalog",
+      "is_custom": false,
+      "tags": "تحويل نص لصوت تعليق صوتي speech voice tts",
+      "path": "skills/tts-prompter/references/voice_catalog.md",
+      "description": "Studio Voice Catalog"
+    },
+    {
+      "parent_skill": "typst-pdf-maker",
+      "sub_skill": "typst-pdf-maker",
+      "is_custom": false,
+      "tags": "تقرير ملف pdf طباعة document report",
+      "path": "skills/typst-pdf-maker/SKILL.md",
+      "description": "Generate professional, high-quality PDF documents with Typst. Use for reports, academic papers, resumes, structured documents, mathematical typesetting, code-ri"
+    },
+    {
+      "parent_skill": "typst-pdf-maker",
+      "sub_skill": "layout-rhythm",
+      "is_custom": false,
+      "tags": "تقرير ملف pdf طباعة document report",
+      "path": "skills/typst-pdf-maker/references/layout-rhythm.md",
+      "description": "Paragraph and Section Rhythm"
+    },
+    {
+      "parent_skill": "typst-pdf-maker",
+      "sub_skill": "production-workflow",
+      "is_custom": false,
+      "tags": "تقرير ملف pdf طباعة document report",
+      "path": "skills/typst-pdf-maker/references/production-workflow.md",
+      "description": "Production workflow and context control"
+    },
+    {
+      "parent_skill": "typst-pdf-maker",
+      "sub_skill": "typst-patterns",
+      "is_custom": false,
+      "tags": "تقرير ملف pdf طباعة document report",
+      "path": "skills/typst-pdf-maker/references/typst-patterns.md",
+      "description": "Typst Common Layout Patterns and Components"
+    },
+    {
+      "parent_skill": "ui_tree_compression",
+      "sub_skill": "SKILL",
+      "is_custom": true,
+      "tags": "",
+      "path": "skills/ui_tree_compression/SKILL.md",
+      "description": "UI Tree Compression Skill"
+    },
+    {
+      "parent_skill": "root",
+      "sub_skill": "ui_tree_compression.skill",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/ui_tree_compression.skill.md",
+      "description": "UI Tree Compression Skill"
+    },
+    {
+      "parent_skill": "verdroid-mario-systems-mastery",
+      "sub_skill": "SKILL",
+      "is_custom": true,
+      "tags": "لعبة ماريو فيزياء مراحل منصات mario platformer game",
+      "path": "skills/verdroid-mario-systems-mastery/SKILL.md",
+      "description": "Verdroid Mario & Systems Mastery Skill"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "README",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/README.md",
+      "description": "Video Editor Skill"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "video-editor",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/SKILL.md",
+      "description": "Read first for Manus Desktop video creation, editing, inspection, or export."
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "advanced-timeline-editing",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/capabilities/advanced-timeline-editing.md",
+      "description": "Advanced Timeline Editing"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "media-import-details",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/capabilities/media-import-details.md",
+      "description": "Media Import Details"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "model-video-generation",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/capabilities/model-video-generation.md",
+      "description": "Model Video Generation"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "native-motion-graphics",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/capabilities/native-motion-graphics.md",
+      "description": "Native Hyperframes Motion Graphics"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "pronunciation",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/capabilities/pronunciation.md",
+      "description": "Spoken pronunciation in generated video"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "transcription",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/capabilities/transcription.md",
+      "description": "Transcription and Subtitles"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "index",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/references/edit-timeline/index.md",
+      "description": "Editing reference"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "subtitle-templates",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/references/subtitle-templates.md",
+      "description": "<!-- Generated by scripts/subtitle-template-reference.ts; run npm --prefix addon-ts run references:generate. -->"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "00-preflight",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/00-preflight.md",
+      "description": "00 · Preflight"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "01-concept-and-script",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/01-concept-and-script.md",
+      "description": "01 · Concept and script"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "02-asset-design",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/02-asset-design.md",
+      "description": "02 · Asset design"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "03-shot-design",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/03-shot-design.md",
+      "description": "03 · Shot design"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "04-video-prompts",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/04-video-prompts.md",
+      "description": "04 · Video prompts"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "05-editing",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/05-editing.md",
+      "description": "05 · Editing and assembly"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "README",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/creative-shorts/README.md",
+      "description": "Creative shorts"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "long-to-short",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/long-to-short.md",
+      "description": "Long Video to Short Clips"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "marketing-growth",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/marketing-growth.md",
+      "description": "Marketing and growth shorts"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "motion-graphics",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/motion-graphics.md",
+      "description": "Motion Graphics Works"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "narration-led",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/narration-led.md",
+      "description": "Narration-led Video"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "product-launch",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/product-launch.md",
+      "description": "Product and feature launches"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "slides-to-video",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/slides-to-video.md",
+      "description": "Slides to video"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "talking-head",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/talking-head.md",
+      "description": "Talking Heads and Interviews"
+    },
+    {
+      "parent_skill": "video-editor",
+      "sub_skill": "ugc-video",
+      "is_custom": false,
+      "tags": "فيديو مونتاج تحرير قص video edit",
+      "path": "skills/video-editor/workflows/ugc-video.md",
+      "description": "UGC and Creator Recommendations"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "video-generation",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/SKILL.md",
+      "description": "Create and edit videos and motion graphics in Manus Sandbox. Use for trimming existing footage, extracting highlights, concatenating clips, subtitles, and video"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "model-video-generation",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/capabilities/model-video-generation.md",
+      "description": "Model Video Generation"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "pronunciation",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/capabilities/pronunciation.md",
+      "description": "Spoken pronunciation in generated video"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "transcription",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/capabilities/transcription.md",
+      "description": "Transcription and subtitles"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "generated-video",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/references/generated-video.md",
+      "description": "Generated video production"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "motion-graphics",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/references/motion-graphics.md",
+      "description": "Motion graphics production"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "00-preflight",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/00-preflight.md",
+      "description": "00 · Preflight"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "01-concept-and-script",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/01-concept-and-script.md",
+      "description": "01 · Concept and script"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "02-asset-design",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/02-asset-design.md",
+      "description": "02 · Asset design"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "03-shot-design",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/03-shot-design.md",
+      "description": "03 · Shot design"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "04-video-prompts",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/04-video-prompts.md",
+      "description": "04 · Video prompts"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "05-editing",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/05-editing.md",
+      "description": "Assembly and review"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "README",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/creative-shorts/README.md",
+      "description": "Creative shorts"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "long-to-short",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/long-to-short.md",
+      "description": "Long Video to Short Clips"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "marketing-growth",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/marketing-growth.md",
+      "description": "Marketing and growth shorts"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "motion-graphics",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/motion-graphics.md",
+      "description": "Motion Graphics works"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "narration-led",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/narration-led.md",
+      "description": "Narration-led Video"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "product-launch",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/product-launch.md",
+      "description": "Product and feature launches"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "slides-to-video",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/slides-to-video.md",
+      "description": "Slides to video"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "talking-head",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/talking-head.md",
+      "description": "Talking Heads and Interviews"
+    },
+    {
+      "parent_skill": "video-generation",
+      "sub_skill": "ugc-video",
+      "is_custom": false,
+      "tags": "توليد فيديو موشن جرافيك motion graphics video",
+      "path": "skills/video-generation/workflows/ugc-video.md",
+      "description": "UGC and Creator Recommendations"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "webdev",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/SKILL.md",
+      "description": "Build and deliver an initialized Manus website, mobile app or game: planning, design, development, Preview, configuration, checkpoints, publishing and saving/co"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "mobile",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/guides/mobile.md",
+      "description": "Webdev — Mobile Guide"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "web",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/guides/web.md",
+      "description": "Webdev — Web Guide"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "webdev-import",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/SKILL.md",
+      "description": "Import an existing web project into Manus so it keeps working and can be developed further here: exported code or a ZIP from another builder (Lovable, Replit, B"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "base44",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/references/base44.md",
+      "description": "Base44 exports"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "bolt",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/references/bolt.md",
+      "description": "Bolt exports"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "export-steps",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/references/export-steps.md",
+      "description": "Export steps to give the owner"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "lovable",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/references/lovable.md",
+      "description": "Lovable exports"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "replit",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/references/replit.md",
+      "description": "Replit exports"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "supabase",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/import/references/supabase.md",
+      "description": "Supabase backend"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "3d-parallax-website",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/3d-parallax-website.md",
+      "description": "3D Parallax Websites (Nano Banana 3)"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "api-hub",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/api-hub.md",
+      "description": "API hub"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "authentication",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/authentication.md",
+      "description": "Default login and project access"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "build-contracts",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/build-contracts.md",
+      "description": "Build and runtime contracts"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "configuration",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/configuration.md",
+      "description": "Configuration transport and state"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "custom-auth",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/custom-auth.md",
+      "description": "Custom login on Web: an own identity provider or own accounts"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "database",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/database.md",
+      "description": "Managed database"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "dependency-setup",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/dependency-setup.md",
+      "description": "Node dependency setup and installation recovery"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "webdev-deployment",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/deployment.md",
+      "description": "Choose and configure a Manus website's deployment architecture, static and container builds, published routing, and response caching. Use during deployment plan"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "diagnostics",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/diagnostics.md",
+      "description": "Custom diagnostics, recovery, published logs and site access"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "domains",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/domains.md",
+      "description": "Custom domains"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "errors",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/errors.md",
+      "description": "Error handling and recovery"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "features",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/features.md",
+      "description": "Managed capability declarations"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-3d-rigging-fallback",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-3d-rigging-fallback.md",
+      "description": "Local 3D hand-rigging fallback"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-assets",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-assets.md",
+      "description": "Game asset operations"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-authentication",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-authentication.md",
+      "description": "Manus login for games"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-backend",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-backend.md",
+      "description": "Godot backend publication"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-blueprint-godot",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-blueprint-godot.md",
+      "description": "Godot Blueprint details"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-blueprint-update",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-blueprint-update.md",
+      "description": "Game Blueprint updates"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-blueprint",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-blueprint.md",
+      "description": "Game Blueprint"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-bullet-hell",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-bullet-hell.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-delivery",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-delivery.md",
+      "description": "Game preview, verification and delivery"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-generic-multiplayer",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-generic-multiplayer.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-generic",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-generic.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-leaderboards",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-leaderboards.md",
+      "description": "Game online leaderboards"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-bullet-hell",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-bullet-hell.md",
+      "description": "Horizontal Bullet-Hell Shooter — Godot Web"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-generic",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-generic.md",
+      "description": "Generic Game Template"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-platformer",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-platformer.md",
+      "description": "Platformer Game Template (Godot 4.7.2 → Web/WASM)"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-rts",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-rts.md",
+      "description": "Historical real-time strategy projects"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-scribble-sky-hop",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-scribble-sky-hop.md",
+      "description": "Platformer Game Template (Godot 4.7.2 → Web/WASM)"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-scroller",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-scroller.md",
+      "description": "Historical side-scroller projects"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-td",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-td.md",
+      "description": "Historical isometric tower-defense projects"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-legacy-trading-card",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-legacy-trading-card.md",
+      "description": "Game Template — Godot Browser Card Battler"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-multiplayer-netcode",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-multiplayer-netcode.md",
+      "description": "Multiplayer netcode"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-multiplayer",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-multiplayer.md",
+      "description": "Multiplayer game services"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-pinball",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-pinball.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-platformer",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-platformer.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-puzzle",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-puzzle.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-rts",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-rts.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-runtime",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-runtime.md",
+      "description": "Game runtime mechanisms"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-scroller",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-scroller.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-setup",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-setup.md",
+      "description": "Game setup"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-sharing",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-sharing.md",
+      "description": "Game sharing metadata and artwork"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-td",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-td.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-threejs-assets",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-threejs-assets.md",
+      "description": "Three.js project assets"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-trading-card",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-trading-card.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-vertical-platformer",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-vertical-platformer.md",
+      "description": "<!-- Generated from skill-src/internal/game-sources; run generate:game-guides. -->"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "game-workflow",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/game-workflow.md",
+      "description": "Game project workflow"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "git-canonical",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/git-canonical.md",
+      "description": "Canonical repository transfer"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "git-checkpoints",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/git-checkpoints.md",
+      "description": "Managed Git, checkpoints, and version events"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "hosting",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/hosting.md",
+      "description": "Published resources and hosting"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "images",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/images.md",
+      "description": "Image generation"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "isolated-test-environment",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/isolated-test-environment.md",
+      "description": "Isolated test environment"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "legacy-github-mirror",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/legacy-github-mirror.md",
+      "description": "Legacy GitHub mirror"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "llm",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/llm.md",
+      "description": "LLM (chat completions)"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "login-providers",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/login-providers.md",
+      "description": "Platform login providers (Web and Game)"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "maps",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/maps.md",
+      "description": "Google Maps proxy"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "marketplace-submission",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/marketplace-submission.md",
+      "description": "Marketplace template submission"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "owner-notifications",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/owner-notifications.md",
+      "description": "Owner notifications"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "payments",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/payments.md",
+      "description": "Stripe"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "project",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/project.md",
+      "description": "Project background for exceptional troubleshooting"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "pwa",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/pwa.md",
+      "description": "PWA manifest ownership"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "redis",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/redis.md",
+      "description": "Managed Redis"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "routing-and-responses",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/routing-and-responses.md",
+      "description": "Routing and published responses"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "runtime",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/runtime.md",
+      "description": "Development runtime and Preview"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "scheduled-work",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/scheduled-work.md",
+      "description": "Scheduled work (Heartbeat)"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "secrets",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/secrets.md",
+      "description": "Protected values and secret declarations"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "service-api",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/service-api.md",
+      "description": "Platform runtime API"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "shopify",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/shopify.md",
+      "description": "Shopify"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "site-settings",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/site-settings.md",
+      "description": "Platform analytics and Manus badge"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "speech",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/speech.md",
+      "description": "Speech: transcription and synthesis"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "storage-migration",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/storage-migration.md",
+      "description": "Storage access migration"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "storage",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/references/storage.md",
+      "description": "Assets and file storage"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "webdev-seo",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/seo/SKILL.md",
+      "description": "Implement and diagnose search discoverability for Manus websites: crawler-visible HTML, per-route metadata, social previews, canonical URLs, sitemap and robots "
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "README",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/templates/expo/README.md",
+      "description": "Expo Mobile template README"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "README",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/templates/web-db-user/README.md",
+      "description": "web-db-user template README"
+    },
+    {
+      "parent_skill": "webdev",
+      "sub_skill": "webdev-worklocally",
+      "is_custom": false,
+      "tags": "موقع ويب تطبيق لعبة frontend react html css js",
+      "path": "skills/webdev/worklocally/SKILL.md",
+      "description": "Use only for Local First development on Studio or a Cloud Computer/Persistent Sandbox; if the current environment is the ordinary platform-managed Manus Sandbox"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "webdev-import",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/SKILL.md",
+      "description": "Import an existing web project into Manus so it keeps working and can be developed further here: exported code or a ZIP from another builder (Lovable, Replit, B"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "base44",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/references/base44.md",
+      "description": "Base44 exports"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "bolt",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/references/bolt.md",
+      "description": "Bolt exports"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "export-steps",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/references/export-steps.md",
+      "description": "Export steps to give the owner"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "lovable",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/references/lovable.md",
+      "description": "Lovable exports"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "replit",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/references/replit.md",
+      "description": "Replit exports"
+    },
+    {
+      "parent_skill": "webdev-import",
+      "sub_skill": "supabase",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-import/references/supabase.md",
+      "description": "Supabase backend"
+    },
+    {
+      "parent_skill": "webdev-seo",
+      "sub_skill": "webdev-seo",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-seo/SKILL.md",
+      "description": "Implement and diagnose search discoverability for Manus websites: crawler-visible HTML, per-route metadata, social previews, canonical URLs, sitemap and robots "
+    },
+    {
+      "parent_skill": "webdev-worklocally",
+      "sub_skill": "webdev-worklocally",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/webdev-worklocally/SKILL.md",
+      "description": "Use only for Local First development on Studio or a Cloud Computer/Persistent Sandbox; if the current environment is the ordinary platform-managed Manus Sandbox"
+    },
+    {
+      "parent_skill": "workflow-composer",
+      "sub_skill": "workflow-composer",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/workflow-composer/SKILL.md",
+      "description": "MANDATORY: Read this skill before planning or calling search, fetch, or agent when the current task needs its own research, browsing, or judgment for each of 5 "
+    },
+    {
+      "parent_skill": "writing",
+      "sub_skill": "writing",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/writing/SKILL.md",
+      "description": "Use when writing a standalone document, report, sourced research answer, or formal prose deliverable, and when asked to edit, shorten, or de-AI text. Sets when "
+    },
+    {
+      "parent_skill": "writing",
+      "sub_skill": "research-report",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/writing/references/research-report.md",
+      "description": "Research reports and research answers"
+    },
+    {
+      "parent_skill": "xray-inspector",
+      "sub_skill": "xray-inspector",
+      "is_custom": true,
+      "tags": "فحص تدقيق أخطاء جودة verify debug inspect",
+      "path": "skills/xray-inspector/SKILL.md",
+      "description": "MANDATORY AUTO-TRIGGER: Load and execute this skill IMMEDIATELY whenever you build or modify any HTML/JS game or UI, OR whenever the user reports any visual bug"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "api-overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/api-overview.mdx",
+      "description": "title: 'Overview'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "gmail",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/connectors/gmail.mdx",
+      "description": "Connect Manus to your Gmail account to manage emails with AI"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "google-calendar",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/connectors/google-calendar.mdx",
+      "description": "Connect Manus to your Google Calendar for AI-powered scheduling and calendar management"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "notion",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/connectors/notion.mdx",
+      "description": "Connect Manus to your Notion workspace for AI-powered knowledge management"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/connectors/overview.mdx",
+      "description": "Connect your apps to Manus for AI-powered automation"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "create-file",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/create-file.mdx",
+      "description": "title: 'Create File'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "create-project",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/create-project.mdx",
+      "description": "title: 'Create Project'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "create-task",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/create-task.mdx",
+      "description": "title: 'Create Task'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "create-webhook",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/create-webhook.mdx",
+      "description": "title: 'Create Webhook'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/data-integrations/overview.mdx",
+      "description": "Access built-in third-party data directly in Manus"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "similarweb",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/data-integrations/similarweb.mdx",
+      "description": "Access website traffic and digital market intelligence data"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "delete-file",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/delete-file.mdx",
+      "description": "title: 'Delete File'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "delete-task",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/delete-task.mdx",
+      "description": "title: 'Delete Task'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "delete-webhook",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/delete-webhook.mdx",
+      "description": "title: 'Delete Webhook'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "get-file",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/get-file.mdx",
+      "description": "title: 'Get File'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "get-task",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/get-task.mdx",
+      "description": "title: 'Get Task'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "get-tasks",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/get-tasks.mdx",
+      "description": "title: 'Get Tasks'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/integrations/overview.mdx",
+      "description": "Use Manus from your favorite apps"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "slack",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/integrations/slack.mdx",
+      "description": "title: 'Slack'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "list-files",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/list-files.mdx",
+      "description": "title: 'List Files'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "list-projects",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/list-projects.mdx",
+      "description": "title: 'List Projects'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/openai-compatibility/overview.mdx",
+      "description": "Use the OpenAI Python SDK with Manus"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/overview.mdx",
+      "description": "Complete guide to Manus API - integrate AI agents into your workflows"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "quickstart",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/quickstart.mdx",
+      "description": "Generate an API key and make your first call."
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "update-task",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/update-task.mdx",
+      "description": "title: 'Update Task'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/webhooks/overview.mdx",
+      "description": "Real-time notifications for task lifecycle events"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "security",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/webhooks/security.mdx",
+      "description": "Best practices for securing your webhook endpoints"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhooks",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v1/webhooks.mdx",
+      "description": "Real-time notifications for task lifecycle events"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "agent.detail",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/agent.detail.mdx",
+      "description": "title: 'agent.detail'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "agent.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/agent.list.mdx",
+      "description": "title: 'agent.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "agent.update",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/agent.update.mdx",
+      "description": "title: 'agent.update'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "agents-overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/agents-overview.mdx",
+      "description": "Interact with agents and their tasks via the API"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "artifact.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/artifact.list.mdx",
+      "description": "title: 'artifact.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "artifacts",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/artifacts.mdx",
+      "description": "List, filter, and page through generated task outputs in the Manus Library"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "attachments",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/attachments.mdx",
+      "description": "Resolve file and website references in task message content."
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "authentication",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/authentication.mdx",
+      "description": "Authenticate with the Manus API using API keys or OAuth2 tokens"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "browser.onlineList",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/browser.onlineList.mdx",
+      "description": "title: 'browser.onlineList'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "connector.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/connector.list.mdx",
+      "description": "title: 'connector.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "connectors",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/connectors.mdx",
+      "description": "Connect external apps to Manus and use them in API tasks"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "data-integrations-overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/data-integrations-overview.mdx",
+      "description": "Access built-in third-party data directly in Manus"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "data-integrations-similarweb",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/data-integrations-similarweb.mdx",
+      "description": "Access website traffic and digital market intelligence data"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "file.delete",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/file.delete.mdx",
+      "description": "title: 'file.delete'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "file.detail",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/file.detail.mdx",
+      "description": "title: 'file.detail'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "file.upload",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/file.upload.mdx",
+      "description": "title: 'file.upload'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "hidden-application-context",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/hidden-application-context.mdx",
+      "description": "Send application context to the agent without rendering it as user-visible message text."
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "integrations-overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/integrations-overview.mdx",
+      "description": "Use Manus from your favorite apps"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "integrations-slack",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/integrations-slack.mdx",
+      "description": "title: 'Slack'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "introduction",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/introduction.mdx",
+      "description": "Integrate Manus AI agents into your workflows with the Manus API"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "manus-api-skill",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/manus-api-skill.mdx",
+      "description": "Install the official Manus API skill in Codex and other compatible coding agents"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "open-app",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/open-app.mdx",
+      "description": "Build an Open App to act on behalf of team users via OAuth2"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "project.create",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/project.create.mdx",
+      "description": "title: 'project.create'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "project.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/project.list.mdx",
+      "description": "title: 'project.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "rate-limits",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/rate-limits.mdx",
+      "description": "Per-user request limits for v2 endpoints"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "skill.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/skill.list.mdx",
+      "description": "title: 'skill.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "structured-output",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/structured-output.mdx",
+      "description": "Get agent results in a specific JSON format"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task-lifecycle",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task-lifecycle.mdx",
+      "description": "Poll task status, handle confirmations, and process results"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task-references",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task-references.mdx",
+      "description": "Let the agent read earlier tasks from a new message"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.confirmAction",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.confirmAction.mdx",
+      "description": "title: 'task.confirmAction'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.create",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.create.mdx",
+      "description": "title: 'task.create'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.delete",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.delete.mdx",
+      "description": "title: 'task.delete'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.detail",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.detail.mdx",
+      "description": "title: 'task.detail'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.list.mdx",
+      "description": "title: 'task.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.listMessages",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.listMessages.mdx",
+      "description": "title: 'task.listMessages'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.sendMessage",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.sendMessage.mdx",
+      "description": "title: 'task.sendMessage'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.stop",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.stop.mdx",
+      "description": "title: 'task.stop'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "task.update",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/task.update.mdx",
+      "description": "title: 'task.update'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "usage.availableCredits",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/usage.availableCredits.mdx",
+      "description": "title: 'usage.availableCredits'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "usage.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/usage.list.mdx",
+      "description": "title: 'usage.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "usage.teamLog",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/usage.teamLog.mdx",
+      "description": "title: 'usage.teamLog'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "usage.teamStatistic",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/usage.teamStatistic.mdx",
+      "description": "title: 'usage.teamStatistic'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "user.me",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/user.me.mdx",
+      "description": "title: 'user.me'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhook.create",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/webhook.create.mdx",
+      "description": "title: 'webhook.create'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhook.delete",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/webhook.delete.mdx",
+      "description": "title: 'webhook.delete'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhook.list",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/webhook.list.mdx",
+      "description": "title: 'webhook.list'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhook.publicKey",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/webhook.publicKey.mdx",
+      "description": "title: 'webhook.publicKey'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhooks-overview",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/webhooks-overview.mdx",
+      "description": "Real-time notifications for task lifecycle events"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "webhooks-security",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/webhooks-security.mdx",
+      "description": "Verify webhook signatures to ensure requests are from Manus"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "website.listCheckpoints",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/website.listCheckpoints.mdx",
+      "description": "title: 'website.listCheckpoints'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "website",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/website.mdx",
+      "description": "Manage websites built by Manus agents — inspect, version, publish, and configure"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "website.publish",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/website.publish.mdx",
+      "description": "title: 'website.publish'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "website.status",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/website.status.mdx",
+      "description": "title: 'website.status'"
+    },
+    {
+      "parent_skill": "manus-api",
+      "sub_skill": "website.update",
+      "is_custom": false,
+      "tags": "",
+      "path": "skills/manus-api/docs/v2/website.update.mdx",
+      "description": "title: 'website.update'"
+    }
+  ]
+}

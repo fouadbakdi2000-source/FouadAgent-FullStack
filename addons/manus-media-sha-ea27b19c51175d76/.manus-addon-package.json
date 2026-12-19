@@ -1,0 +1,8 @@
+{
+  "addon_id": "manus-media",
+  "materialized_at": "2026-12-19T00:36:41Z",
+  "registration_sha256": "198c834d5e44c1ad19e5cde10ae06a5faa58e62471a058c9d0607204a3484453",
+  "s3_uri": "",
+  "sha256": "ea27b19c51175d7659e698140a8319f8e6155e198f34cd8aea7abedb456a8db5",
+  "version": "0.1.0"
+}

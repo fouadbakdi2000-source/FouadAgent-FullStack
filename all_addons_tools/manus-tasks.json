@@ -1,0 +1,1080 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "get_access",
+        "description": "Get a temporary Manus API key for scripts when a request covers 10 or more tasks, for example searching task history and acting on the matches, or renaming, pinning, archiving or moving many tasks. Also call it, regardless of count, for operations with no direct tool: stopping a task (`task.stop`), reusable agents (`agent.create`, `agent.list`, `agent.detail`) and reading a full Project configuration (`project.detail`). It does not ask the user for approval. After success, read the API credentials from the terminal environment. Otherwise, for the current task or fewer than 10 tasks, call the other MCP tools directly; they do not require this step.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "create_task",
+        "description": "Start a separate user-visible Manus task only when the user explicitly asks for a new task or accepts a new-task suggestion; no additional confirmation is needed then. Otherwise continue in the current task, using internal subagents/workflow as appropriate. Duration, complexity, parallelism and a new execution phase do not justify creating a task. Defaults to the current device, working directory, Project and agent profile (including Max thinking level), plus current Skills, Connectors and Addons (including connector_mcp). Model selection uses the selected Project's default or Auto, not the source task's models. Explicit fields override those defaults. Include all instructions and context it needs; it does not inherit this conversation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "const": "text"
+                              },
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_url": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_url"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_data": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_data",
+                              "filename"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_path"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "description": "Text, or ordered text and file parts. To attach a local file, add {\"type\":\"file\",\"file_path\":\"<absolute path>\"} where it belongs; the tool uploads it before sending (upload_file limits apply) and sends nothing if an upload fails. Do not call upload_file first, and do not paste local paths or signed file URLs into the text. Use file_id parts for files already uploaded with upload_file. If a file_path part fails with \"file content part must have one of\", nothing was sent and this host predates file_path: call upload_file and send file_id parts instead."
+                },
+                "connectors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "enable_skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "task_references": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "title": {
+              "type": "string",
+              "description": "Omit by default so Manus generates the task title. Set only when the user explicitly specifies a title."
+            },
+            "project_id": {
+              "type": "string",
+              "description": "Omit to inherit the current Project. Set an ID to override, or an empty string for no Project."
+            },
+            "execution_environment": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "device",
+                    "sandbox"
+                  ]
+                },
+                "device_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "working_directory": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "worktree": {
+                  "type": "boolean",
+                  "description": "true runs the new task in its own Git worktree, like the worktree option when creating a task. Omit or false shares the directory."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Omit to inherit the current device and directory. kind=device requires an inherited device or an explicit authorized device_id. working_directory also requires a device; a sandbox source must supply device_id. Changing device without a directory uses its default workspace. kind=sandbox creates a fresh sandbox and forbids device_id/working_directory/worktree. worktree=true creates the worktree from working_directory, or else from the current task's selected folder rather than its current worktree; that folder must be a Git repository root on a Desktop. A sandbox, another device type or a missing folder is rejected, and the task pauses if the worktree cannot be prepared; it never falls back to the shared folder. If a call with worktree fails with 'unsupported manus api argument', the Manus Desktop app is too old for it: ask the user to update the app. Use only when the user specifies another target or asks for a separate worktree, including through project instructions."
+            },
+            "locale": {
+              "type": "string"
+            },
+            "interactive_mode": {
+              "type": "boolean"
+            },
+            "hide_in_task_list": {
+              "type": "boolean"
+            },
+            "share_visibility": {
+              "type": "string",
+              "enum": [
+                "private",
+                "team",
+                "public"
+              ]
+            },
+            "agent_profile": {
+              "type": "string",
+              "enum": [
+                "lite",
+                "standard",
+                "max",
+                "max-medium",
+                "max-high",
+                "max-extra",
+                "max-ultra"
+              ],
+              "description": "Omit to inherit the current task profile and Max thinking level. Set only when the user asks for a mode; max-<level> picks the Max thinking level."
+            },
+            "speed_mode": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "fast",
+                "ultrafast"
+              ],
+              "description": "Omit to inherit the current task speed mode. Set only when the user asks for one; fast and ultrafast apply to Max tasks."
+            },
+            "main_model_id": {
+              "type": "string",
+              "x-manus-model-candidates": "main",
+              "description": "Main model ID. Omit to use the selected Project's default or Auto; never inherit the source task's model selection. Set only when the user explicitly specifies a model; use a value from this parameter's enum, with auto selecting Auto."
+            },
+            "sub_model_id": {
+              "type": "string",
+              "x-manus-model-candidates": "sub",
+              "description": "Sub model ID. Omit to use the selected Project's default or Auto; never inherit the source task's model selection. Set only when the user explicitly specifies a model; use a value from this parameter's enum, with auto selecting Auto."
+            },
+            "structured_output_schema": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "update_task",
+        "description": "Rename, hide, share, archive, pin or favorite a Manus task, or move it into, between or out of a Project or Section. Omit task_id for the current task; supply an ID for another task. pinned and favorite apply to any task you can access; other settings, including project_id, section_id and is_archived, require a task you own. Provide at least one setting; omitted settings stay unchanged. Change only what the user requested. For a Section move, call list_sections to resolve the name first; if names repeat, ask the user to choose an ID. Update section_id separately from other settings, including pinned. Move from section A to B by setting B’s ID directly; use an empty string to move out. An update_task success response confirms the change. Optionally compare section_id or your personal pinned status in an already retrieved list; do not paginate just to verify a move. Missing optional read-back does not negate a successful update. If a call with is_archived or section_id fails with 'unsupported manus api argument' on Manus Desktop, the task was not changed and the app is too old for that setting: ask the user to update the app. Elsewhere, that error means an argument outside this schema; correct the arguments instead. No get_access call is needed.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Omit to update the current task."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enable_visible_in_task_list": {
+              "type": "boolean",
+              "description": "Set false to hide the task from the task list, or true to show it again."
+            },
+            "share_visibility": {
+              "type": "string",
+              "enum": [
+                "private",
+                "team",
+                "public"
+              ]
+            },
+            "section_id": {
+              "type": "string",
+              "maxLength": 128,
+              "description": "Use an ID returned by list_sections or create_section; do not guess. Set an empty string to remove the task from its section, or the destination ID to move between sections. The task keeps its Project. Send section_id in its own request, without any other setting."
+            },
+            "pinned": {
+              "type": "boolean",
+              "description": "Set true to pin the task, or false to unpin it."
+            },
+            "favorite": {
+              "type": "boolean",
+              "description": "Add the task to or remove it from your favorites."
+            },
+            "project_id": {
+              "type": "string",
+              "maxLength": 65,
+              "description": "Move the task to this Project, using an ID returned by list_projects, or pass an empty string to remove it from its Project. The task keeps its Section."
+            },
+            "is_archived": {
+              "type": "boolean",
+              "description": "Set true to archive the task or false to unarchive it. Archive only when the user asks to archive; hiding is enable_visible_in_task_list. Agent tasks and their subtasks cannot be archived: report that error and do not hide the task instead."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_tasks",
+        "description": "List tasks you can see on the Manus web, including IDs, status, owner, project_id, last_activity_at, current section_id (omitted when the task is not in a custom Section), your personal pinned boolean (true means pinned, false means unpinned), and your personal is_unread boolean (true means the task has new results you have not opened in Manus). By default (sort=\"last_activity\") this is the same set and order as the web task list: your own tasks, tasks shared with you, and colleagues' tasks in Projects where you have full access, newest activity first. Use owner_ids, owned_only, participant_id, keyword, status, is_favorite, is_shared and section_id to filter like the web list; they require sort=\"last_activity\". Set sort=\"created_at\" to list only tasks you created, ordered by creation time (supports order, agent_id, oauth_client_id and api_key_id). pinned and is_unread are not filter parameters (section_id is only a filter with sort=\"last_activity\"). Listing tasks does not mark them as read. To filter by Project, pass both scope=\"project\" and project_id; project_id alone does not filter. Follow next_cursor to retrieve another page; a cursor works only with the same sort and filters that produced it. Use list_sections to resolve section IDs to names.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "order": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "all",
+                "agent_subtask",
+                "project",
+                "standard"
+              ],
+              "description": "Defaults to all. For a specific Project, set scope=\"project\" and supply project_id."
+            },
+            "agent_id": {
+              "type": "string"
+            },
+            "project_id": {
+              "type": "string",
+              "description": "Required when scope=\"project\"; ignored for other scopes."
+            },
+            "oauth_client_id": {
+              "type": "string"
+            },
+            "api_key_id": {
+              "type": "string"
+            },
+            "is_archived": {
+              "type": "boolean",
+              "description": "Set true to list only archived tasks or false to exclude them. With the default sort=\"last_activity\", omitting it returns only unarchived tasks, like the web task list; pass true to see archived ones."
+            },
+            "sort": {
+              "type": "string",
+              "enum": [
+                "last_activity",
+                "created_at"
+              ],
+              "description": "Defaults to last_activity: everything you can see on the Manus web, newest activity first (descending only). created_at lists only tasks you created."
+            },
+            "owner_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Only tasks started by these user IDs (the owner.id returned in a task). Requires sort=\"last_activity\"."
+            },
+            "owned_only": {
+              "type": "boolean",
+              "description": "true: only tasks you started. Cannot be combined with keyword. Requires sort=\"last_activity\"."
+            },
+            "participant_id": {
+              "type": "string",
+              "description": "Only tasks this user ID takes part in. Requires sort=\"last_activity\"."
+            },
+            "keyword": {
+              "type": "string",
+              "description": "Search task titles and content like the web search box. Cannot be combined with owned_only or section_id. Without scope=\"project\" it is a global search that only combines with is_archived; adding owner_ids, participant_id, status, is_favorite, is_shared or scope=\"standard\" is rejected. Requires sort=\"last_activity\"."
+            },
+            "status": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "waiting",
+                  "running",
+                  "stopped",
+                  "error"
+                ]
+              },
+              "description": "Only tasks in these states. Requires sort=\"last_activity\"."
+            },
+            "is_favorite": {
+              "type": "boolean",
+              "description": "true: only your favorites. Requires sort=\"last_activity\"."
+            },
+            "is_shared": {
+              "type": "boolean",
+              "description": "true: only shared tasks. Requires sort=\"last_activity\"."
+            },
+            "section_id": {
+              "type": "string",
+              "maxLength": 128,
+              "description": "Only tasks in this custom Section (an ID from list_sections). Cannot be combined with scope=\"project\" or keyword. Requires sort=\"last_activity\"."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_sections",
+        "description": "List your custom Manus sidebar Sections with IDs and names. These are personal task-list Sections, not Projects or default sidebar partitions. Call this before moving a task or renaming a section by name. Duplicate names are allowed; ask the user to choose an ID if ambiguous. Do not guess IDs. No get_access call is needed.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "create_section",
+        "description": "Create a personal custom Manus sidebar section only when requested by the user. Names are trimmed and limited to 1–80 Unicode characters; at most 50 custom sections are allowed. Duplicate names are allowed. Returns section with id and name; use that ID for later operations. Creating a section does not move tasks or create a Project. No get_access call is needed.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\t-\r    -     　]*[^\t-\r    -     　](?:[\\s\\S]{0,78}[^\t-\r    -     　])?[\t-\r    -     　]*$",
+              "description": "Section name, trimmed before saving; 1–80 Unicode characters after trimming. Duplicate names are allowed."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "update_section",
+        "description": "Rename one of your custom Manus sidebar sections when requested by the user. Default sidebar partitions cannot be renamed. Resolve its ID with list_sections first; duplicate names require the user to choose an ID. Names are trimmed and limited to 1–80 Unicode characters. Returns section with id and name. This does not move tasks, change Projects, or change pin state. No get_access call is needed.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "section_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "An ID returned by list_sections or create_section; do not guess. Resolve duplicate names by ID."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\t-\r    -     　]*[^\t-\r    -     　](?:[\\s\\S]{0,78}[^\t-\r    -     　])?[\t-\r    -     　]*$",
+              "description": "Section name, trimmed before saving; 1–80 Unicode characters after trimming. Duplicate names are allowed."
+            }
+          },
+          "required": [
+            "section_id",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "send_task_message",
+        "description": "Send instructions to a task you can chat in on the Manus web: your own tasks, and other people's tasks where you have write access (a read-write collaborator, or a full-access Project member). A task you can only view is reported as not found. This may resume its execution and does not ask for an additional confirmation. On someone else's task the message continues with that task's current settings: do not pass connectors, clear_connectors, enable_skills, force_skills, task_references, agent_profile, speed_mode or structured_output_schema, they are rejected; voice content and hidden-text content are also rejected. Credits are charged to the task's owner. The result's status is delivered (the message is in the task), or pending_owner_review (the owner must approve it first; they decide later and the request expires after 24 hours). A pending_owner_review is not a failure and not final: do not resend or reword the message; call list_task_messages later to see whether it was accepted, and tell the user it is waiting for the owner.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string"
+            },
+            "message": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "const": "text"
+                              },
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_url": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_url"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_data": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_data",
+                              "filename"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "file",
+                                  "voice"
+                                ]
+                              },
+                              "file_path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "filename": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "mime_type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "file_path"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "description": "Text, or ordered text and file parts. To attach a local file, add {\"type\":\"file\",\"file_path\":\"<absolute path>\"} where it belongs; the tool uploads it before sending (upload_file limits apply) and sends nothing if an upload fails. Do not call upload_file first, and do not paste local paths or signed file URLs into the text. Use file_id parts for files already uploaded with upload_file. If a file_path part fails with \"file content part must have one of\", nothing was sent and this host predates file_path: call upload_file and send file_id parts instead."
+                },
+                "connectors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "enable_skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "force_skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "task_references": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            "agent_profile": {
+              "type": "string",
+              "enum": [
+                "lite",
+                "standard",
+                "max",
+                "max-medium",
+                "max-high",
+                "max-extra",
+                "max-ultra"
+              ],
+              "description": "Omit to keep the target task profile and Max thinking level. Set only when the user asks to switch; max-<level> picks the Max thinking level."
+            },
+            "speed_mode": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "fast",
+                "ultrafast"
+              ],
+              "description": "Omit to keep the target task speed mode. Set only when the user asks to switch; fast and ultrafast apply to Max tasks."
+            },
+            "main_model_id": {
+              "type": "string",
+              "x-manus-model-candidates": "main",
+              "description": "Main model ID. Omit to keep the target task's current model selection; never inherit the source task's model selection. Set only when the user explicitly specifies a model; use a value from this parameter's enum, with auto selecting Auto. Rejected on someone else's task."
+            },
+            "sub_model_id": {
+              "type": "string",
+              "x-manus-model-candidates": "sub",
+              "description": "Sub model ID. Omit to keep the target task's current model selection; never inherit the source task's model selection. Set only when the user explicitly specifies a model; use a value from this parameter's enum, with auto selecting Auto. Rejected on someone else's task."
+            },
+            "structured_output_schema": {
+              "type": "object"
+            },
+            "clear_connectors": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "task_id",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_task_messages",
+        "description": "Read the public message history of an accessible task. Follow next_cursor for another page.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "cursor": {
+              "type": "string"
+            },
+            "order": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "upload_file",
+        "description": "Upload local files once to reuse them in several create_task or send_task_message calls; to attach files to one message, use file_path parts in that message instead. Accepts absolute paths readable on this computer, up to 20 files of at most 512 MB each, and returns a file_id per path. Each file must finish uploading within 3 minutes, and each file_id expires after 48 hours.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "paths": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Absolute local file paths, each with a file extension. Executables, scripts and installers (such as .exe, .sh, .bat, .dmg, .pkg) are rejected."
+            }
+          },
+          "required": [
+            "paths"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "outline_task",
+        "description": "Get the outline of an accessible task (your own, shared/collaborator, or referenced via `<referenced_task id=\"...\" />`): its segments (with segment endpoint ids usable for `read_task_conversation`) and a rough scale, to help decide what to read. Endpoint lines are annotated, when known, with the start time of the segment each endpoint begins (`<endpoint id> — segment starts <ISO time>`) so you can pick the right segment by time. When calling `read_task_conversation`, pass ONLY the endpoint id (the part before ` — `), never the whole line.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "description": "The task id to read (from `list_tasks`, a `<referenced_task id=\"...\" />` pointer, or a task link)."
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "search_task",
+        "description": "Search an accessible task (your own, shared/collaborator, or referenced). Conversation search covers all segments stored in that task and returns safe highlighted snippets, each tagged with its event id as `[event: <id>]`. (For a task created by forking, history from before the fork point lives in the original task and is NOT searched — use `outline_task` + `read_task_conversation` to read those earlier segments.) File search matches file names as indexed: the display title when the file has one (e.g. the first heading of a delivered markdown file), otherwise the physical filename. File CONTENT, sandbox paths, and deploy/site links are NOT searched, and arbitrary substring matching is not guaranteed — when a file you expect is not found, use `list_task_files` to enumerate everything instead of retrying variations. Each file match is a downloadable URL locator (filename / title / type / url) — fetch the file yourself from that URL. To read the full context around a conversation match, pass its event id to `read_task_conversation` as `around_event_id` (jumps straight to the segment that contains it, even in an early segment — no `outline_task` needed).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "description": "The task id to read (from `list_tasks`, a `<referenced_task id=\"...\" />` pointer, or a task link)."
+            },
+            "query": {
+              "type": "string",
+              "description": "Keyword or phrase to search for."
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "conversation",
+                "files",
+                "all"
+              ],
+              "default": "all",
+              "description": "Where to search. Default is all."
+            }
+          },
+          "required": [
+            "task_id",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_task_files",
+        "description": "List the files/artifacts of an accessible task (no query needed), most recent first: one line per file with its physical filename, display title (when different), type, and a downloadable URL locator — fetch the file yourself from that URL. Paginated: when the response says more files exist, call again with the suggested `offset`. Use this to enumerate what files exist before (or instead of) `search_task` when you don't know an exact filename or title.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "description": "The task id to read (from `list_tasks`, a `<referenced_task id=\"...\" />` pointer, or a task link)."
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "(Optional) Number of files to skip, for pagination. Default 0."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "(Optional) Max files to return per call (default 50, max 200)."
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "read_task_conversation",
+        "description": "Read ONE segment of an accessible task's conversation per call. Returns JSONL: the first line is metadata (task / scope / event count), then one filtered frontend event per line — the same event data that powers that task's replay view (raw internal session events are never included), with render-only noise stripped (fallback / noRender / planStepId etc.). Each event keeps its `id`, `type` and `timestamp`, so you can grep the saved file by an event id from `search_task`; if a searched id is not in the output (e.g. it maps to a render-internal event), the metadata line's `note` says so. A large result is saved to a file with a truncated inline preview. Omit the segment bounds to read the latest segment. To read an earlier segment, pass a SINGLE endpoint from `outline_task`: `start_segment_endpoint=X` reads the segment starting at X; `end_segment_endpoint=Y` reads the segment ending at Y. If you pass both, they must be two ADJACENT endpoints from the `outline_task` list (non-adjacent pairs are rejected — this tool cannot read multiple segments in one call).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "description": "The task id to read (from `list_tasks`, a `<referenced_task id=\"...\" />` pointer, or a task link)."
+            },
+            "start_segment_endpoint": {
+              "type": "string",
+              "description": "(Optional) Segment endpoint id (from `outline_task`); reads the single segment that STARTS at this endpoint."
+            },
+            "end_segment_endpoint": {
+              "type": "string",
+              "description": "(Optional) Segment endpoint id (from `outline_task`); reads the single segment that ENDS at this endpoint. If both bounds are set they must be adjacent endpoints in the `outline_task` list."
+            },
+            "around_event_id": {
+              "type": "string",
+              "description": "(Optional) An event id from a `search_task` conversation match (`[event: <id>]`), the `event_id` of a `<referenced_task>` pointer, or the `messageId` query parameter of a pasted Manus message link (`/app/<task_id>?messageId=<id>`). Reads the segment that contains that event, so you can jump straight to a message in an early segment without `outline_task`. When set, it overrides the segment bounds above. If the segment is long, the response starts at that event when present; read on with the metadata's `nextEventId`, or from the segment start with `segmentFirstEventId`, as `around_event_id`."
+            },
+            "after": {
+              "type": "number",
+              "description": "(Optional) A time in Unix milliseconds. Returns only the events of the segment read whose `timestamp` is after it; the metadata line counts the older events left out."
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "create_project",
+        "description": "Create a Manus project without an additional confirmation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "instruction": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "update_project",
+        "description": "Update an accessible project without an additional confirmation. Omitted or null fields remain unchanged. connector_ids and skill_ids replace the entire list; an empty array clears it. For additions or removals, obtain the current complete list first; project summaries do not contain it. Do not guess existing IDs. A complete replacement explicitly supplied by the user can be applied directly.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "instruction": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "connector_ids": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 500
+            },
+            "skill_ids": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 50
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_projects",
+        "description": "List accessible Manus projects.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_task_members",
+        "description": "List the current task's owner, joined people, pending invitations and handover state, including whether it can be handed over and to whom. Read references/members-and-handover.md in the manus-tasks skill before the first call.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 320,
+              "description": "Optional. Filter members and handover candidates by name or email (case-insensitive substring)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "invite_task_collaborator",
+        "description": "Invite one person by email to the current task, only when a person in this task asks. Never guess the email. Read references/members-and-handover.md in the manus-tasks skill before the first call.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 320
+            },
+            "permission": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write"
+              ],
+              "description": "write lets the person chat with the agent in this task; read lets them view only. Omit to use write, the same default as the Share panel. Use read only when the user asks for view-only access."
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "revoke_task_collaborator_invite",
+        "description": "Cancel a pending invitation on the current task, only when a person in this task asks. Read references/members-and-handover.md in the manus-tasks skill before the first call.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 320
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "handover_task",
+        "description": "Hand the current task over to one handover candidate, only when a person in this task asks. They become the owner only after accepting on the handover card. Never guess the email. Read references/members-and-handover.md in the manus-tasks skill before the first call.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 320
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "cancel_task_handover",
+        "description": "Withdraw the pending handover that the owner started on the current task, only when a person in this task asks. Read references/members-and-handover.md in the manus-tasks skill before the first call.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}

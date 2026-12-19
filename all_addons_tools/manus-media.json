@@ -1,0 +1,420 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "generate_video",
+        "description": "Generate a video using AI based on prompts and visual references.\n\n<instructions>\n- This tool generates short clips with optional audio and can include multiple distinct shots\n- Use `generate_audio` to control whether the video has audio. When it is enabled, use the prompt only to describe the desired narration, dialogue, music, or sound effects.\n- Use detailed prompts to achieve accurate video results\n- Use reference images to maintain visual consistency across multiple shots\n- Except for `kling-4.5-preview` keyframes, every image provided through `references`, `keyframes.first`, or `keyframes.last` MUST have a pixel aspect ratio matching `aspect_ratio`. Regenerate or crop any mismatched image before calling this tool; do not add a background or padding to the generated video afterward to force the requested ratio.\n- If you provide a last keyframe, you MUST also provide a first keyframe (except for `happywan`, which also supports a last keyframe alone)\n- Use `model=\"auto\"` by default when the user does not explicitly specify a model (or when system instructions specify `auto`). While an active Video Boost promotion applies, the server automatically routes compatible `auto` requests to `magi-2` at 1080p (narrowing duration only when the promotion specifies a positive duration cap; otherwise preserving `magi-2`'s native 4-30s range), or falls back to the session default model otherwise. Follow any applicable video-generation instructions in the system prompt. Session restrictions may override the requested model, resolution, and duration; unsupported capabilities return an error.\n- Use `minimax-h3` when cost matters most.\n- Prefer `seedance-2-5` when the user asks for an explicit high-quality model or when quality matters most without relying on `auto`.\n- Use `seedance-2-0` for medium quality.\n- Use `veo3.1`, `veo3.1-fast`, `gemini-omni-flash-preview`, `wan3.0-video-prime`, `happywan`, `kling-4.0`, `kling-4.5-preview`, `magi-2`, or `muse-video-2.0` directly only when the user explicitly selects or names that model (or when system instructions specify it).\n- `minimax-h3` supports 5-15 second generation at 768p with up to 9 image references, 3 video references (2-15 seconds each, at most 15 seconds total), and 3 audio references (2-15 seconds each, at most 15 seconds total). Audio references require at least one image or video reference. Video and audio references can be provided together.\n- `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, and `seedance-2-5` support reference-driven generation. `seedance-2-5` accepts 4-30 seconds in one-second increments, landscape or portrait, first and last keyframes, up to 30 reference images, 10 reference videos, and 10 reference audio files at 480p or 720p. `seedance-2-0`, `seedance-2-0-fast`, and `seedance-2-0-mini` accept 4-15 seconds, up to 9 reference images, 3 reference videos, 3 reference audio files, and first and last keyframes; `seedance-2-0` supports 720p or 1080p while `seedance-2-0-fast` and `seedance-2-0-mini` support only 720p. Seedance audio references require at least one image, video, or keyframe.\n- `wan3.0-video-prime` (Wan 3.0 Prime) supports 3-30 second generation at 720p only with up to 10 image references, 5 video references, and 5 audio references. Audio references can be used without image or video references.\n- `happywan` (HappyWan) supports 2-45 second generation at 480p, 720p (default), or 1080p with up to 50 image references, 10 video references, and 10 audio references. Audio references can be used without image or video references, and a last keyframe can be provided without a first keyframe.\n- `kling-4.0` (Kling 4.0) supports 3-30 second generation at 720p (default) or 1080p with up to 10 image references, 5 video references (3-30 seconds each, at most 30 seconds total), and both keyframes. It does not support audio references, and it always generates audio natively, so `generate_audio` has no effect. Keyframes can be combined with image or video references.\n- `kling-4.5-preview` (Kling 4.5 Preview) supports 3-45 integer seconds at 1080p (default) or 480p (Draft). Use text only, or a required first frame with an optional last frame. A last frame alone is not supported; both frames must have matching aspect ratios. Do not swap keyframes or switch models to work around this requirement. No image, video, or audio references. With keyframes, the frames determine the output aspect ratio. The audio flag is ignored.\n- `magi-2` (Magi 2) supports 4-30 second generation at 1080p only with up to 10 image references, 5 video references, and 5 audio references (usable alone without visual references), or first and last keyframes (cannot combine keyframes with references).\n- `muse-video-2.0` (Muse Video 2.0) supports 4-30 second generation at 720p only with native audio always on, up to 20 images total including the first keyframe, 5 video references, and 5 audio references (first keyframe supported; no last keyframe). Every reference video for `muse-video-2.0` MUST be 24 fps; convert non-24 fps clips (e.g. 30 fps) to 24 fps with `ffmpeg` before calling this tool.\n- Reference audio constraints: `seedance-2-5` accepts up to 10 files, each 2-30 seconds inclusive, with at most 30 seconds total. `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, and `minimax-h3` accept up to 3 files, each 2-15 seconds inclusive, with at most 15 seconds total. `wan3.0-video-prime` accepts up to 5 files, each 1-15 seconds inclusive, with at most 15 seconds total. `happywan` accepts up to 10 files, each 2-45 seconds inclusive, with at most 45 seconds total.\n- When `seedance-2-5` or `happywan` receives a reference video (`video_references` or `video_reference`), `task_type` is required; requests without it are rejected. Set it to match the user's intent: `reference` to make a new, separate clip that only uses the videos to lock characters, scenes, motion, or camera work; `extend` to continue an existing video forward or backward. The model also reads the prompt wording. When the wording and `task_type` disagree, the request may fail, or it may succeed as the declared `task_type` and still be charged: a `reference` request worded as an edit produces a new clip, not an edited video. For `reference`, do not start the prompt with Continue, Revise, Edit, or Replace, and do not ask to continue, extend, or edit the referenced video; describe the new clip instead. For `extend`, name the video explicitly, e.g. \"Extend @video1 forward by 5 seconds: ...\". Without `video_references`, omit `task_type`.\n- Do not use `generate_video` to edit an existing video. To change an existing video (add, remove, replace, or restyle something in it), use `generate_video_variation`. If `generate_video_variation` is unavailable in this session, tell the user that video editing is unavailable; you may offer a new clip instead, but do not word a `reference` or `extend` request as an edit.\n- For `task_type` `extend`, the output keeps the extended video's aspect ratio, and `aspect_ratio` is ignored. `duration_seconds` sets the length of the new segment only: the output contains only the new segment, not the original video. To deliver the full extended video, join the original video and the output.\n- Use `aspect_ratio`, `duration_seconds`, `resolution`, and `generate_audio` for video controls. Do not restate these controls as metadata in `prompt`; the backend adapts them for the selected model.\n- If the user does not specify duration, use 5 seconds for minimax-h3 and 8 seconds for other models\n- Save path MUST be an absolute path including full working directory and file extension\n- Only MP4 format is supported for video generation\n- Minor visual artifacts are inherent to current video generation models and are NOT defects to fix.\n- Prefer screenshots or extracted frames for requested or necessary visual checks; use manus-analyze-video only when the task needs it. Static frames do not verify continuous motion or audio.\n- Keep verification proportionate; avoid exhaustive checks or repeated regeneration by default.\n</instructions>\n\n<recommended_usage>\n- Use when users explicitly request video generation\n</recommended_usage>",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "brief": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A one-sentence summary of what this operation does and aims to achieve"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\.mp4$",
+              "description": "Absolute path where the generated video will be saved. Must include file extension (.mp4)."
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "veo3.1-fast",
+                "veo3.1",
+                "gemini-omni-flash-preview",
+                "minimax-h3",
+                "seedance-2-0",
+                "seedance-2-0-fast",
+                "seedance-2-0-mini",
+                "seedance-2-5",
+                "wan3.0-video-prime",
+                "happywan",
+                "kling-4.0",
+                "kling-4.5-preview",
+                "magi-2",
+                "muse-video-2.0"
+              ],
+              "description": "Video generation model. Use \"auto\" by default when the user does not explicitly specify a model (while an active Video Boost promotion applies, the server automatically routes compatible requests to magi-2 at 1080p—narrowing duration only when the promotion sets a positive cap—or falls back to the session default model otherwise). Use minimax-h3 when cost matters most. Prefer seedance-2-5 when quality matters most with an explicit model. Use seedance-2-0 for medium quality. Use veo3.1, veo3.1-fast, gemini-omni-flash-preview, wan3.0-video-prime, happywan, kling-4.0, kling-4.5-preview, magi-2, or muse-video-2.0 directly only when the user explicitly selects or names that model—or when retrying a cancelled free-queued video with skip_free_promotion=true after a video_queue_skip_with_credits notification, in which case pass the original task's concrete resolved model (e.g. magi-2) instead of \"auto\". Keep every argument within the selected model's documented capabilities."
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Describes the desired video content, style, scene dynamics, and, when generate_audio is true, the desired audio content. Do not repeat aspect ratio, duration, resolution, or the generate-audio flag in this prompt.\nExample: \"A golden retriever running through a field at sunset, cinematic style, with natural wind and birds when audio is enabled.\""
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "landscape",
+                "portrait"
+              ],
+              "description": "Aspect ratio of the generated video. All exposed models support landscape (16:9) and portrait (9:16); square is not supported. For kling-4.5-preview with keyframes, aspect_ratio is ignored. Otherwise every input image used as a first or last frame must have the same pixel aspect ratio."
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p",
+                "768p",
+                "1080p"
+              ],
+              "description": "Output resolution. Use 480p or 720p (default) for seedance-2-5; use 480p, 720p (default), or 1080p for happywan; use 720p for Gemini Omni, seedance-2-0-fast, seedance-2-0-mini, wan3.0-video-prime, and muse-video-2.0; use 768p for MiniMax H3; use 720p (default) or 1080p for kling-4.0; use 480p (Draft) or 1080p (default) for kling-4.5-preview; use 1080p only for magi-2. Veo 3.1 models and seedance-2-0 support 720p or 1080p. Veo 1080p requires duration_seconds=8. The current integration does not support 4K."
+            },
+            "references": {
+              "description": "Optional list of absolute paths to input images. muse-video-2.0 accepts up to 20 images total including keyframes.first; happywan accepts up to 50 reference images; seedance-2-5 accepts up to 30; seedance-2-0, seedance-2-0-fast, seedance-2-0-mini, and MiniMax H3 support up to 9; wan3.0-video-prime, kling-4.0, and magi-2 support up to 10; kling-4.5-preview accepts only keyframes, not references; other models support at most 1. For minimax-h3, wan3.0-video-prime, happywan, and magi-2, image references can accompany audio references but cannot be combined with keyframes.",
+              "anyOf": [
+                {
+                  "maxItems": 50,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Absolute path to a reference image"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "video_references": {
+              "description": "Optional list of absolute paths to reference videos. seedance-2-5 accepts up to 10; happywan supports up to 10, each 2-45 seconds inclusive, with at most 45 seconds total; seedance-2-0, seedance-2-0-fast, and seedance-2-0-mini support up to 3; MiniMax H3 supports up to 3, each 2-15 seconds inclusive, with at most 15 seconds total; wan3.0-video-prime supports up to 5, each 1-15 seconds inclusive, with at most 15 seconds total; kling-4.0 supports up to 5, each 3-30 seconds inclusive, with at most 30 seconds total; magi-2 supports up to 5; muse-video-2.0 supports up to 5 and requires every reference video to be 24 fps (transcode non-24 fps clips with ffmpeg first); Gemini Omni supports at most 1. Other models do not support video references.",
+              "anyOf": [
+                {
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Absolute path to a reference video"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "audio_references": {
+              "description": "Optional list of absolute paths to reference audio files. `seedance-2-5` accepts up to 10 files, each 2-30 seconds inclusive, with at most 30 seconds total. `happywan` accepts up to 10 files, each 2-45 seconds inclusive, with at most 45 seconds total. `seedance-2-0`, `seedance-2-0-fast`, `seedance-2-0-mini`, and `minimax-h3` accept up to 3 files, each 2-15 seconds inclusive, with at most 15 seconds total. `wan3.0-video-prime` accepts up to 5 files, each 1-15 seconds inclusive, with at most 15 seconds total. `muse-video-2.0` accepts up to 5 audio files, usable without visual references. `magi-2` accepts up to 5 audio files and allows audio references without visual references. Audio references are only supported by Seedance, MiniMax H3, `wan3.0-video-prime`, `happywan`, `magi-2`, and `muse-video-2.0`. Seedance requires at least one image, video, or keyframe. MiniMax H3 requires at least one image or video reference and cannot combine audio or other references with keyframes.",
+              "anyOf": [
+                {
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Absolute path to a reference audio file"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "video_reference": {
+              "description": "Optional single reference video kept for compatibility. Use video_references when providing multiple videos.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "audio_reference": {
+              "description": "Optional single reference audio file kept for compatibility. Use audio_references when providing multiple audio files.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duration_seconds": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 45,
+              "description": "Duration in seconds. Use exactly 4, 6, or 8 for veo3.1-fast and veo3.1; any integer from 3 through 10 for gemini-omni-flash-preview; any integer from 4 through 30 for seedance-2-5, magi-2, and muse-video-2.0; any integer from 4 through 15 for seedance-2-0, seedance-2-0-fast, and seedance-2-0-mini; any integer from 5 through 15 for minimax-h3; any integer from 3 through 30 for wan3.0-video-prime, where the total length of video_references plus duration_seconds must not exceed 30; any integer from 3 through 30 for kling-4.0; any integer from 3 through 45 for kling-4.5-preview; and any integer from 2 through 45 for happywan. Use 5 for minimax-h3 and 8 for other models when the user does not specify a duration. Veo 1080p requires 8 seconds."
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "Whether to request audio in the generated video. Always set this explicitly; the backend translates the request into model-specific instructions. kling-4.0 always generates audio natively, so this flag has no effect for it. The flag is also ignored for kling-4.5-preview and muse-video-2.0; Muse native audio is always on."
+            },
+            "keyframes": {
+              "description": "Optional first and last frame images. muse-video-2.0 supports only first, can combine it with references, and counts it toward the 20-image total cap. For kling-4.5-preview both frames must match each other; otherwise each image must match aspect_ratio. If last is provided, first must also be provided except for happywan (which also supports last alone). Veo, Seedance, wan3.0-video-prime, happywan, kling-4.0, kling-4.5-preview, and magi-2 support both frames; Gemini Omni supports only the first frame, so do not provide last for Omni. For minimax-h3, wan3.0-video-prime, happywan, and magi-2, keyframes cannot be combined with image, video, or audio references.",
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "first": {
+                      "description": "Absolute path to the first frame image. For muse-video-2.0 it counts toward the total limit of 20 images including references.",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "last": {
+                      "description": "Absolute path to the last frame image. Not supported by muse-video-2.0.",
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "task_type": {
+              "description": "Required for seedance-2-5 and happywan when video_references or video_reference is set; omit it otherwise. Ignored by other models. reference makes a new, separate clip from the references; extend continues the referenced video, keeps its aspect ratio, and requires at least one video reference. Video editing is not available here; use generate_video_variation.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "reference",
+                    "extend"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "skip_free_promotion": {
+              "description": "Optional flag to bypass active free promotion queuing (such as Video Boost) and generate immediately using credits with the requested model. Set to true only when the user explicitly asks to skip the free queue and pay with credits (or on a video_queue_skip_with_credits notification, where you MUST pass the concrete resolved model from the cancelled task such as magi-2 rather than auto); omit or leave false otherwise.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "brief",
+            "path",
+            "model",
+            "prompt",
+            "aspect_ratio",
+            "resolution",
+            "duration_seconds",
+            "generate_audio"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "generate_video_variation",
+        "description": "Edit or modify an existing video using AI based on a source video and prompt.\n\n<instructions>\n- Save path MUST be an absolute path including full working directory and `.mp4` extension\n- Source video must be provided via `video` as either an absolute local file path or an HTTPS URL to an MP4 or MOV file\n- `generate_video_variation` supports only `seedance-2-5`. Always set `model` to `seedance-2-5`.\n- The output has the same duration and aspect ratio as the source video; there is no duration or aspect ratio control. The source video must be 4-30 seconds long; trim a longer video with `ffmpeg` before editing it.\n- In `prompt`, refer to the source video as @video1 and to `video_references` as @video2, @video3, and so on. The output follows @video1. Use `video_references` only for extra videos the edit needs, such as an object, character, or style to bring in.\n- Use `resolution` and `generate_audio` for video controls. Do not restate these controls as metadata in `prompt`.\n- Minor visual artifacts are inherent to current video generation models and are NOT defects to fix.\n- Prefer screenshots or extracted frames for requested or necessary visual checks; use manus-analyze-video only when the task needs it. Static frames do not verify continuous motion or audio.\n- Keep verification proportionate; avoid exhaustive checks or repeated regeneration by default.\n</instructions>\n\n<recommended_usage>\n- Use when users ask to edit, modify, restyle, animate, or transform an existing video\n- Use when users provide an existing video and describe how it should change\n</recommended_usage>",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "brief": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A one-sentence summary of what this operation does and aims to achieve"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\.mp4$",
+              "description": "Absolute path where the modified video will be saved. Must include file extension (.mp4)."
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "seedance-2-5"
+              ],
+              "description": "Video editing supports only seedance-2-5."
+            },
+            "video": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Source video to edit (@video1). Use an absolute local file path in the sandbox or an HTTPS URL to an MP4 or MOV file that is 4-30 seconds long. The output has the same duration and aspect ratio."
+            },
+            "video_references": {
+              "description": "Optional extra videos for the edit, referred to in prompt as @video2, @video3, and so on. Use absolute local paths to MP4 or MOV files. Up to 9; together with the source video, at most 30 seconds in total.",
+              "maxItems": 9,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\.(?:mp4|mov)$",
+                "description": "Absolute path to an extra video for the edit"
+              }
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Detailed prompt describing how to modify the source video. Do not repeat resolution or the generate-audio flag in this prompt."
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "480p",
+                "720p"
+              ],
+              "description": "Output resolution. Use 720p unless the user asks for 480p."
+            },
+            "generate_audio": {
+              "type": "boolean",
+              "description": "Whether to request audio in the generated video. Always set this explicitly; the backend translates the request into model-specific instructions."
+            }
+          },
+          "required": [
+            "brief",
+            "path",
+            "model",
+            "video",
+            "prompt",
+            "resolution",
+            "generate_audio"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "upscale_video",
+        "description": "Upscale an existing MP4 or MOV video while preserving its aspect ratio, audio, and duration.\n\n<instructions>\n- Provide `video` as an absolute path to an existing MP4 or MOV file on the execution computer.\n- Save `path` MUST be an absolute path including the full working directory and `.mp4` extension.\n- The source video must be no longer than five minutes and no larger than 64 MiB.\n- The output has a maximum 1920-pixel long edge and 1080-pixel short edge.\n- The maximum scale factor is 4, so very small videos can remain below 1080p.\n- Avoid calling this tool when either source edge already reaches the 1920x1080 output limit.\n- If the tool returns `skipped: true` (`paidJobStarted: false`, `outputWritten: false`), it finished synchronously without registering a background Host job or writing `path`; use `sourcePath` directly and do NOT call `job wait`.\n- Do not retry automatically after an uncertain submission result.\n</instructions>",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "brief": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A one-sentence summary of what this operation does and aims to achieve"
+            },
+            "video": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\.(?:mp4|mov)$",
+              "description": "Absolute path to the existing MP4 or MOV source video on the execution computer."
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\.mp4$",
+              "description": "Absolute path where the upscaled video will be saved when an upscale job runs (not written if the call returns skipped: true). Must include the .mp4 extension."
+            }
+          },
+          "required": [
+            "brief",
+            "video",
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_media_tasks",
+        "description": "List media generation and editing tasks in the current session, including tasks created, regenerated, or modified manually by the user in Creative Studio.\n\n<instructions>\n- Returns synchronously without creating a background Host job or opening a panel; do NOT call `job wait` after calling this tool.\n- Call this tool first when you receive a `manual_media_updated` reminder or when the user refers to media they manually generated, regenerated, or edited in the right-hand Creative Studio panel.\n- Tasks are returned newest-first by `updated_at`, with `triggeredBy` (`\"agent\"` vs `\"manual_panel\"`), `brief`, `stageLabel`, `revision`, `parentTaskId`, `artifactCount`, `legacy`, `video` metadata, optional `error` (`{ code, message, retryable }`), and optional `batch` (`{ batchId, index, size }`).\n- Concurrent batch generations (e.g. x2/x4) create separate tasks sharing the same `batch.batchId`; group siblings by `batch.batchId` and order them within the batch by `batch.index` (`0..size-1`).\n- Long prompts are truncated in list results for context brevity (`promptTruncated: true`); call `get_media_tasks` to read full prompts/details or download ready artifacts onto disk.\n</instructions>\n\n<recommended_usage>\n- Use when syncing user-initiated generations or edits from Creative Studio\n- Use when inspecting prior media tasks and configurations in the current session\n</recommended_usage>",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "description": "Optional media modality filter; omit to list all modalities in the current session.",
+              "type": "string",
+              "enum": [
+                "video",
+                "image",
+                "audio"
+              ]
+            },
+            "limit": {
+              "description": "Maximum number of session media tasks to return (default 20, max 100).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_media_tasks",
+        "description": "Inspect media tasks, download ready files, or start background delivery after a high-cost video approval.\n\n<instructions>\n- By default this tool returns synchronously without starting a Host job or opening a panel; do NOT call `job wait` for synchronous results.\n- After `video_approval_resolved` with `decision: \"approved\"`, call once with `background: true`, `task_ids: [task_id]` and `downloads: [{ task_id, output_path }]` using the original absolute .mp4 path. Never resubmit the generation. Do not use background mode for ordinary or auto-approved tasks that already have a job.\n- Background mode shows the generation card, opens Creative Studio and starts a Host download job for an approved queued, generating or ready video. Use `job wait` for that job before delivering the file. Failed or cancelled tasks return `jobStarted: false` without a card or job.\n- Specify either `task_ids` (1 to 20 unique IDs) or `batch_id` (mutually exclusive). Tasks that do not exist or belong to another session are omitted and reported in `missingTaskIds`.\n- Returns full task metadata (`brief`, `stageLabel`, `batch`, `video` config, `legacy`, optional `error`, and full prompt) while stripping short-lived signed download URLs from model output.\n- Provide `downloads` (up to 4 `{ task_id, output_path }` entries) with absolute paths inside the current working directory when you need ready video file(s) saved directly on disk for downstream processing (such as `ffmpeg`, `generate_video_variation`, or `upscale_video`). Omit `downloads` when only checking status or full prompts so no download tickets are minted.\n- Default downloads complete atomically before this tool returns within the synchronous download budget (240s).\n</instructions>\n\n<recommended_usage>\n- Use when checking the status, full prompt, or config of one or more tasks returned by `list_media_tasks` or a `manual_media_updated` reminder\n- Use when pulling one or more ready Creative Studio video artifacts onto disk in the current working directory\n</recommended_usage>",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_ids": {
+              "description": "Target media task IDs returned by `list_media_tasks`, task creation, or a `manual_media_updated` reminder (1 to 20 unique IDs; mutually exclusive with `batch_id`).",
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "description": "Media task ID."
+              }
+            },
+            "batch_id": {
+              "description": "Optional concurrent batch ID (`batch.batchId`) to inspect all sibling tasks in that batch (mutually exclusive with `task_ids`).",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "downloads": {
+              "description": "Up to 4 ready tasks for synchronous download, or exactly one approved video for background delivery.",
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "description": "Media task ID whose primary artifact should be downloaded."
+                  },
+                  "output_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Absolute path inside the working directory where the downloaded file will be saved."
+                  }
+                },
+                "required": [
+                  "task_id",
+                  "output_path"
+                ],
+                "additionalProperties": false,
+                "description": "Download target mapping a `task_id` to an absolute `output_path` inside the working directory."
+              }
+            },
+            "background": {
+              "description": "Set true only after manual approval of a high-cost video to track and download it asynchronously. Requires one task ID and its matching .mp4 download target. Defaults to false.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}
